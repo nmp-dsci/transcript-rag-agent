@@ -2913,6 +2913,19 @@ history entry (`trace`, see *Evaluation Workbench*) and rendered in the Chat
 tab, so how an answer was produced survives the request rather than only the
 session.
 
+### Narrator voice descriptions
+
+`docs/voices/<video_id>-narrator.md` turns a video's narrator into a brief for a TTS model. It
+records the measured profile (pitch, intonation range, pace, pauses, loudness, brightness), the
+delivery read from the transcript, and ready-to-paste voice-design and delivery prompts.
+`scripts/voice_stats.py` produces the acoustic numbers. librosa is not a project dependency, so
+run the script ad hoc, and keep the audio in a scratch directory:
+
+```bash
+uvx yt-dlp -x --audio-format wav -o "$TMPDIR/audio.%(ext)s" <youtube-url>
+uv run --no-project --with librosa python scripts/voice_stats.py "$TMPDIR/audio.wav"
+```
+
 ### Tests
 
 ```bash
