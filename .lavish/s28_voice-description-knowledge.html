@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voice description from a YouTube narrator: how it was done</title>
+<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="project.css">
+<style>
+  /* page-local layout only. Tokens come from house.css. */
+  .hero{ border-bottom:1px solid var(--line-2); padding-bottom:var(--s5); margin-bottom:var(--s6); }
+  section{ margin-top:var(--s7); }
+  .figscroll{ overflow-x:auto; }
+  .mermaid{ min-width:720px; }
+  table.mid{ min-width:720px; }
+  td.nw, th.nw{ white-space:nowrap; }
+  td .what{ color:var(--ink); font-weight:600; display:block; }
+  td .why{ color:var(--muted); font-size:var(--t-2); display:block; margin-top:2px; }
+  td.path{ font-family:var(--mono); font-size:var(--t-2); }
+  .prompt{ position:relative; }
+  .prompt pre{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:var(--t-1); margin:0; }
+  .prompt .row{ display:flex; justify-content:space-between; align-items:center; gap:var(--s2); margin-bottom:var(--s2); flex-wrap:wrap; }
+  .prompt .row h3{ margin:0; }
+  pre.cmd{ overflow-x:auto; font-size:var(--t-2); }
+  .tl li{ margin-bottom:var(--s2); }
+  .tl b{ font-family:var(--mono); font-size:var(--t-2); color:var(--muted); font-weight:400; margin-right:var(--s1); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">transcript-rag-agent · s28 · knowledge page · 2026-12-10</span>
+  <h1>Turning a YouTube narrator into a TTS voice brief.</h1>
+  <p class="lede">What was done, how the numbers were measured, the prompts to paste into a TTS model, where every file lives, and how to repeat it for another video. Source: <a href="https://www.youtube.com/watch?v=4Ifj4j7uSv0">The recession we can feel but haven't officially had</a> (Tom Panos Real Estate Training, 13 min, one speaker).</p>
+  <div class="verdict">
+    <div class="stat"><div class="l">median pitch</div><div class="n">105 Hz</div></div>
+    <div class="stat"><div class="l">pace</div><div class="n">~159 wpm</div></div>
+    <div class="stat"><div class="l">intonation range</div><div class="n">7.8 st</div></div>
+    <div class="stat"><div class="l">time speaking</div><div class="n">97%</div></div>
+  </div>
+  <div class="callout mt">
+    <p><b>In one line:</b> a mid-low male baritone that talks fast and barely pauses. Confident, plain-spoken Australian coach briefing peers, with lively emphasis on key words and a light amount of natural filler.</p>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">01 · how it was built</span>
+  <h2>Two inputs, one brief</h2>
+  <p>Claude can't hear audio, so the audio was measured instead. Pitch, pauses, loudness and brightness come from the audio. Pace and delivery come from the transcript. The two merge into one description.</p>
+  <div class="figscroll card">
+<pre class="mermaid">
+flowchart LR
+  U["YouTube URL<br/>4Ifj4j7uSv0"] --> Y["uvx yt-dlp<br/>audio → wav"]
+  U --> I["UI :8000<br/>POST /api/index/queue"]
+  Y --> S["scripts/voice_stats.py<br/>librosa: pitch · pauses · loudness · brightness"]
+  I --> T["/api/corpus/…/chunks<br/>transcript, overlap removed"]
+  T --> W["pace (wpm) · fillers · phrasing"]
+  S --> D["docs/voices/4Ifj4j7uSv0-narrator.md"]
+  W --> D
+  D --> P["TTS prompts<br/>voice design · delivery · parameters"]
+  Y --> M["~/Downloads/….mp3<br/>(not committed)"]
+</pre>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">02 · the measured profile</span>
+  <h2>What each number means for the voice</h2>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Measure</th><th class="nw">Value</th><th>Meaning for TTS</th><th class="nw">Source</th></tr></thead>
+    <tbody>
+      <tr><td><span class="what">Pitch (F0)</span></td><td class="nw">105 Hz median<br><small>p10 86 · p90 135</small></td><td>Adult male, mid-low baritone. Not a deep "trailer" bass.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Intonation range</span></td><td class="nw">7.8 semitones<br><small>2.9 st local SD</small></td><td>Lively, not monotone. Lifts on key words.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Pace</span></td><td class="nw">~159 wpm</td><td>Brisk conversational pace; a touch faster than an audiobook read.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Time speaking</span></td><td class="nw">97%</td><td>Talks almost continuously.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Pauses ≥ 250 ms</span></td><td class="nw">3.6 / min<br><small>median 0.4 s · p90 0.8 s</small></td><td>Short breaths only; ideas run together with "and" and "so".</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Loudness range</span></td><td class="nw">24 dB</td><td>Punches single words, then drops back.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Brightness</span></td><td class="nw">~1.6 kHz centroid</td><td>Forward and clear; not breathy or muffled.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Background</span></td><td class="nw">floor ~34 dB below peaks</td><td>An ordinary room, not a dry studio.</td><td class="nw"><span class="badge ok">measured</span></td></tr>
+      <tr><td><span class="what">Accent and age</span></td><td class="nw">Australian, mature</td><td>Inferred from the channel and content (Sydney real estate, Australian politics).</td><td class="nw"><span class="badge warn">check by ear</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">03 · delivery (from the transcript)</span>
+  <h2>How he talks, not just how he sounds</h2>
+  <div class="cards">
+    <article class="card"><h3>Persona</h3><p>An experienced industry coach giving a weekly market wrap to fellow professionals. Confident, opinionated, plain-spoken.</p></article>
+    <article class="card"><h3>Rhythm</h3><p>Short punchy statements between long run-on explanations. Repeats for emphasis: "Buyers are cautious. They're very cautious."</p></article>
+    <article class="card"><h3>Natural filler</h3><p>"you know" ×10, "actually" ×9, "so" ×20, "um" ×3, plus restarts ("I'm not, I'm not"). Keep a little of it, or the voice sounds read rather than spoken.</p></article>
+    <article class="card"><h3>Arc</h3><p>Analytical on market data, more urgent in the coaching sales pitch (~11:00), dry and wry on politics ("for that reason, I'm doing nothing").</p></article>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">04 · prompts to paste</span>
+  <h2>Ready for a TTS model</h2>
+  <p class="sub">They describe a voice <em>like</em> this one and leave out the speaker's name on purpose. Don't clone his voice or publish output under his name without his consent.</p>
+  <div class="cards">
+    <article class="card prompt">
+      <div class="row"><h3>Voice design <span class="tag">ElevenLabs Voice Design and similar</span></h3><button type="button" class="btn" onclick="navigator.clipboard?.writeText(this.closest('.prompt').querySelector('pre').innerText).then(()=>{this.textContent='Copied'})">Copy</button></div>
+<pre>A mature Australian man with a mid-low baritone voice, speaking at a brisk conversational pace of about 160 words per minute. Confident, warm and plain-spoken: a seasoned industry coach talking straight to camera to fellow professionals. Clear, forward tone, neither breathy nor booming. Lively intonation that lifts on key words and punches single words for emphasis, then drops back to a relaxed, matter-of-fact level. Barely pauses, with short breath breaks and ideas running together. Natural and unscripted, with the occasional "you know" or a restarted phrase. Close-mic recording in an ordinary room, not a dry studio.</pre>
+    </article>
+    <article class="card prompt">
+      <div class="row"><h3>Delivery instructions <span class="tag">gpt-4o-mini-tts and similar</span></h3><button type="button" class="btn" onclick="navigator.clipboard?.writeText(this.closest('.prompt').querySelector('pre').innerText).then(()=>{this.textContent='Copied'})">Copy</button></div>
+<pre>Voice: mature Australian male, mid-low baritone, clear and forward.
+Tone: confident, direct, warm; a seasoned coach briefing peers. Opinionated but not aggressive.
+Pacing: brisk, ~160 wpm; minimal pauses, short breaths only; let clauses run together with "and"/"so".
+Intonation: lively; lift and stress the key word in each point; repeat-for-emphasis lines land harder the second time.
+Emotion: analytical on data; rising urgency on calls to action; dry and wry on politics.
+Pronunciation: general Australian English.
+Disfluency: keep a light, natural amount ("you know", a restarted phrase); never polished-announcer.</pre>
+    </article>
+  </div>
+  <h3 class="mt">Parameter hints (models with numeric controls)</h3>
+  <dl class="kv">
+    <dt>speed</dt><dd>about 1.05–1.1× a default ~150 wpm voice, aiming for 155–165 wpm</dd>
+    <dt>stability</dt><dd>toward more expressive; 7.8 st is a wide range for speech</dd>
+    <dt>pitch</dt><dd>male preset around 100–110 Hz median</dd>
+    <dt>breaks</dt><dd>at most ~0.4 s between sentences, rarely above 0.8 s</dd>
+  </dl>
+</section>
+
+<section>
+  <span class="eyebrow">05 · do it again for another video</span>
+  <h2>Three steps</h2>
+  <ol class="steps">
+    <li><b>Get the audio</b> into a scratch folder (never the repo):
+<pre class="cmd card"><code>D=$(mktemp -d)
+uvx yt-dlp -x --audio-format wav -o "$D/audio.%(ext)s" "&lt;youtube-url&gt;"</code></pre></li>
+    <li><b>Measure it.</b> librosa runs ad hoc, so there's no new project dependency:
+<pre class="cmd card"><code>uv run --no-project --with librosa python scripts/voice_stats.py "$D/audio.wav"</code></pre></li>
+    <li><b>Get the transcript</b> with the UI's Index tab (or <code>POST /api/index/queue</code>) for pace and delivery. Then write <code>docs/voices/&lt;video_id&gt;-narrator.md</code>, using the 4Ifj4j7uSv0 doc as the template.</li>
+  </ol>
+  <p class="sub">Want an MP3 to keep? <code>uvx yt-dlp -x --audio-format mp3 -o "~/Downloads/%(title)s.%(ext)s" "&lt;url&gt;"</code>. Only download videos you have the rights to use.</p>
+</section>
+
+<section>
+  <span class="eyebrow">06 · where everything lives</span>
+  <h2>Files, branch and state</h2>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Item</th><th>Location</th><th class="nw">State</th></tr></thead>
+    <tbody>
+      <tr><td><span class="what">Voice description</span><span class="why">profile, delivery, prompts, reproduce steps</span></td><td class="path">docs/voices/4Ifj4j7uSv0-narrator.md</td><td class="nw"><span class="badge ok">committed</span></td></tr>
+      <tr><td><span class="what">Acoustic script</span><span class="why">pitch, pauses, loudness, brightness, noise floor</span></td><td class="path">scripts/voice_stats.py</td><td class="nw"><span class="badge ok">committed</span></td></tr>
+      <tr><td><span class="what">Readme section</span><span class="why">"Narrator voice descriptions"</span></td><td class="path">readme.md</td><td class="nw"><span class="badge ok">committed</span></td></tr>
+      <tr><td><span class="what">Commit</span></td><td class="path">23935d0 on branch voice-description</td><td class="nw"><span class="badge warn">local only</span></td></tr>
+      <tr><td><span class="what">MP3</span><span class="why">13 min, 11 MB, tagged</span></td><td class="path">~/Downloads/Real Estate Market Wrap - … (4Ifj4j7uSv0).mp3</td><td class="nw"><span class="badge info">saved</span></td></tr>
+      <tr><td><span class="what">This page</span></td><td class="path">.lavish/s28_voice-description-knowledge.html</td><td class="nw"><span class="badge warn">not committed</span></td></tr>
+      <tr><td><span class="what">Your dashboard edits</span><span class="why">came along on the branch; left as they were</span></td><td class="path">dashboard/chunk_space/*.json, dashboard/rag_pipeline.html</td><td class="nw"><span class="badge warn">uncommitted</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <span class="eyebrow">07 · also done in this session</span>
+  <h2>For context</h2>
+  <ul class="tl">
+    <li><b>12-02</b>Started the UI at <code>127.0.0.1:8000</code> with embeddings on CPU, and indexed <a href="https://www.youtube.com/watch?v=m8XF2bo6aeY">m8XF2bo6aeY</a> (Dex Horthy, 19 chunks). Its knowledge-graph step is still pending because Neo4j is down.</li>
+    <li><b>12-02</b>Wrote <code>nmp-central-ai/.lavish/s09_plan-structure-from-harness-talk.html</code>: the talk's takeaways and an eleven-section plan standard.</li>
+    <li><b>12-02</b>Built the <code>feature-plan</code> skill in the nmp-platform plugin (0.4.0) and merged it to nmp-central-ai <code>main</code> as <a href="https://github.com/nmp-dsci/nmp-central-ai/pull/23">PR #23</a>.</li>
+    <li><b>12-06</b>Voice description for 4Ifj4j7uSv0 (this page), the MP3 saved to Downloads, and commit <code>23935d0</code>.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">limits</span>
+  <div class="callout warn">
+    <p>Numbers come from the whole 13-minute file, which includes the sales pitch, so they average across the arc. Accent and age are inferred, not heard. The script's pause detector uses a relative threshold (30 dB below the loudest 5%), so a noisy room or music bed would hide some pauses.</p>
+  </div>
+</section>
+
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n) => cs.getPropertyValue(n).trim();
+  mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+    fontFamily: v('--sans'), primaryColor: v('--panel'), primaryBorderColor: v('--accent'),
+    primaryTextColor: v('--ink'), lineColor: v('--line-3'), secondaryColor: v('--band'), tertiaryColor: v('--panel') } });
+</script>
+</body>
+</html>
