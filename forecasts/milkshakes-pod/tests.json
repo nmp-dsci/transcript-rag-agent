@@ -1,0 +1,2152 @@
+{
+  "portfolio-process/coming-chaos-rewards-calm": {
+    "thesis_id": "portfolio-process/coming-chaos-rewards-calm",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Vague 'repeated volatility' and investor returns; no VIX level or size stated."
+  },
+  "fed-central-banks/fiat-system-eventually-fails": {
+    "thesis_id": "fed-central-banks/fiat-system-eventually-fails",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural system-failure claim; DXY cannot settle it."
+  },
+  "inflation-deflation/fiat-loses-value-to-real-assets": {
+    "thesis_id": "inflation-deflation/fiat-loses-value-to-real-assets",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Multi-year structural claim across gold, commodities and real estate with no level or size; GLD alone cannot settle it."
+  },
+  "gold-silver/gold-war-premium-fades-2023": {
+    "thesis_id": "gold-silver/gold-war-premium-fades-2023",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2023-12-31",
+    "reason": "Gold gives back its October spike within about a month; no size stated, so the default pullback of 10% from first-seen GLD."
+  },
+  "stablecoins-crypto/bitcoin-is-liquidity-play-not-safe-haven": {
+    "thesis_id": "stablecoins-crypto/bitcoin-is-liquidity-play-not-safe-haven",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about Bitcoin, but the series is the Fed balance sheet; no level or move to test."
+  },
+  "us-fiscal-debt/us-keeps-funding-itself": {
+    "thesis_id": "us-fiscal-debt/us-keeps-funding-itself",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns auction demand, not a 10-year yield level."
+  },
+  "inflation-deflation/central-banks-prefer-3-4-percent-inflation": {
+    "thesis_id": "inflation-deflation/central-banks-prefer-3-4-percent-inflation",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns central bank preferences and inflation rates; the CPI index level cannot settle it."
+  },
+  "de-dollarization/dollar-debt-blocks-de-dollarization": {
+    "thesis_id": "de-dollarization/dollar-debt-blocks-de-dollarization",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim with no DXY level or move."
+  },
+  "de-dollarization/dollar-exit-chaotic-and-painful": {
+    "thesis_id": "de-dollarization/dollar-exit-chaotic-and-painful",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about a transition; DXY cannot settle it."
+  },
+  "usd/higher-us-rates-lift-dollar": {
+    "thesis_id": "usd/higher-us-rates-lift-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Relationship between yields and DXY, with no level or size."
+  },
+  "rates-bonds/high-us-rates-hurt-world-more": {
+    "thesis_id": "rates-bonds/high-us-rates-hurt-world-more",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim about relative economic and capital-flow effects; no yield level named."
+  },
+  "geopolitics/us-keeps-weaponizing-dollar": {
+    "thesis_id": "geopolitics/us-keeps-weaponizing-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political claim about sanctions; DXY cannot settle it."
+  },
+  "gold-silver/silver-pulls-back-after-rallies": {
+    "thesis_id": "gold-silver/silver-pulls-back-after-rallies",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2024-07-12",
+    "reason": "Near-term silver pullback from the July 2024 first-seen SLV value; no size stated for that call, so the default pullback of 10%."
+  },
+  "de-dollarization/rising-dollar-breaks-the-system": {
+    "thesis_id": "de-dollarization/rising-dollar-breaks-the-system",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about system change; no DXY level named."
+  },
+  "equities/fed-cut-rallies-fade": {
+    "thesis_id": "equities/fed-cut-rallies-fade",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about equity indices, but the series is the fed funds rate."
+  },
+  "gold-silver/gold-and-dollar-rise-together": {
+    "thesis_id": "gold-silver/gold-and-dollar-rise-together",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Joint move of gold and DXY with no levels or sizes; one series cannot settle it."
+  },
+  "fed-central-banks/swap-lines-as-statecraft": {
+    "thesis_id": "fed-central-banks/swap-lines-as-statecraft",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political claim about swap lines; DXY cannot settle it."
+  },
+  "usd/foreign-dollar-debt-blowups": {
+    "thesis_id": "usd/foreign-dollar-debt-blowups",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns defaults and unwinds, with no DXY level or size."
+  },
+  "de-dollarization/brics-will-not-displace-dollar": {
+    "thesis_id": "de-dollarization/brics-will-not-displace-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Institutional claim about BRICS; DXY cannot settle it."
+  },
+  "geopolitics/swap-lines-as-transactional-statecraft": {
+    "thesis_id": "geopolitics/swap-lines-as-transactional-statecraft",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political claim about swap lines; DXY cannot settle it."
+  },
+  "stablecoins-crypto/dollar-stablecoins-entrench-dollar-dominance": {
+    "thesis_id": "stablecoins-crypto/dollar-stablecoins-entrench-dollar-dominance",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns stablecoin supply and the dollar's global share, not DXY."
+  },
+  "fed-central-banks/fed-hikes-late-2026": {
+    "thesis_id": "fed-central-banks/fed-hikes-late-2026",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is a hike at the December meeting with no size or level stated; I did not convert it to a rate level."
+  },
+  "usd/dxy-viable-band-85-105": {
+    "thesis_id": "usd/dxy-viable-band-85-105",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about the funding stress a break above 105 would cause, not whether DXY reaches it."
+  },
+  "fed-central-banks/japan-policy-bind-breaks": {
+    "thesis_id": "fed-central-banks/japan-policy-bind-breaks",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "No USD/JPY level or size stated; the claim is a policy breakdown."
+  },
+  "us-fiscal-debt/debt-ceiling-liquidity-tailwind": {
+    "thesis_id": "us-fiscal-debt/debt-ceiling-liquidity-tailwind",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns net liquidity (reserves net of TGA and reverse repo), not total assets, and is conditional on the debt ceiling."
+  },
+  "gold-silver/gold-miners-trade-not-hold": {
+    "thesis_id": "gold-silver/gold-miners-trade-not-hold",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is miners underperforming gold; GLD alone cannot settle it."
+  },
+  "inflation-deflation/us-disinflation-2023": {
+    "thesis_id": "inflation-deflation/us-disinflation-2023",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2023-07-31",
+    "reason": "Claim concerns year-over-year inflation falling; the CPI index level does not settle it and no number is named."
+  },
+  "banking-credit/commercial-real-estate-breaks": {
+    "thesis_id": "banking-credit/commercial-real-estate-breaks",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns commercial real estate defaults and prices, not the 10-year yield."
+  },
+  "fed-central-banks/fed-treasury-open-conflict": {
+    "thesis_id": "fed-central-banks/fed-treasury-open-conflict",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2027-11-02",
+    "reason": "Political and institutional conflict; the 10-year yield cannot settle it."
+  },
+  "other/fiat-endgame-takes-longer-than-expected": {
+    "thesis_id": "other/fiat-endgame-takes-longer-than-expected",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about the fiat system; DXY cannot settle it."
+  },
+  "gold-silver/gold-core-portfolio-holding": {
+    "thesis_id": "gold-silver/gold-core-portfolio-holding",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Portfolio-construction claim about drawdowns across a cycle; the GLD price alone cannot settle it."
+  },
+  "equities/volatility-will-rise-from-lows": {
+    "thesis_id": "equities/volatility-will-rise-from-lows",
+    "kind": "move",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 50.0,
+    "by": "2023-08-04",
+    "reason": "VIX spike, default 50% from 13.63, within the stated window."
+  },
+  "gold-silver/gold-to-5000-and-higher": {
+    "thesis_id": "gold-silver/gold-to-5000-and-higher",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "$5,000 is spot gold per ounce, the series is GLD; not converting between instruments."
+  },
+  "fed-central-banks/fed-cuts-less-than-priced": {
+    "thesis_id": "fed-central-banks/fed-cuts-less-than-priced",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim compares the number of cuts with market pricing; no level or move in the fed funds rate is stated."
+  },
+  "usd/dollar-rises-in-crisis": {
+    "thesis_id": "usd/dollar-rises-in-crisis",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a future crisis, with no level and no date."
+  },
+  "equities/us-equities-global-capital-magnet": {
+    "thesis_id": "equities/us-equities-global-capital-magnet",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Targets are in Dow and S&P index points while the series is SPY; also a relative-flows claim."
+  },
+  "gold-silver/gold-pulls-back-after-sharp-runs": {
+    "thesis_id": "gold-silver/gold-pulls-back-after-sharp-runs",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2023-09-22",
+    "reason": "Near-term gold pullback, default 10% from the first-seen GLD value."
+  },
+  "usd/dollar-reserve-dominance-endures": {
+    "thesis_id": "usd/dollar-reserve-dominance-endures",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Reserve-share dominance is structural and is not measured by DXY."
+  },
+  "equities/corrections-are-buying-opportunities": {
+    "thesis_id": "equities/corrections-are-buying-opportunities",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Depends on a correction occurring first, so it is conditional with no level."
+  },
+  "fed-central-banks/fed-keeps-hiking-2023": {
+    "thesis_id": "fed-central-banks/fed-keeps-hiking-2023",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "No rate level is named; the claim is that hikes continue."
+  },
+  "usd/dollar-system-ends-by-surge": {
+    "thesis_id": "usd/dollar-system-ends-by-surge",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim about how the system ends; the sequence cannot be settled by DXY alone."
+  },
+  "usd/dxy-to-150-new-high": {
+    "thesis_id": "usd/dxy-to-150-new-high",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 150.0,
+    "move_pct": null,
+    "by": "2029-04-07",
+    "reason": "DXY reaches about 150 within his four-to-five-year window."
+  },
+  "de-dollarization/dollar-stays-dominant-reserve-currency": {
+    "thesis_id": "de-dollarization/dollar-stays-dominant-reserve-currency",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Reserve-share claim, not measurable with DXY."
+  },
+  "usd/dollar-gold-equities-rise-together": {
+    "thesis_id": "usd/dollar-gold-equities-rise-together",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Joint claim over three assets with no levels; one series cannot settle it."
+  },
+  "rates-bonds/us-long-yields-higher-for-longer": {
+    "thesis_id": "rates-bonds/us-long-yields-higher-for-longer",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 5.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "Confirmation names the 10-year at or above 5%; no deadline."
+  },
+  "usd/rising-dollar-stresses-markets": {
+    "thesis_id": "usd/rising-dollar-stresses-markets",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claims about what dollar strength causes in volatility and markets, not whether DXY reaches a level."
+  },
+  "gold-silver/no-return-to-gold-standard": {
+    "thesis_id": "gold-silver/no-return-to-gold-standard",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political or monetary-regime claim; the GLD price cannot settle it."
+  },
+  "equities/stretched-rally-correction-2023-24": {
+    "thesis_id": "equities/stretched-rally-correction-2023-24",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 5.0,
+    "by": "2024-06-30",
+    "reason": "S&P falls at least 5% (his 5-10% range) by mid-2024, tested on SPY."
+  },
+  "equities/semiconductor-pullback": {
+    "thesis_id": "equities/semiconductor-pullback",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 20.0,
+    "by": "2025-09-30",
+    "reason": "Sector drop of more than 20% in SMH from first-seen value by autumn 2025."
+  },
+  "portfolio-process/buy-hedges-when-volatility-low": {
+    "thesis_id": "portfolio-process/buy-hedges-when-volatility-low",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Trading-strategy profitability claim; VIX level alone does not settle it."
+  },
+  "usd/long-run-dollar-bull": {
+    "thesis_id": "usd/long-run-dollar-bull",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 110.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "Confirmation is DXY moving above its January 2025 level near 110; no deadline."
+  },
+  "equities/2023-risk-off-new-lows": {
+    "thesis_id": "equities/2023-risk-off-new-lows",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Target is the October 2022 low, which is not given as a number in SPY units."
+  },
+  "fx-em-asia/yen-weakens-to-200-plus": {
+    "thesis_id": "fx-em-asia/yen-weakens-to-200-plus",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 200.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "USD/JPY to 200 or higher; no deadline."
+  },
+  "usd/us-policy-shrinks-offshore-dollars": {
+    "thesis_id": "usd/us-policy-shrinks-offshore-dollars",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Mechanism claim about offshore dollar supply and the trade deficit; no DXY level."
+  },
+  "equities/stay-long-but-hedged": {
+    "thesis_id": "equities/stay-long-but-hedged",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Risk-adjusted return comparison of strategies; SPY alone cannot settle it."
+  },
+  "fed-central-banks/fed-first-cut-2024": {
+    "thesis_id": "fed-central-banks/fed-first-cut-2024",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns the timing of the Fed's first cut; the compared series is the 10-year yield, not the policy rate."
+  },
+  "equities/2025-resembles-2022": {
+    "thesis_id": "equities/2025-resembles-2022",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 25.0,
+    "by": "2025-12-31",
+    "reason": "S&P 500 drawdown of about 25% during 2025, tested on SPY."
+  },
+  "equities/q3-2025-equity-correction": {
+    "thesis_id": "equities/q3-2025-equity-correction",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 5.0,
+    "by": "2025-09-30",
+    "reason": "S&P corrects at least 5% (his 5-15% range) by end of September 2025."
+  },
+  "gold-silver/gold-end-game-insurance": {
+    "thesis_id": "gold-silver/gold-end-game-insurance",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a systemic crisis or war, with no level."
+  },
+  "fed-central-banks/fed-treasury-merger": {
+    "thesis_id": "fed-central-banks/fed-treasury-merger",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Institutional and political claim; the 10-year yield cannot settle it."
+  },
+  "portfolio-process/gold-core-portfolio-holding": {
+    "thesis_id": "portfolio-process/gold-core-portfolio-holding",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Portfolio-construction claim about Sharpe and volatility; the GLD price cannot settle it."
+  },
+  "usd/fed-easing-wont-sink-dollar": {
+    "thesis_id": "usd/fed-easing-wont-sink-dollar",
+    "kind": "level",
+    "direction": "down",
+    "expect": "avoid",
+    "level": 100.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "He rules out DXY falling to 100 during Fed easing; tested as DXY avoiding 100 or below."
+  },
+  "usd/offshore-dollar-shortage": {
+    "thesis_id": "usd/offshore-dollar-shortage",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns offshore funding costs and Fed facilities in a future credit crunch; DXY does not settle it."
+  },
+  "banking-credit/offshore-dollar-debt-crisis-abroad-first": {
+    "thesis_id": "banking-credit/offshore-dollar-debt-crisis-abroad-first",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Defaults and crises abroad cannot be measured by DXY."
+  },
+  "rates-bonds/sovereign-debt-crisis-bond-rejection": {
+    "thesis_id": "rates-bonds/sovereign-debt-crisis-bond-rejection",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural crisis claim with no yield level or deadline; the 10-year yield alone cannot settle it."
+  },
+  "usd/washed-out-dollar-rebounds": {
+    "thesis_id": "usd/washed-out-dollar-rebounds",
+    "kind": "move",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2025-07-15",
+    "reason": "Dollar rebound from a bearish extreme; no size stated, so the default 10% surge applied to DXY."
+  },
+  "portfolio-process/equity-correction-2025": {
+    "thesis_id": "portfolio-process/equity-correction-2025",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2025-12-31",
+    "reason": "Correction of about 10% in H2 2025, tested on SPY."
+  },
+  "fx-em-asia/japan-sacrifices-yen-to-save-jgbs": {
+    "thesis_id": "fx-em-asia/japan-sacrifices-yen-to-save-jgbs",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Policy claim about BoJ and JGBs; no USD/JPY level or size stated."
+  },
+  "usd/dollar-as-geopolitical-weapon": {
+    "thesis_id": "usd/dollar-as-geopolitical-weapon",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political claim; DXY cannot settle it."
+  },
+  "usd/milkshake-takes-years": {
+    "thesis_id": "usd/milkshake-takes-years",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Timing of a terminal dollar spike with no level or size given."
+  },
+  "gold-silver/gold-miners-tactical-pullback": {
+    "thesis_id": "gold-silver/gold-miners-tactical-pullback",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about miners and relative performance versus gold; GLD is a different instrument."
+  },
+  "inflation-deflation/us-inflation-stickier-than-expected": {
+    "thesis_id": "inflation-deflation/us-inflation-stickier-than-expected",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about CPI versus consensus expectations, which the CPI index level alone cannot settle."
+  },
+  "usd/dollar-outperforms-other-fiat": {
+    "thesis_id": "usd/dollar-outperforms-other-fiat",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Relative outperformance versus fiat currencies with no level or size; DXY is a partial basket."
+  },
+  "stablecoins-crypto/bitcoin-wont-replace-dollar-system": {
+    "thesis_id": "stablecoins-crypto/bitcoin-wont-replace-dollar-system",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Monetary-system claim; DXY does not settle it."
+  },
+  "usd/do-not-bet-against-dollar": {
+    "thesis_id": "usd/do-not-bet-against-dollar",
+    "kind": "move",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": 20.0,
+    "by": null,
+    "reason": "He rules out a disorderly dollar collapse; tested as DXY avoiding a 20% crash-size fall."
+  },
+  "equities/no-depression-style-bear-market": {
+    "thesis_id": "equities/no-depression-style-bear-market",
+    "kind": "move",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": 20.0,
+    "by": null,
+    "reason": "He rules out a depression-style bear market; tested as SPY avoiding a 20% bear-market fall."
+  },
+  "equities/summer-autumn-2024-selloff": {
+    "thesis_id": "equities/summer-autumn-2024-selloff",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2024-09-30",
+    "reason": "Correction and retest of lows by September 2024; default 10% correction on SPY."
+  },
+  "gold-silver/commercial-gold-shorts-signal-pullback": {
+    "thesis_id": "gold-silver/commercial-gold-shorts-signal-pullback",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2025-04-18",
+    "reason": "Gold pullback expected from extreme commercial shorts; default 10% pullback on GLD."
+  },
+  "fed-central-banks/fed-continues-cutting-2025": {
+    "thesis_id": "fed-central-banks/fed-continues-cutting-2025",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 4.4,
+    "move_pct": null,
+    "by": "2024-12-31",
+    "reason": "A December 2024 cut of 25bp takes the fed funds rate from 4.58 to about 4.33; tested as DFF at or below 4.4."
+  },
+  "energy-commodities/oil-eventually-150-plus": {
+    "thesis_id": "energy-commodities/oil-eventually-150-plus",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 150.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "WTI reaching $150 eventually; no firm deadline."
+  },
+  "energy-commodities/oil-near-term-downside": {
+    "thesis_id": "energy-commodities/oil-near-term-downside",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 70.0,
+    "move_pct": null,
+    "by": "2023-12-31",
+    "reason": "Crude falling into the $60s during 2023; tested as WTI at or below 70."
+  },
+  "equities/early-2023-flow-driven-rally": {
+    "thesis_id": "equities/early-2023-flow-driven-rally",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is a modest January rise with no size, plus dip-buying behavior; no level or move to test."
+  },
+  "inflation-deflation/inflation-deflation-whipsaw": {
+    "thesis_id": "inflation-deflation/inflation-deflation-whipsaw",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural regime-swing claim with no level."
+  },
+  "fx-em-asia/yen-carry-unwind-drains-liquidity": {
+    "thesis_id": "fx-em-asia/yen-carry-unwind-drains-liquidity",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns VIX and global assets after a carry unwind; USD/JPY is a different instrument and it is conditional."
+  },
+  "equities/tech-hit-hardest-by-rates-or-growth": {
+    "thesis_id": "equities/tech-hit-hardest-by-rates-or-growth",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional claim about Nasdaq relative to the S&P 500; SPY alone cannot settle it."
+  },
+  "de-dollarization/dollar-eventually-loses-reserve-status": {
+    "thesis_id": "de-dollarization/dollar-eventually-loses-reserve-status",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural reserve-status claim with no date; DXY cannot settle it."
+  },
+  "de-dollarization/oil-trade-stays-in-dollars": {
+    "thesis_id": "de-dollarization/oil-trade-stays-in-dollars",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Oil pricing currency claim; DXY does not settle it."
+  },
+  "gold-silver/gold-falls-first-in-liquidity-crisis": {
+    "thesis_id": "gold-silver/gold-falls-first-in-liquidity-crisis",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns gold in a future crisis; the Fed balance sheet series does not measure it."
+  },
+  "stablecoins-crypto/governments-resist-private-money": {
+    "thesis_id": "stablecoins-crypto/governments-resist-private-money",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Regulatory and political claim; the Bitcoin price cannot settle it."
+  },
+  "equities/second-half-2023-rollover": {
+    "thesis_id": "equities/second-half-2023-rollover",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2023-12-31",
+    "reason": "Rollover from summer highs in H2 2023; no size stated, so the default 10% correction on SPY."
+  },
+  "equities/march-2026-oil-shock-selloff": {
+    "thesis_id": "equities/march-2026-oil-shock-selloff",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 600.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "S&P near 6,000 is about 600 in SPY terms (SPY is roughly 1/10 of the index); tested SPY falling to 600 or below."
+  },
+  "gold-silver/gold-silver-2026-further-downside": {
+    "thesis_id": "gold-silver/gold-silver-2026-further-downside",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 55.0,
+    "move_pct": null,
+    "by": "2026-12-31",
+    "reason": "Silver to mid-$50s 200-day average; SLV is an ETF share price, not spot silver, so the $55 level in SLV units is only a rough proxy."
+  },
+  "equities/autumn-2026-us-selloff": {
+    "thesis_id": "equities/autumn-2026-us-selloff",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2026-10-26",
+    "reason": "Target is the moving average, whose value is not stated in the claim; cannot express it as a fixed SPY level."
+  },
+  "fed-central-banks/boj-ycc-bluff": {
+    "thesis_id": "fed-central-banks/boj-ycc-bluff",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "BoJ policy action; the 10y-2y US spread cannot settle it."
+  },
+  "energy-commodities/oil-goldilocks-range": {
+    "thesis_id": "energy-commodities/oil-goldilocks-range",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Framing about growth at different oil prices, not a price forecast."
+  },
+  "gold-silver/gold-tests-2000-early-2023": {
+    "thesis_id": "gold-silver/gold-tests-2000-early-2023",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2023-02-11",
+    "reason": "Gold $2,000 spot is not expressible in GLD units; do not convert between instruments."
+  },
+  "other/goldilocks-period-is-temporary": {
+    "thesis_id": "other/goldilocks-period-is-temporary",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Broad economic regime claim; gold series cannot settle it."
+  },
+  "portfolio-process/do-not-bet-fully-against-dollar": {
+    "thesis_id": "portfolio-process/do-not-bet-fully-against-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Portfolio advice with no stated size or deadline for a dollar surge."
+  },
+  "equities/january-2023-jobs-report-selloff": {
+    "thesis_id": "equities/january-2023-jobs-report-selloff",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2023-02-03",
+    "reason": "Claim is about equity reaction to a jobs release; the unemployment rate series cannot settle it."
+  },
+  "rates-bonds/inverted-curve-signals-us-recession": {
+    "thesis_id": "rates-bonds/inverted-curve-signals-us-recession",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2024-06-30",
+    "reason": "Claim is about recession or risk-off event, not a level or move of the spread."
+  },
+  "rates-bonds/higher-rates-net-tailwind-via-interest-income": {
+    "thesis_id": "rates-bonds/higher-rates-net-tailwind-via-interest-income",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns economic effects of rates, not the 10-year yield level."
+  },
+  "equities/march-2023-bank-failure-monday-bounce": {
+    "thesis_id": "equities/march-2023-bank-failure-monday-bounce",
+    "kind": "move",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 1.0,
+    "by": "2023-03-13",
+    "reason": "Expects about a 1% rise in the S&P 500 on March 13, tested on SPY from the first-seen value."
+  },
+  "rates-bonds/march-2023-two-year-rally-stalls": {
+    "thesis_id": "rates-bonds/march-2023-two-year-rally-stalls",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 4.03,
+    "move_pct": null,
+    "by": "2023-03-13",
+    "reason": "2-year yield flat or higher on March 13: reach at least the first-seen 4.03."
+  },
+  "gold-silver/liquidity-surge-lifts-precious-metals": {
+    "thesis_id": "gold-silver/liquidity-surge-lifts-precious-metals",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about metals and miners; Fed balance sheet series is a different instrument and no level or deadline."
+  },
+  "banking-credit/mortgage-fee-subsidy-weakens-credit-incentives": {
+    "thesis_id": "banking-credit/mortgage-fee-subsidy-weakens-credit-incentives",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Borrower behavior claim; mortgage rate cannot settle it."
+  },
+  "fed-central-banks/no-settling-at-three-percent": {
+    "thesis_id": "fed-central-banks/no-settling-at-three-percent",
+    "kind": "none",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Requires a sustained hold at about 3%, which a point-level test cannot capture and has no deadline."
+  },
+  "rates-bonds/missed-us-payment-lifts-treasuries": {
+    "thesis_id": "rates-bonds/missed-us-payment-lifts-treasuries",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a missed US payment."
+  },
+  "inflation-deflation/mmt-ends-in-hyperinflation": {
+    "thesis_id": "inflation-deflation/mmt-ends-in-hyperinflation",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim with open timing; the Fed balance sheet cannot settle it."
+  },
+  "fed-central-banks/equities-fall-after-first-cut": {
+    "thesis_id": "fed-central-banks/equities-fall-after-first-cut",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Depends on the timing of the first Fed cut, with no stated size or deadline."
+  },
+  "fx-em-asia/yen-and-dollar-strength-hits-risk-assets": {
+    "thesis_id": "fx-em-asia/yen-and-dollar-strength-hits-risk-assets",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional warning, not a forecast."
+  },
+  "portfolio-process/yen-dollar-liquidity-signals": {
+    "thesis_id": "portfolio-process/yen-dollar-liquidity-signals",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Analytical premise about signals, not a testable level."
+  },
+  "inflation-deflation/uk-inflation-forces-boe-hikes": {
+    "thesis_id": "inflation-deflation/uk-inflation-forces-boe-hikes",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "UK inflation and BoE policy; US CPI series is a different measure."
+  },
+  "rates-bonds/hawkish-fomc-minutes-hit-bonds-equities": {
+    "thesis_id": "rates-bonds/hawkish-fomc-minutes-hit-bonds-equities",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2023-08-18",
+    "reason": "Conditional on the tone of the minutes."
+  },
+  "gold-silver/gold-investors-hurt-before-fiat-end": {
+    "thesis_id": "gold-silver/gold-investors-hurt-before-fiat-end",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Cautionary claim about investors, with no level or deadline."
+  },
+  "gold-silver/gold-over-cash-five-years": {
+    "thesis_id": "gold-silver/gold-over-cash-five-years",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2028-09-06",
+    "reason": "Needs spot gold of $2,000 per ounce; GLD is a different instrument and cannot be converted."
+  },
+  "usd/dollar-most-important-variable": {
+    "thesis_id": "usd/dollar-most-important-variable",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Analytical premise, not a forecast."
+  },
+  "banking-credit/mortgage-rates-capped-by-debt": {
+    "thesis_id": "banking-credit/mortgage-rates-capped-by-debt",
+    "kind": "level",
+    "direction": "up",
+    "expect": "avoid",
+    "level": 10.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "He rules out mortgage rates returning to double digits without a debt crisis; tested that the rate does not reach 10%."
+  },
+  "gold-silver/gold-rises-gaza-invasion-week": {
+    "thesis_id": "gold-silver/gold-rises-gaza-invasion-week",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2023-10-27",
+    "reason": "Claim is relative to prior weekly close, not a level or percent move from the first-seen value."
+  },
+  "other/high-rates-threaten-us-housing": {
+    "thesis_id": "other/high-rates-threaten-us-housing",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on rates, and about housing outcomes rather than the mortgage rate."
+  },
+  "stablecoins-crypto/bitcoin-up-on-gaza-move-october-2023": {
+    "thesis_id": "stablecoins-crypto/bitcoin-up-on-gaza-move-october-2023",
+    "kind": "move",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 1.0,
+    "by": "2023-10-27",
+    "reason": "Bitcoin ends the week above its start; tested as a small rise from the first-seen value."
+  },
+  "energy-commodities/us-policy-tools-blunt-oil-spikes": {
+    "thesis_id": "energy-commodities/us-policy-tools-blunt-oil-spikes",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about policy effectiveness with no price level or size; WTI cannot settle it."
+  },
+  "fed-central-banks/priced-in-dovish-fomc-disappoints": {
+    "thesis_id": "fed-central-banks/priced-in-dovish-fomc-disappoints",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Needs event-window returns around two FOMC meetings, with no level or move size stated."
+  },
+  "geopolitics/us-retaliates-against-dollar-rivals": {
+    "thesis_id": "geopolitics/us-retaliates-against-dollar-rivals",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political and geopolitical claim; DXY cannot settle it."
+  },
+  "rates-bonds/treasury-auctions-will-not-fail": {
+    "thesis_id": "rates-bonds/treasury-auctions-will-not-fail",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Concerns auction coverage, not a 10-year yield level."
+  },
+  "usd/leaving-dollar-strengthens-it": {
+    "thesis_id": "usd/leaving-dollar-strengthens-it",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a shift away from dollar pricing; no level or size."
+  },
+  "fed-central-banks/fed-eases-too-early": {
+    "thesis_id": "fed-central-banks/fed-eases-too-early",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about Fed policy timing, with no CPI level or size."
+  },
+  "equities/weaker-dollar-lifts-asset-prices": {
+    "thesis_id": "equities/weaker-dollar-lifts-asset-prices",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is what a falling dollar causes in other assets; the DXY range is only the trigger."
+  },
+  "banking-credit/deflationary-credit-contraction-risk": {
+    "thesis_id": "banking-credit/deflationary-credit-contraction-risk",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Ever-present risk claim with no level or deadline."
+  },
+  "usd/strong-dollar-forces-reset": {
+    "thesis_id": "usd/strong-dollar-forces-reset",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Policy-response claim with no DXY level."
+  },
+  "rates-bonds/forced-foreign-treasury-selling": {
+    "thesis_id": "rates-bonds/forced-foreign-treasury-selling",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Depends on foreign holdings data and is conditional on stress; no yield level."
+  },
+  "de-dollarization/china-no-gold-backed-yuan": {
+    "thesis_id": "de-dollarization/china-no-gold-backed-yuan",
+    "kind": "none",
+    "direction": "up",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Policy claim about China's currency; GLD price cannot settle it."
+  },
+  "usd/dollar-dip-around-2024-cut": {
+    "thesis_id": "usd/dollar-dip-around-2024-cut",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 100.0,
+    "move_pct": null,
+    "by": "2024-09-15",
+    "reason": "DXY expected to break 102 and touch 100 around the September 2024 cut."
+  },
+  "fx-em-asia/em-assets-fall-when-dollar-rises": {
+    "thesis_id": "fx-em-asia/em-assets-fall-when-dollar-rises",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Concerns EM assets, a different instrument from DXY."
+  },
+  "usd/dxy-breakout-above-111-115": {
+    "thesis_id": "usd/dxy-breakout-above-111-115",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-12-31",
+    "reason": "Claim is about what a break above 115 would cause, not whether it is reached."
+  },
+  "usd/dollar-crises-start-abroad": {
+    "thesis_id": "usd/dollar-crises-start-abroad",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about crisis sequencing; DXY cannot settle it."
+  },
+  "usd/trump-wants-weaker-dollar": {
+    "thesis_id": "usd/trump-wants-weaker-dollar",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Mainly about administration intent; no DXY level or size."
+  },
+  "fed-central-banks/fed-balance-sheet-expands-again": {
+    "thesis_id": "fed-central-banks/fed-balance-sheet-expands-again",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 10000000.0,
+    "move_pct": null,
+    "by": "2027-12-31",
+    "reason": "Fed total assets reach $10 trillion, which is 10,000,000 in $m, by December 2027."
+  },
+  "gold-silver/central-banks-shift-reserves-to-gold": {
+    "thesis_id": "gold-silver/central-banks-shift-reserves-to-gold",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Concerns central bank reserve data, not the GLD price."
+  },
+  "equities/april-2025-short-term-bottom": {
+    "thesis_id": "equities/april-2025-short-term-bottom",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-04-16",
+    "reason": "Short-term low and bounce with no level or size; depends on the path of the low."
+  },
+  "fed-central-banks/fed-easing-only-dents-dollar": {
+    "thesis_id": "fed-central-banks/fed-easing-only-dents-dollar",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on new QE and describes a fall and recovery with no level."
+  },
+  "equities/us-financials-weaken-late-2025": {
+    "thesis_id": "equities/us-financials-weaken-late-2025",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-09-30",
+    "reason": "Target is Goldman Sachs and the financial sector, not SPY."
+  },
+  "equities/ai-bubble-washout": {
+    "thesis_id": "equities/ai-bubble-washout",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "About AI-linked stocks, not the S&P 500 overall; no level or size."
+  },
+  "stablecoins-crypto/stablecoins-as-consequential-as-gold-exit": {
+    "thesis_id": "stablecoins-crypto/stablecoins-as-consequential-as-gold-exit",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about monetary regime; DXY cannot settle it."
+  },
+  "stablecoins-crypto/stablecoins-erode-foreign-monetary-sovereignty": {
+    "thesis_id": "stablecoins-crypto/stablecoins-erode-foreign-monetary-sovereignty",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about foreign monetary sovereignty."
+  },
+  "gold-silver/market-forces-remonetize-gold": {
+    "thesis_id": "gold-silver/market-forces-remonetize-gold",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about gold's monetary role, not a GLD price."
+  },
+  "fed-central-banks/reserve-management-not-qe": {
+    "thesis_id": "fed-central-banks/reserve-management-not-qe",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about the character of the program; no balance sheet level."
+  },
+  "fx-em-asia/weak-yen-destabilizes-china": {
+    "thesis_id": "fx-em-asia/weak-yen-destabilizes-china",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a much weaker yen, with no USD/JPY level; about its effects on China."
+  },
+  "de-dollarization/stablecoins-drive-global-dollarization": {
+    "thesis_id": "de-dollarization/stablecoins-drive-global-dollarization",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "About stablecoin adoption abroad; DXY is a different instrument."
+  },
+  "stablecoins-crypto/stablecoins-become-us-geopolitical-tool": {
+    "thesis_id": "stablecoins-crypto/stablecoins-become-us-geopolitical-tool",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political claim about US use of stablecoins; DXY cannot settle it."
+  },
+  "geopolitics/russia-returns-to-dollar-system": {
+    "thesis_id": "geopolitics/russia-returns-to-dollar-system",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Diplomatic claim about peace talks; DXY cannot settle it."
+  },
+  "gold-silver/us-government-stockpiles-gold-silver": {
+    "thesis_id": "gold-silver/us-government-stockpiles-gold-silver",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about a US government purchase program (policy), not a price level or move in SLV; the price effect is only a side argument with no stated size."
+  },
+  "portfolio-process/us-rate-knock-on-effects": {
+    "thesis_id": "portfolio-process/us-rate-knock-on-effects",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim compares foreign market dislocations to US stress; the US 10-year yield alone cannot settle it."
+  },
+  "rates-bonds/short-covering-treasury-rally-late-2026": {
+    "thesis_id": "rates-bonds/short-covering-treasury-rally-late-2026",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2026-11-30",
+    "reason": "Tests a near-term fall in the 10-year yield from 5.31; no size stated so the pullback default of 10% is used, deadline set to the weeks after early October."
+  },
+  "equities/fed-hike-policy-mistake-selloff": {
+    "thesis_id": "equities/fed-hike-policy-mistake-selloff",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2027-01-04",
+    "reason": "Claim is about a US equity sell-off but the series is the fed funds rate, which cannot settle it."
+  },
+  "fx-em-asia/china-qe-like-stimulus-against-deflation": {
+    "thesis_id": "fx-em-asia/china-qe-like-stimulus-against-deflation",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim concerns the PBoC balance sheet and Chinese prices; the Fed balance sheet is a different instrument."
+  },
+  "gold-silver/gold-bull-market-will-end": {
+    "thesis_id": "gold-silver/gold-bull-market-will-end",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "No date or price given, and a structural claim about a future bear market that GLD cannot settle."
+  },
+  "de-dollarization/falling-dollar-in-crisis-is-warning-sign": {
+    "thesis_id": "de-dollarization/falling-dollar-in-crisis-is-warning-sign",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional claim about what a falling dollar would signal, not a forecast of a level or move."
+  },
+  "rates-bonds/late-2023-treasury-rally-reverses": {
+    "thesis_id": "rates-bonds/late-2023-treasury-rally-reverses",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Yields are to rise again but no level or size is given, so no test can be set."
+  },
+  "geopolitics/russia-sanctions-backfire": {
+    "thesis_id": "geopolitics/russia-sanctions-backfire",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural geopolitical claim with no timing or DXY level."
+  },
+  "rates-bonds/markets-reprice-2024-fed-cuts": {
+    "thesis_id": "rates-bonds/markets-reprice-2024-fed-cuts",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Concerns futures pricing and is conditional on Fed signals; the fed funds rate does not settle it."
+  },
+  "usd/yuan-devaluation-lifts-dollar": {
+    "thesis_id": "usd/yuan-devaluation-lifts-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a yuan devaluation, with no size given for the DXY rise."
+  },
+  "inflation-deflation/debt-deflation-lifts-dollar": {
+    "thesis_id": "inflation-deflation/debt-deflation-lifts-dollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional 'if debt has consequences' claim with no level or size."
+  },
+  "inflation-deflation/no-us-hyperinflation-while-external-dollar-demand": {
+    "thesis_id": "inflation-deflation/no-us-hyperinflation-while-external-dollar-demand",
+    "kind": "none",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional structural claim about hyperinflation, which DXY cannot settle."
+  },
+  "other/extreme-two-way-volatility-late-2020s": {
+    "thesis_id": "other/extreme-two-way-volatility-late-2020s",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claims extreme two-way volatility with no VIX level or move size."
+  },
+  "usd/no-proactive-us-devaluation": {
+    "thesis_id": "usd/no-proactive-us-devaluation",
+    "kind": "none",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "A policy claim; DXY level cannot show whether a deliberate devaluation occurred."
+  },
+  "de-dollarization/central-banks-keep-buying-gold": {
+    "thesis_id": "de-dollarization/central-banks-keep-buying-gold",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Concerns central bank purchases, not the GLD price."
+  },
+  "fx-em-asia/usdjpy-post-intervention-dip-to-150": {
+    "thesis_id": "fx-em-asia/usdjpy-post-intervention-dip-to-150",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 150.0,
+    "move_pct": null,
+    "by": null,
+    "reason": "USD/JPY expected to fall to about 150; no deadline given."
+  },
+  "fx-em-asia/china-dollar-shortage-if-trade-stops": {
+    "thesis_id": "fx-em-asia/china-dollar-shortage-if-trade-stops",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on trade halting and about China's funding stress, which DXY cannot settle."
+  },
+  "banking-credit/us-rescues-itself-before-eurodollar": {
+    "thesis_id": "banking-credit/us-rescues-itself-before-eurodollar",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim about the order of policy support, not testable on DXY."
+  },
+  "banking-credit/no-gfc-within-six-months": {
+    "thesis_id": "banking-credit/no-gfc-within-six-months",
+    "kind": "move",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": 20.0,
+    "by": "2025-01-07",
+    "reason": "Rules out a multi-year bear market, tested as SPY not falling 20% by early January 2025."
+  },
+  "equities/h2-2024-selloff-or-melt-up": {
+    "thesis_id": "equities/h2-2024-selloff-or-melt-up",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-01-07",
+    "reason": "Two-sided either/or outcome (sell-off or 20-30% surge) cannot be a single directional test."
+  },
+  "geopolitics/trump-win-boosts-us-economy": {
+    "thesis_id": "geopolitics/trump-win-boosts-us-economy",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Economic and political claim; the 2-year yield does not settle it."
+  },
+  "gold-silver/silver-to-40-60": {
+    "thesis_id": "gold-silver/silver-to-40-60",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Target is in silver spot dollars, but the series is the SLV ETF price; no conversion."
+  },
+  "banking-credit/china-bank-leverage-deflation": {
+    "thesis_id": "banking-credit/china-bank-leverage-deflation",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "About China's economy; the series is US CPI, a different measure."
+  },
+  "gold-silver/silver-near-term-rally-august-2024": {
+    "thesis_id": "gold-silver/silver-near-term-rally-august-2024",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Silver spot target of about $29 versus the SLV series in different units; no size stated either."
+  },
+  "inflation-deflation/qe-not-inflationary-without-bank-lending": {
+    "thesis_id": "inflation-deflation/qe-not-inflationary-without-bank-lending",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim about inflation and bank lending, not the balance sheet size."
+  },
+  "gold-silver/silver-commercial-shorts-increase-october-2024": {
+    "thesis_id": "gold-silver/silver-commercial-shorts-increase-october-2024",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2024-10-27",
+    "reason": "A COT positioning call, not testable with the SLV price."
+  },
+  "gold-silver/silver-short-squeeze-to-40-50": {
+    "thesis_id": "gold-silver/silver-short-squeeze-to-40-50",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional squeeze scenario, and a silver spot target versus the SLV series."
+  },
+  "banking-credit/china-dollar-lending-fails-in-crunch": {
+    "thesis_id": "banking-credit/china-dollar-lending-fails-in-crunch",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "About Chinese dollar lending in a credit contraction, not DXY."
+  },
+  "de-dollarization/china-saudi-dollar-bond-not-game-changer": {
+    "thesis_id": "de-dollarization/china-saudi-dollar-bond-not-game-changer",
+    "kind": "none",
+    "direction": "down",
+    "expect": "avoid",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about control of dollar flows; DXY does not settle it."
+  },
+  "stablecoins-crypto/bitcoin-near-term-100k": {
+    "thesis_id": "stablecoins-crypto/bitcoin-near-term-100k",
+    "kind": "level",
+    "direction": "up",
+    "expect": "reach",
+    "level": 100000.0,
+    "move_pct": null,
+    "by": "2025-02-24",
+    "reason": "Bitcoin to reach $100,000 within a few months of 24 Nov 2024."
+  },
+  "usd/overbought-dollar-pullback-late-2024": {
+    "thesis_id": "usd/overbought-dollar-pullback-late-2024",
+    "kind": "move",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": "2025-01-31",
+    "reason": "Near-term DXY pullback with no size given, so the default 10% pullback applies."
+  },
+  "other/china-repatriation-hits-australia-canada-property": {
+    "thesis_id": "other/china-repatriation-hits-australia-canada-property",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional claim about Australian and Canadian property; the Fed balance sheet cannot settle it."
+  },
+  "other/us-labor-weakness-adds-global-pressure": {
+    "thesis_id": "other/us-labor-weakness-adds-global-pressure",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on rising unemployment, and about its effect on global growth, with no level given."
+  },
+  "gold-silver/gold-tests-3000-february-2025": {
+    "thesis_id": "gold-silver/gold-tests-3000-february-2025",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-02-09",
+    "reason": "The $3,000 target is gold spot, but the series is GLD in different units; no conversion."
+  },
+  "energy-commodities/canada-dependent-on-us-oil-buyer": {
+    "thesis_id": "energy-commodities/canada-dependent-on-us-oil-buyer",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Relative economic damage to Canada vs US cannot be settled by the WTI price series."
+  },
+  "equities/early-2025-headline-driven-market": {
+    "thesis_id": "equities/early-2025-headline-driven-market",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about what drives moves (headlines vs data), not a level or move in SPY."
+  },
+  "equities/february-10-2025-tariff-lower-open": {
+    "thesis_id": "equities/february-10-2025-tariff-lower-open",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-02-10",
+    "reason": "Claim is about the open vs prior close on one day; the series is a daily close and cannot test the open."
+  },
+  "banking-credit/us-crisis-hurts-foreign-banks": {
+    "thesis_id": "banking-credit/us-crisis-hurts-foreign-banks",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Structural claim about foreign banks and relative performance in a hypothetical crisis; DXY cannot settle it."
+  },
+  "inflation-deflation/copper-drop-lowers-us-inflation": {
+    "thesis_id": "inflation-deflation/copper-drop-lowers-us-inflation",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "No level or size stated for CPI and no deadline; inflation easing is a rate of change, not a CPI index level."
+  },
+  "rates-bonds/trump-administration-seeks-lower-rates": {
+    "thesis_id": "rates-bonds/trump-administration-seeks-lower-rates",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about policy intent, not a yield forecast."
+  },
+  "de-dollarization/milkshake-ends-capital-leaves-us": {
+    "thesis_id": "de-dollarization/milkshake-ends-capital-leaves-us",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Eventual capital outflows with no date; DXY does not measure capital flows."
+  },
+  "fx-em-asia/euro-2025-spike-rolls-over": {
+    "thesis_id": "fx-em-asia/euro-2025-spike-rolls-over",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about EUR/USD, a different instrument from DXY, and gives no size."
+  },
+  "portfolio-process/buying-april-2025-selloff": {
+    "thesis_id": "portfolio-process/buying-april-2025-selloff",
+    "kind": "move",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": 10.0,
+    "by": null,
+    "reason": "Equities expected to trade meaningfully above April 2025 levels; default 10% rise from first-seen SPY."
+  },
+  "rates-bonds/tlt-falls-into-summer-2025": {
+    "thesis_id": "rates-bonds/tlt-falls-into-summer-2025",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2025-08-31",
+    "reason": "Claim concerns TLT price vs its April lows; the series is the 10-year yield, a different instrument."
+  },
+  "de-dollarization/china-needs-dollars-for-commodities": {
+    "thesis_id": "de-dollarization/china-needs-dollars-for-commodities",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Currency settlement of China's imports is not measured by DXY."
+  },
+  "portfolio-process/hard-assets-hold-up-if-dollar-falls": {
+    "thesis_id": "portfolio-process/hard-assets-hold-up-if-dollar-falls",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on a dollar decline and about real estate and gold prices, not DXY itself."
+  },
+  "usd/dxy-tests-96-97-support": {
+    "thesis_id": "usd/dxy-tests-96-97-support",
+    "kind": "level",
+    "direction": "down",
+    "expect": "reach",
+    "level": 97.0,
+    "move_pct": null,
+    "by": "2025-07-15",
+    "reason": "DXY expected to slip into the 96-97 zone; test reaching at most 97 by mid-July 2025."
+  },
+  "de-dollarization/em-yuan-debt-swaps-stay-limited": {
+    "thesis_id": "de-dollarization/em-yuan-debt-swaps-stay-limited",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about EM debt currency shares, not settled by DXY."
+  },
+  "usd/argentina-swap-not-repaid": {
+    "thesis_id": "usd/argentina-swap-not-repaid",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Argentine repayment of the swap line is not measured by the 10-year yield."
+  },
+  "stablecoins-crypto/issuers-compete-for-dollar-balances": {
+    "thesis_id": "stablecoins-crypto/issuers-compete-for-dollar-balances",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Stablecoin issuance competition cannot be settled by DXY."
+  },
+  "inflation-deflation/japan-tolerates-inflation-weak-yen": {
+    "thesis_id": "inflation-deflation/japan-tolerates-inflation-weak-yen",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Policy stance claim with no USD/JPY level given; 'weak yen' is not a number."
+  },
+  "energy-commodities/us-controls-venezuela-oil": {
+    "thesis_id": "energy-commodities/us-controls-venezuela-oil",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Political control of Venezuelan oil is not settled by WTI price."
+  },
+  "gold-silver/gold-consolidates-near-highs-early-2026": {
+    "thesis_id": "gold-silver/gold-consolidates-near-highs-early-2026",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Sideways consolidation with no stated range or size cannot be expressed as a level or move."
+  },
+  "portfolio-process/invest-alongside-strategic-capital": {
+    "thesis_id": "portfolio-process/invest-alongside-strategic-capital",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about a basket of OSC-backed companies; the Fed balance sheet series cannot settle it."
+  },
+  "us-fiscal-debt/defense-budget-rivals-qe": {
+    "thesis_id": "us-fiscal-debt/defense-budget-rivals-qe",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Claim is about market effects of a defense budget, not a Fed balance sheet level."
+  },
+  "gold-silver/physical-silver-holders-stay-put": {
+    "thesis_id": "gold-silver/physical-silver-holders-stay-put",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Holder selling behavior is not settled by the SLV price."
+  },
+  "geopolitics/kharg-island-cuts-iran-oil-income": {
+    "thesis_id": "geopolitics/kharg-island-cuts-iran-oil-income",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional claim about US control of Kharg Island and Iranian exports; WTI cannot settle it."
+  },
+  "inflation-deflation/fertilizer-shortage-cuts-crop-yields": {
+    "thesis_id": "inflation-deflation/fertilizer-shortage-cuts-crop-yields",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Crop yields are not measured by the 10-year Treasury yield."
+  },
+  "equities/hormuz-resolution-relief-rally": {
+    "thesis_id": "equities/hormuz-resolution-relief-rally",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Conditional on the crisis ending, with no size; relief rally in days after resolution is not a fixed move from first-seen value."
+  },
+  "gold-silver/fed-hike-hits-gold-silver": {
+    "thesis_id": "gold-silver/fed-hike-hits-gold-silver",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2026-08-31",
+    "reason": "Conditional on a Fed hike and about gold and silver prices, not the fed funds rate series."
+  },
+  "usd/dxy-august-2026-peak": {
+    "thesis_id": "usd/dxy-august-2026-peak",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2026-09-30",
+    "reason": "Timing call of a peak then reversal with no level or size; cannot be expressed as a level or move from first-seen."
+  },
+  "energy-commodities/spr-depletion-risk": {
+    "thesis_id": "energy-commodities/spr-depletion-risk",
+    "kind": "none",
+    "direction": "down",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "SPR inventory levels are not measured by WTI price."
+  },
+  "fx-em-asia/us-treasury-repeat-yen-intervention": {
+    "thesis_id": "fx-em-asia/us-treasury-repeat-yen-intervention",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": null,
+    "reason": "Whether the Treasury intervenes again is an event, not a USD/JPY level or move."
+  },
+  "de-dollarization/dollar-killer-hype-cycle": {
+    "thesis_id": "de-dollarization/dollar-killer-hype-cycle",
+    "kind": "none",
+    "direction": "up",
+    "expect": "reach",
+    "level": null,
+    "move_pct": null,
+    "by": "2026-10-06",
+    "reason": "Claim is about commentary and schemes failing; DXY with no level cannot settle it."
+  }
+}

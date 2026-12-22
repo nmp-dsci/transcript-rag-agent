@@ -1,0 +1,134 @@
+{
+  "video_id": "Bej0-8r8Rmk",
+  "upload_date": "2026-06-07",
+  "title": "How the U.S. flipped Triffin's Dilemma into a USD Dagger & why the Rest of the World cant stop it.",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "extract-v1",
+  "extracted_at": "2026-12-21T08:38:12.214608Z",
+  "topics": [
+    {
+      "topic": "usd",
+      "share": 0.35
+    },
+    {
+      "topic": "banking-credit",
+      "share": 0.2
+    },
+    {
+      "topic": "de-dollarization",
+      "share": 0.15
+    },
+    {
+      "topic": "geopolitics",
+      "share": 0.1
+    },
+    {
+      "topic": "energy-commodities",
+      "share": 0.1
+    },
+    {
+      "topic": "gold-silver",
+      "share": 0.05
+    },
+    {
+      "topic": "fed-central-banks",
+      "share": 0.05
+    }
+  ],
+  "calls": [
+    {
+      "chunk_index": 14,
+      "quote": "they can use all that US dollar debt as a weapon and a form of control against the rest of the world.",
+      "statement": "The US Treasury and Fed, as the only creators of base money, can use the world's dollar-denominated debt as a weapon and tool of control over other countries.",
+      "kind": "thesis",
+      "topic": "usd",
+      "subject": "US dollar weaponization",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": false,
+      "would_confirm": "The US keeps using sanctions, dollar clearing restrictions, reserve freezes or withheld swap lines to extract concessions from other countries.",
+      "would_refute": "The US loses the practical ability to coerce through dollar access, for example because sanctions and dollar clearing stop having effect.",
+      "id": "Bej0-8r8Rmk#1",
+      "video_id": "Bej0-8r8Rmk",
+      "upload_date": "2026-06-07",
+      "chunk_id": "chunk:Bej0-8r8Rmk:14",
+      "start_seconds": 1028.72
+    },
+    {
+      "chunk_index": 16,
+      "quote": "they were building their own prison and there is no way out because they are so short the currency that they cannot print and they cannot pay off",
+      "statement": "The rest of the world cannot escape its dependence on the dollar because it is structurally short dollars it cannot create.",
+      "kind": "thesis",
+      "topic": "usd",
+      "subject": "global dependence on dollar funding",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Offshore dollar debt and dollar funding demand stay high or grow, and other countries fail to reduce dollar dependence.",
+      "would_refute": "Offshore dollar liabilities shrink materially and major economies fund trade and debt in non-dollar currencies without stress.",
+      "id": "Bej0-8r8Rmk#2",
+      "video_id": "Bej0-8r8Rmk",
+      "upload_date": "2026-06-07",
+      "chunk_id": "chunk:Bej0-8r8Rmk:16",
+      "start_seconds": 1190.16
+    },
+    {
+      "chunk_index": 17,
+      "quote": "when dollars get scarce, the US, if they choose to, and they don't always choose to, but if they choose to, they can use that to squeeze the rest of the world",
+      "statement": "In a dollar shortage, the US can choose to withhold swap lines and squeeze other countries, because there is no lender of last resort in the Eurodollar market.",
+      "kind": "thesis",
+      "topic": "fed-central-banks",
+      "subject": "Fed swap lines",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": "If dollars become scarce offshore and the US chooses not to provide swap lines",
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "In a future dollar funding squeeze the Fed withholds or conditions swap lines and foreign borrowers come under pressure.",
+      "would_refute": "The Fed provides swap lines automatically and without conditions in every dollar squeeze, leaving no leverage over foreign borrowers.",
+      "id": "Bej0-8r8Rmk#3",
+      "video_id": "Bej0-8r8Rmk",
+      "upload_date": "2026-06-07",
+      "chunk_id": "chunk:Bej0-8r8Rmk:17",
+      "start_seconds": 1269.919
+    },
+    {
+      "chunk_index": 20,
+      "quote": "this is also why despite all of the talk about ddollarization and about all of the talk about the rest of the world moving away from the dollar as the global reserve currency, it's all largely a myth.",
+      "statement": "De-dollarization is largely a myth, and the dollar will remain the dominant global reserve currency.",
+      "kind": "thesis",
+      "topic": "de-dollarization",
+      "subject": "dollar reserve currency status",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "The dollar's share of FX turnover, cross-border lending, trade invoicing and foreign Treasury holdings stays at or near record levels.",
+      "would_refute": "The dollar's shares of reserves, trade invoicing, FX turnover and cross-border lending fall sharply and foreign holdings of Treasuries decline.",
+      "id": "Bej0-8r8Rmk#4",
+      "video_id": "Bej0-8r8Rmk",
+      "upload_date": "2026-06-07",
+      "chunk_id": "chunk:Bej0-8r8Rmk:20",
+      "start_seconds": 1498.0
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

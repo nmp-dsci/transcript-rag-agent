@@ -1,0 +1,99 @@
+{
+  "video_id": "9xBUjtHV2AM",
+  "upload_date": "2023-10-02",
+  "title": "The threat of future rate hikes has investors begging The Fed to rip-off the bandage now",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "extract-v1",
+  "extracted_at": "2026-12-21T05:39:57.116216Z",
+  "topics": [
+    {
+      "topic": "fed-central-banks",
+      "share": 0.4
+    },
+    {
+      "topic": "equities",
+      "share": 0.3
+    },
+    {
+      "topic": "inflation-deflation",
+      "share": 0.1
+    },
+    {
+      "topic": "other",
+      "share": 0.2
+    }
+  ],
+  "calls": [
+    {
+      "chunk_index": 1,
+      "quote": "it's finally starting to Dawn on people that perhaps the FED isn't going to Pivot quite as quickly as they previously thought and perhaps rate cuts are not right around the corner",
+      "statement": "The Fed will not pivot to rate cuts as quickly as the market previously expected, and cuts are not imminent.",
+      "kind": "expectation",
+      "topic": "fed-central-banks",
+      "subject": "Fed rate cuts",
+      "direction": "higher-for-longer",
+      "horizon": "cyclical",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "The Fed holds or raises rates through the end of 2023 and into 2024 without cutting.",
+      "would_refute": "The Fed cuts rates within the next few months.",
+      "id": "9xBUjtHV2AM#1",
+      "video_id": "9xBUjtHV2AM",
+      "upload_date": "2023-10-02",
+      "chunk_id": "chunk:9xBUjtHV2AM:1",
+      "start_seconds": 64.76
+    },
+    {
+      "chunk_index": 2,
+      "quote": "we're in kind of this seasonally typical time of the year where things do typically get more volatile and we haven't had a lot of volatility yet this year",
+      "statement": "Market volatility is likely to rise in the seasonally volatile autumn period after a quiet year.",
+      "kind": "expectation",
+      "topic": "equities",
+      "subject": "market volatility",
+      "direction": "up",
+      "horizon": "tactical",
+      "horizon_text": "this time of the year",
+      "due_by": null,
+      "condition": null,
+      "conviction": "low",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Volatility measures such as the VIX and equity drawdowns increase in Q4 2023.",
+      "would_refute": "Volatility stays subdued through Q4 2023 with no notable sell-off.",
+      "id": "9xBUjtHV2AM#2",
+      "video_id": "9xBUjtHV2AM",
+      "upload_date": "2023-10-02",
+      "chunk_id": "chunk:9xBUjtHV2AM:2",
+      "start_seconds": 128.399
+    },
+    {
+      "chunk_index": 7,
+      "quote": "unless something changes from here I don't see the market really running away higher into the end of the fourth",
+      "statement": "US equity markets will not run away higher into the end of Q4 2023 and will trade sideways.",
+      "kind": "prediction",
+      "topic": "equities",
+      "subject": "US equity market",
+      "direction": "n/a",
+      "horizon": "tactical",
+      "horizon_text": "into the end of the fourth quarter",
+      "due_by": "2023-12-31",
+      "condition": "Unless something changes from current conditions",
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Major US equity indexes end Q4 2023 roughly flat or range-bound versus the start of October.",
+      "would_refute": "Major US equity indexes rally strongly through Q4 2023.",
+      "id": "9xBUjtHV2AM#3",
+      "video_id": "9xBUjtHV2AM",
+      "upload_date": "2023-10-02",
+      "chunk_id": "chunk:9xBUjtHV2AM:7",
+      "start_seconds": 453.639
+    }
+  ],
+  "dropped": [],
+  "error": null
+}
