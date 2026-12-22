@@ -182,6 +182,22 @@ def _status(thesis: Thesis, mark: Mark | None, res: Resolution | None = None) ->
     )
 
 
+def _target_text(res: Resolution, unit: str) -> str:
+    assert res.target is not None
+    up = res.test.direction == "up"
+    if res.test.expect == "avoid":
+        text = f"avoid: stays {'below' if up else 'above'} {_fmt(res.target, unit)}"
+    else:
+        text = f"{'≥' if up else '≤'} {_fmt(res.target, unit)}"
+    return text + (f" by {res.deadline}" if res.deadline else "")
+
+
+def _avoid_outcome(res: Resolution) -> str:
+    if res.verdict == "missed":
+        return f"broke on {res.hit_date}"
+    return "held" if res.verdict == "hit" else "holding so far"
+
+
 def _resolution_line(res: Resolution, unit: str) -> str:
     path = (
         f"since first seen: low {_fmt(res.trough_value, unit)} ({res.trough_date}) · "
@@ -190,15 +206,16 @@ def _resolution_line(res: Resolution, unit: str) -> str:
     if res.target is None or res.verdict == "untested":
         why = f" · no market test: {_e(res.note)}" if res.note else ""
         return f'<p class="res">{path}{why}</p>'
-    arrow = "≥" if res.test.direction == "up" else "≤"
-    by = f" by {res.test.by}" if res.test.by else ""
-    outcome = {
-        "hit": f"<b>hit {res.hit_date}</b>",
-        "missed": "<b>missed</b> (deadline passed)",
-        "pending": f"<b>not yet</b> · {res.progress or 0:.0%} of the way at best",
-    }[res.verdict]
+    if res.test.expect == "avoid":
+        outcome = f"<b>{_avoid_outcome(res)}</b>"
+    else:
+        outcome = {
+            "hit": f"<b>hit {res.hit_date}</b>",
+            "missed": "<b>missed</b> (deadline passed)",
+            "pending": f"<b>not yet</b> · {res.progress or 0:.0%} of the way at best",
+        }[res.verdict]
     return (
-        f'<p class="res">test: {arrow} {_fmt(res.target, unit)}{by} → {outcome} · {path}'
+        f'<p class="res">test: {_target_text(res, unit)} → {outcome} · {path}'
         f' <span class="sub">({_e(res.note)})</span></p>'
     )
 
@@ -246,10 +263,10 @@ def _core_table(
         res, ev = resolutions.get(t.id), evidence.get(t.id)
         status, source = effective_status(t, marks.get(t.id), res)
         if res and res.target is not None and res.verdict != "untested":
-            arrow = "≥" if res.test.direction == "up" else "≤"
-            test = f"{arrow} {_fmt(res.target, ev.unit if ev else '')}"
-            test += f" by {res.test.by}" if res.test.by else ""
-            if res.verdict == "pending":
+            test = _target_text(res, ev.unit if ev else "")
+            if res.test.expect == "avoid":
+                test += f" · {_avoid_outcome(res)}"
+            elif res.verdict == "pending":
                 test += f" · {res.progress or 0:.0%}"
         elif ev:
             test = f"{_e(ev.label)}: no numeric test"
@@ -415,7 +432,7 @@ def render_ledger(
 <div class="card">{_heatmap(good)}</div></section>
 
 <section id="core"><span class="eyebrow">core views</span><h2>What he keeps coming back to</h2>
-<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. Your marks override both.</p>
+<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. For a claim that something will <i>not</i> happen, reaching the level is the failure and holding to the deadline realises it. Repeating an idea renews its deadline by the original span. Your marks override both.</p>
 {_core_table(core, marks, evidence, resolutions)}
 </section>
 

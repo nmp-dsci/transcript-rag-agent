@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import asyncio
 import re
+import subprocess
+import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 from src.forecasts.ingest import backfill
-from src.forecasts.market import build_evidence, load_series_map, match_rule
+from src.forecasts.market import MarketReader, build_evidence, load_series_map, match_rule
 from src.forecasts.models import (
     Mark,
     SamplingPolicy,
@@ -70,16 +75,78 @@ def test_build_evidence_start_now_and_unmapped() -> None:
     assert ev.change > 0 and set(unmapped) == {"a/2", "a/3"}
 
 
-def test_market_reader_is_select_only() -> None:
-    text = Path("src/forecasts/market.py").read_text()
-    assert not re.search(r"\b(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b", text)
+def test_market_reader_only_selects_on_a_read_only_connection(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    executed: list[tuple[str, bool]] = []
+
+    class Conn:
+        read_only = False
+
+        def __enter__(self) -> Conn:
+            return self
+
+        def __exit__(self, *_exc: object) -> None:
+            return None
+
+        def execute(self, query: str, params: tuple[object, ...]) -> Conn:
+            executed.append((query, self.read_only))
+            return self
+
+        def fetchall(self) -> list[tuple[date, float]]:
+            return [(date(2024, 1, 2), 3)]
+
+    monkeypatch.setitem(sys.modules, "psycopg", SimpleNamespace(connect=lambda _dsn: Conn()))
+    assert MarketReader("dsn").series("k", date(2024, 1, 1)) == [(date(2024, 1, 2), 3.0)]
+    ((query, read_only),) = executed
+    assert read_only and query.lstrip().upper().startswith("SELECT")
 
 
-def test_forecasts_never_touches_chroma_directly() -> None:
-    for path in Path("src/forecasts").glob("*.py"):
-        text = path.read_text()
-        assert "chromadb" not in text and "src.rag.storage" not in text, path
-        assert "from src.api" not in text and "import src.api" not in text, path
+def test_forecasts_never_loads_chroma() -> None:
+    modules = [f"src.forecasts.{p.stem}" for p in Path("src/forecasts").glob("*.py")]
+    code = (
+        "import importlib, sys\n"
+        f"for name in {modules!r}: importlib.import_module(name)\n"
+        "assert 'chromadb' not in sys.modules\n"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True)
+
+
+@pytest.mark.parametrize(
+    ("subject", "series"),
+    [
+        ("goldilocks period toward a soft landing", None),
+        ("gold and the dollar rise together", "yahoo:DX-Y.NYB"),
+        ("de-dollarization is overstated", "none"),
+        ("stablecoins extend dollar reach", "none"),
+        ("wars and tariffs", "none"),
+        ("treasuries sell off", "fred:DGS10"),
+    ],
+)
+def test_series_terms_match_whole_words(subject: str, series: str | None) -> None:
+    rule = match_rule(_thesis("a/1", subject), load_series_map(Path("forecasts/series.yaml")))
+    assert (rule.series if rule else None) == series
+
+
+def test_backfill_fails_jobs_the_server_forgot() -> None:
+    class Corpus:
+        def videos(self) -> list[dict[str, object]]:
+            return []
+
+        def enqueue_video(self, video_id: str) -> str:
+            return f"job-{video_id}"
+
+        def jobs(self) -> list[dict[str, object]]:
+            return []
+
+    source = Source(
+        slug="s",
+        channel="@c",
+        census_at=datetime.now(UTC),
+        videos=[SourceVideo(video_id="a", upload_date=date(2024, 1, 1), included=True)],
+    )
+    report = backfill(source, Corpus(), sleep=lambda _s: None)  # type: ignore[arg-type]
+    assert set(report.failed) == {"a"}
 
 
 def test_last_mark_wins(tmp_path: Path) -> None:

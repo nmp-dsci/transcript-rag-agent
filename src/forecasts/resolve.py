@@ -15,6 +15,7 @@ Two steps, kept apart on purpose:
 from __future__ import annotations
 
 import asyncio
+import hashlib
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import date
@@ -25,6 +26,7 @@ from src.forecasts.models import (
     MarketTest,
     Mark,
     Resolution,
+    Stance,
     Status,
     Thesis,
     ThesisEvidence,
@@ -33,6 +35,7 @@ from src.forecasts.models import (
 
 RESOLVE_VERSION = "resolve-v2"
 BATCH = 30
+_RENEWING: frozenset[Stance] = frozenset({"asserts", "restates", "strengthens"})
 
 RESOLVE_SYSTEM = """You turn a macro commentator's theses into market tests. For each thesis \
 you get its claim, what would confirm or refute it, its due date if any, and the ONE market \
@@ -78,6 +81,11 @@ def test_rows(theses: list[Thesis], evidence: dict[str, ThesisEvidence]) -> list
     return rows
 
 
+def fingerprint(thesis: Thesis, evidence: ThesisEvidence) -> str:
+    """What a cached test was proposed for: the claim's title and its series."""
+    return hashlib.sha256(f"{evidence.series}\n{thesis.title}".encode()).hexdigest()[:16]
+
+
 async def propose_tests(
     theses: list[Thesis],
     evidence: dict[str, ThesisEvidence],
@@ -87,9 +95,14 @@ async def propose_tests(
     concurrency: int = 3,
     on_progress: Callable[[str], None] = lambda _m: None,
 ) -> dict[str, MarketTest]:
-    """Tests for every thesis that has market evidence; ``known`` tests are reused."""
-    tests = dict(known or {})
+    """Tests for every thesis that has market evidence. A ``known`` test is reused only while
+    the thesis title and series it was proposed for are unchanged."""
+    prints = {t.id: fingerprint(t, evidence[t.id]) for t in theses if t.id in evidence}
+    tests = {
+        tid: test for tid, test in (known or {}).items() if prints.get(tid) == test.fingerprint
+    }
     todo = [t for t in theses if t.id in evidence and t.id not in tests]
+    total = len(tests) + len(todo)
     batches = [todo[i : i + BATCH] for i in range(0, len(todo), BATCH)]
     gate = asyncio.Semaphore(max(1, concurrency))
 
@@ -106,13 +119,23 @@ async def propose_tests(
                 if not isinstance(item, dict) or item.get("thesis_id") not in wanted:
                     continue
                 try:
-                    tests[item["thesis_id"]] = MarketTest.model_validate(item)
+                    tid = item["thesis_id"]
+                    tests[tid] = MarketTest.model_validate({**item, "fingerprint": prints[tid]})
                 except Exception:
                     continue
-            on_progress(f"tests: {len(tests)} of {len(todo) + len(known or {})}")
+            on_progress(f"tests: {len(tests)} of {total}")
 
     await asyncio.gather(*(one(b) for b in batches))
     return tests
+
+
+def _deadline(thesis: Thesis, by: date | None) -> date | None:
+    """``by``, renewed by its original span from each call that repeats the idea. A ``by``
+    before he first said it is ignored."""
+    if by is None or by < thesis.first_seen:
+        return None
+    span = by - thesis.first_seen
+    return max([by, *(p.date + span for p in thesis.trajectory if p.stance in _RENEWING)])
 
 
 def resolve_one(
@@ -124,13 +147,8 @@ def resolve_one(
     today: date,
 ) -> Resolution | None:
     """Apply ``test`` to the daily path from first seen; None when there is no data."""
-    # The deadline is the test's own ``by``, but never before the last episode in which he
-    # repeated the idea: restating it renews it (a repeated thesis is not closed out by its
-    # first call's deadline).
-    deadline = max(test.by, thesis.last_seen) if test.by else None
+    deadline = _deadline(thesis, test.by)
     window_end = min(deadline or today, today)
-    if window_end < thesis.first_seen:  # a deadline before he first said it: ignore it
-        window_end = today
     path = [p for p in points if thesis.first_seen <= p[0] <= window_end]
     if not path:
         return None
@@ -144,6 +162,7 @@ def resolve_one(
         verdict="untested",
         start_value=start,
         window_end=window_end,
+        deadline=deadline,
         peak_value=peak[1],
         peak_date=peak[0],
         trough_value=trough[1],

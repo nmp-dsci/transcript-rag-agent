@@ -1538,6 +1538,11 @@ Plan of record: `.lavish/s29_milkshakes-forecast-ledger-plan.html`.
 - **Status (D3):** proposed from his own later statements ("as I said, this played out"
   is labelled *self-reported*), shown beside the market series, and set to realised or
   failed only by `forecasts mark`. The model never judges outcomes from memory.
+- **Market test:** `forecasts resolve` applies a model-proposed level or move to the daily
+  path since first seen (a market verdict ranks below your mark, above the proposal). Each call
+  that asserts, restates or strengthens an idea renews its deadline by the original span.
+- **Partial failures:** a topic whose consolidation fails keeps its previous theses; `update`
+  reports ingest failures and carries on without those videos.
 - **Market evidence:** read-only from market-getdata's `market.staging.series_values` as
   `market_ro`; `forecasts/series.yaml` maps a thesis subject to a series key in
   rotation-tracker's proxy style. Put `MARKET_RO_DATABASE_URL` (the P12 `market_ro` line of

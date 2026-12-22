@@ -6,6 +6,7 @@ publishes, nmp-central-ai registry P12) with plain SELECTs. Never fetches, never
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -44,10 +45,16 @@ def load_series_map(path: Path = SERIES_MAP_PATH) -> SeriesMap:
     ]
 
 
+def _has_term(text: str, term: str) -> bool:
+    """Whole-word match allowing a plural "s"; a trailing "*" allows any ending."""
+    end = "" if term.endswith("*") else r"s?(?![a-z0-9])"
+    return re.search(rf"(?<![a-z0-9]){re.escape(term.rstrip('*'))}{end}", text) is not None
+
+
 def match_rule(thesis: Thesis, mapping: SeriesMap) -> SeriesRule | None:
     text = f"{thesis.subject} {thesis.title}".lower()
     for rule in mapping:
-        if any(term in text for term in rule.match):
+        if any(_has_term(text, term) for term in rule.match):
             return rule
     return None
 

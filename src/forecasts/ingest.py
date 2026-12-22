@@ -50,10 +50,9 @@ def backfill(
     pending = set(job_to_video)
     while pending:
         sleep(poll_seconds)
-        for job in corpus.jobs():
-            job_id = str(job.get("id"))
-            if job_id not in pending:
-                continue
+        jobs = {str(job.get("id")): job for job in corpus.jobs()}
+        for job_id in [j for j in job_to_video if j in pending]:
+            job = jobs.get(job_id, {"status": "error", "error": "job lost: server restarted?"})
             status = job.get("status")
             if status == "done":
                 pending.discard(job_id)

@@ -10,7 +10,13 @@ from datetime import UTC, date, datetime
 from typing import Any
 
 from src.config import Settings
-from src.forecasts.models import STATUSES, Mark, SamplingPolicy
+from src.forecasts.models import (
+    STATUSES,
+    Mark,
+    SamplingPolicy,
+    Source,
+    VideoExtraction,
+)
 from src.forecasts.store import ForecastStore
 
 DEFAULT_SOURCE = "milkshakes-pod"
@@ -44,6 +50,7 @@ def add_forecasts_parser(subparsers: Any) -> None:
     extract.add_argument("--refresh", action="store_true")
     extract.add_argument("--model", default=EXTRACT_MODEL)
     extract.add_argument("--concurrency", type=int, default=4)
+    extract.set_defaults(skip_videos=frozenset())
 
     cons = sub.add_parser("consolidate", help="Group calls into theses (one call per topic)")
     cons.add_argument("--model", default=CONSOLIDATE_MODEL)
@@ -161,6 +168,7 @@ def _ingest(args: argparse.Namespace, store: ForecastStore) -> int:
         "ingest",
         {"at": datetime.now(UTC), "dry_run": args.dry_run, **report.__dict__},
     )
+    args.skip_videos = frozenset(report.failed)
     return 1 if report.failed else 0
 
 
@@ -173,7 +181,7 @@ def _extract(args: argparse.Namespace, store: ForecastStore) -> int:
     if source is None:
         _say("no source.json: run `forecasts census` first")
         return 2
-    videos = source.included()
+    videos = [v for v in source.included() if v.video_id not in args.skip_videos]
     if args.videos:
         wanted = set(args.videos.split(","))
         videos = [v for v in videos if v.video_id in wanted]
@@ -203,11 +211,21 @@ def _extract(args: argparse.Namespace, store: ForecastStore) -> int:
     return 1 if errors else 0
 
 
+def _sampled_extractions(store: ForecastStore, source: Source) -> list[VideoExtraction]:
+    """Extractions of the videos in the current sample; older picks stay on disk as cache."""
+    sampled = {v.video_id for v in source.included()}
+    return [x for x in store.extractions() if x.video_id in sampled]
+
+
 def _consolidate(args: argparse.Namespace, store: ForecastStore) -> int:
     from src.forecasts.consolidate import consolidate
     from src.forecasts.llm import SdkJsonLLM
 
-    extractions = [x for x in store.extractions() if not x.error]
+    source = store.read_source()
+    if source is None:
+        _say("no source.json: run `forecasts census` first")
+        return 2
+    extractions = [x for x in _sampled_extractions(store, source) if not x.error]
     failed: dict[str, str] = {}
     theses = asyncio.run(
         consolidate(
@@ -222,6 +240,9 @@ def _consolidate(args: argparse.Namespace, store: ForecastStore) -> int:
     if failed and not theses:
         _say("consolidate: every topic failed; theses.json left unchanged")
         return 1
+    if failed:
+        theses += [t for t in store.read_theses() if t.id.split("/")[0] in failed]
+        theses.sort(key=lambda t: (-t.episodes, t.first_seen, t.id))
     store.write_theses(theses)
     _say(f"consolidate: {len(theses)} theses → {store.theses_path}")
     for topic, error in failed.items():
@@ -271,7 +292,6 @@ def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
         return 2
     theses, evidence = store.read_theses(), store.read_evidence()
     known = {} if args.refresh else store.read_tests()
-    known = {k: v for k, v in known.items() if k in evidence}
     tests = asyncio.run(
         propose_tests(
             theses,
@@ -302,7 +322,7 @@ def _render(store: ForecastStore) -> int:
         return 2
     html = render_ledger(
         source,
-        store.extractions(),
+        _sampled_extractions(store, source),
         store.read_theses(),
         store.marks(),
         store.read_evidence(),
@@ -345,10 +365,16 @@ def _update(args: argparse.Namespace, settings: Settings, store: ForecastStore) 
         refresh=False,
         model=EXTRACT_MODEL,
         concurrency=4,
+        skip_videos=frozenset(),
     )
+
+    def ingest_step() -> int:
+        code = _ingest(ns, store)
+        return 0 if code == 1 else code
+
     steps = [
         lambda: _census(ns, settings, store),
-        lambda: _ingest(ns, store),
+        ingest_step,
         lambda: _extract(ns, store),
         lambda: _consolidate(argparse.Namespace(model=CONSOLIDATE_MODEL, concurrency=3), store),
         lambda: _evidence(store) if os.environ.get("MARKET_RO_DATABASE_URL") else 0,

@@ -26,6 +26,15 @@ def normalise(text: str) -> str:
     return _NON_WORD.sub(" ", text).strip()
 
 
+def _without_overlap(chunk: str, following: str) -> str:
+    """``following`` minus the leading words it repeats from the end of ``chunk``."""
+    head, tail = chunk.split(), following.split()
+    for size in range(min(len(head), len(tail)), 0, -1):
+        if head[-size:] == tail[:size]:
+            return " ".join(tail[size:])
+    return following
+
+
 def _locate(quote: str, chunks: list[ChunkText], cited: int) -> int | None:
     by_index = {c.chunk_index: normalise(c.text) for c in chunks}
     order = ([cited] if cited in by_index else []) + [i for i in by_index if i != cited]
@@ -34,7 +43,9 @@ def _locate(quote: str, chunks: list[ChunkText], cited: int) -> int | None:
         if quote in by_index[index]:
             return index
     for index in order:
-        if quote in by_index[index] + " " + by_index.get(index + 1, ""):
+        following = by_index.get(index + 1, "")
+        joins = (following, _without_overlap(by_index[index], following))
+        if any(quote in f"{by_index[index]} {tail}" for tail in joins):
             return index
     return None
 

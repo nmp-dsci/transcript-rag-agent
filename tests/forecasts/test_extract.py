@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 from datetime import date
 
+from src.forecasts.corpus_client import CorpusError
 from src.forecasts.extract import extract_many, extract_video, pilot_ids
 from src.forecasts.models import ChunkText, SourceVideo
 from src.forecasts.store import ForecastStore
@@ -104,3 +105,35 @@ def test_pilot_spreads_over_years() -> None:
     picked = pilot_ids(vids, 12)
     assert len(picked) == 12
     assert {int(p[:4]) for p in picked} == {2023, 2024, 2025, 2026}
+
+
+def test_quote_spanning_an_overlap_is_found() -> None:
+    chunks = [
+        ChunkText(chunk_index=0, text="the dollar will break out and then the squeeze begins"),
+        ChunkText(chunk_index=1, text="and then the squeeze begins for emerging markets"),
+    ]
+    quote = "will break out and then the squeeze begins for emerging"
+    calls, dropped = verify_calls("v", date(2024, 1, 1), [raw_call(quote=quote)], chunks)
+    assert calls and not dropped
+
+
+def test_failed_chunk_fetch_is_recorded_per_video(
+    tmp_path, video: SourceVideo, chunks: list[ChunkText]
+) -> None:
+    class Flaky(_Corpus):
+        def chunks(self, video_id: str) -> list[ChunkText]:
+            if video_id == "missing":
+                raise CorpusError("HTTP 404")
+            return self._chunks
+
+    missing = video.model_copy(update={"video_id": "missing"})
+    results = asyncio.run(
+        extract_many(
+            [missing, video],
+            corpus=Flaky(chunks),  # type: ignore[arg-type]
+            llm=FakeLLM(reply([raw_call()])),
+            store=ForecastStore(tmp_path),
+        )
+    )
+    errors = {x.video_id: x.error for x in results}
+    assert errors == {"missing": "CorpusError: HTTP 404", video.video_id: None}

@@ -21,12 +21,21 @@ def _path_text(res: Resolution | None) -> str:
         f" | path since first seen: low {res.trough_value:g} ({res.trough_date}), "
         f"high {res.peak_value:g} ({res.peak_date})"
     )
-    if res.target is not None and res.verdict != "untested":
-        text += f" | test: reach {res.target:g}"
-        text += f" by {res.test.by}" if res.test.by else ""
-        text += f" → {res.verdict}" + (f" on {res.hit_date}" if res.hit_date else "")
-        if res.verdict == "pending" and res.progress is not None:
-            text += f" ({res.progress:.0%} of the way)"
+    if res.target is None or res.verdict == "untested":
+        return text
+    by = f" by {res.deadline}" if res.deadline else ""
+    if res.test.expect == "avoid":
+        side = "below" if res.test.direction == "up" else "above"
+        outcome = {
+            "hit": "held",
+            "missed": f"broke on {res.hit_date}",
+            "pending": "holding so far",
+        }[res.verdict]
+        return f"{text} | test: avoid: stays {side} {res.target:g}{by} → {outcome}"
+    text += f" | test: reach {res.target:g}{by} → {res.verdict}"
+    text += f" on {res.hit_date}" if res.hit_date else ""
+    if res.verdict == "pending" and res.progress is not None:
+        text += f" ({res.progress:.0%} of the way)"
     return text
 
 

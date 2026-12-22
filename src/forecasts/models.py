@@ -233,6 +233,7 @@ class MarketTest(BaseModel):
     move_pct: float | None = None  # kind=move, positive percent from the first-seen value
     by: date | None = None
     reason: str = ""
+    fingerprint: str = ""
 
     @field_validator("by", mode="before")
     @classmethod
@@ -258,6 +259,7 @@ class Resolution(BaseModel):
     start_value: float
     target: float | None = None
     window_end: date
+    deadline: date | None = None
     peak_value: float
     peak_date: date
     trough_value: float

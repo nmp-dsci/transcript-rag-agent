@@ -4,8 +4,25 @@ import asyncio
 import json
 from datetime import UTC, date, datetime, timedelta
 
-from src.forecasts.models import MarketTest, Mark, Thesis, ThesisEvidence
-from src.forecasts.resolve import effective_status, propose_tests, resolve, resolve_one
+import pytest
+
+from src.forecasts.models import (
+    MarketTest,
+    Mark,
+    Source,
+    Thesis,
+    ThesisEvidence,
+    TrajectoryPoint,
+)
+from src.forecasts.outlook import outlook_rows
+from src.forecasts.render import render_ledger
+from src.forecasts.resolve import (
+    effective_status,
+    fingerprint,
+    propose_tests,
+    resolve,
+    resolve_one,
+)
 
 from .conftest import FakeLLM
 
@@ -145,7 +162,11 @@ def test_propose_tests_reuses_known_and_never_shows_the_path() -> None:
             }
         )
     )
-    known = {"usd/a": MarketTest(thesis_id="usd/a", kind="none")}
+    known = {
+        "usd/a": MarketTest(
+            thesis_id="usd/a", kind="none", fingerprint=fingerprint(theses[0], evidence["usd/a"])
+        )
+    }
     tests = asyncio.run(propose_tests(theses, evidence, llm=llm, known=known))
     assert set(tests) == {"usd/a", "usd/b"} and tests["usd/b"].by == date(2026, 12, 31)
     prompt = llm.prompts[0][1]
@@ -184,16 +205,55 @@ def test_avoid_inverts_the_verdict() -> None:
     assert open_ and open_.verdict == "pending"
 
 
-def test_restating_renews_the_deadline() -> None:
-    t = _thesis().model_copy(update={"last_seen": START + timedelta(days=3)})
+@pytest.mark.parametrize(
+    ("stance", "verdict", "window_days"),
+    [("restates", "hit", 11), ("reverses", "missed", 1), ("says-played-out", "missed", 1)],
+)
+def test_only_repeating_calls_renew_the_deadline_by_its_span(
+    stance: str, verdict: str, window_days: int
+) -> None:
+    again = TrajectoryPoint.model_validate(
+        {"date": START + timedelta(days=10), "call_id": "c", "stance": stance}
+    )
     res = resolve_one(
-        t,
+        _thesis().model_copy(update={"trajectory": [again]}),
         _test(kind="level", level=110, by="2024-01-02"),
         "s",
-        _path([100, 101, 102, 115]),
+        _path([100] * 11 + [115, 120]),
         today=date(2025, 1, 1),
     )
-    assert res and res.verdict == "hit" and res.window_end == START + timedelta(days=3)
+    assert res and res.verdict == verdict
+    assert res.window_end == START + timedelta(days=window_days)
+
+
+@pytest.mark.parametrize(
+    ("values", "shown"),
+    [([100, 90], "held"), ([100, 40], "broke on 2024-01-02")],
+)
+def test_avoid_is_shown_as_the_claim_he_made(values: list[float], shown: str) -> None:
+    thesis = _thesis()
+    test = _test(kind="move", direction="down", move_pct=50, expect="avoid", by="2024-01-03")
+    res = resolve_one(thesis, test, "s", _path(values), today=date(2025, 1, 1))
+    assert res
+    source = Source(slug="s", channel="@c", census_at=datetime.now(UTC))
+    html = render_ledger(
+        source, [], [thesis], {}, {}, today=date(2025, 1, 1), resolutions={thesis.id: res}
+    )
+    (row,) = outlook_rows([thesis], {}, {}, {thesis.id: res})
+    for text in (html, row):
+        assert "avoid: stays above 50" in text and shown in text
+        assert "hit None" not in text and "reach 50" not in text
+
+
+@pytest.mark.parametrize(("title", "series"), [("DXY to 150", "s"), ("new claim", "s")])
+def test_cached_test_is_dropped_when_the_claim_changes(title: str, series: str) -> None:
+    old = _thesis()
+    evidence = {old.id: _ev(old.id).model_copy(update={"series": series})}
+    known = {old.id: _test(kind="level", level=1, fingerprint=fingerprint(old, evidence[old.id]))}
+    llm = FakeLLM(json.dumps({"tests": [{"thesis_id": old.id, "kind": "level", "level": 2}]}))
+    new = old.model_copy(update={"title": title})
+    tests = asyncio.run(propose_tests([new], evidence, llm=llm, known=known))
+    assert tests[old.id].level == (1 if title == old.title else 2)
 
 
 def test_fractional_move_is_read_as_percent() -> None:

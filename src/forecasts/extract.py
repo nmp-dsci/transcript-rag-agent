@@ -126,8 +126,8 @@ async def extract_many(
             return
         async with gate:
             started = time.monotonic()
-            chunks = await asyncio.to_thread(corpus.chunks, video.video_id)
             try:
+                chunks = await asyncio.to_thread(corpus.chunks, video.video_id)
                 result = await extract_video(video, chunks, llm=llm)
             except Exception as exc:
                 result = VideoExtraction(
