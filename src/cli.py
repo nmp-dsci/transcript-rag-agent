@@ -760,6 +760,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_guides_parser(subparsers)
 
+    from src.forecasts.cli import add_forecasts_parser
+
+    add_forecasts_parser(subparsers)
+
     return parser
 
 
@@ -1760,8 +1764,12 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         settings = load_settings(
-            require_keys=args.command not in ("eval-ablation", "guides", "channels")
+            require_keys=args.command not in ("eval-ablation", "guides", "channels", "forecasts")
         )
+        if args.command == "forecasts":
+            from src.forecasts.cli import run_forecasts
+
+            return run_forecasts(args, settings)
         if args.command == "guides":
             from src.guides.cli import run_guides
 

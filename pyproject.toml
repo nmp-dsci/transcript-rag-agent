@@ -57,6 +57,15 @@ demo = [
 guides = [
     "claude-agent-sdk>=0.2.131",
 ]
+# The forecast ledger (src/forecasts, plan .lavish/s29): the extractor and consolidator run on
+# the Agent SDK like the guide writer, and the market-evidence step reads market-getdata's
+# `market` database read-only as `market_ro`. Optional for the same reason as `guides`.
+# `uv sync --group forecasts --inexact`. 0.2.200+ bundles a Claude Code CLI new enough for
+# Opus 5.5 (the 0.2.131 bundle, CLI 2.1.223, is refused with a 400).
+forecasts = [
+    "claude-agent-sdk>=0.2.200",
+    "psycopg[binary]>=3.2",
+]
 
 [tool.ruff]
 # 100 cols matches the repo's TypeScript house style (Prettier printWidth: 100).
