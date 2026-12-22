@@ -1,0 +1,23 @@
+{"video_id": "pxjC5xUOzzc", "model": "claude-sonnet-5-5", "seconds": 22.7, "calls": 14, "dropped": 0, "error": null}
+{"video_id": "FQJxifLCfTc", "model": "claude-sonnet-5-5", "seconds": 18.0, "calls": 10, "dropped": 0, "error": null}
+{"video_id": "4dPIfBEaq58", "model": "claude-sonnet-5-5", "seconds": 46.7, "calls": 14, "dropped": 0, "error": null}
+{"video_id": "8v6yj1VSwuE", "model": "claude-sonnet-5-5", "seconds": 23.9, "calls": 14, "dropped": 1, "error": null}
+{"video_id": "19Mzz0eHdHI", "model": "claude-sonnet-5-5", "seconds": 20.3, "calls": 5, "dropped": 0, "error": null}
+{"video_id": "npNJYXtTmzg", "model": "claude-sonnet-5-5", "seconds": 69.0, "calls": 23, "dropped": 0, "error": null}
+{"video_id": "Id49vbZBtvM", "model": "claude-sonnet-5-5", "seconds": 76.3, "calls": 16, "dropped": 0, "error": null}
+{"video_id": "9_Cdb2uw0ao", "model": "claude-sonnet-5-5", "seconds": 24.3, "calls": 14, "dropped": 0, "error": null}
+{"video_id": "YlCJFejWwKI", "model": "claude-sonnet-5-5", "seconds": 32.0, "calls": 11, "dropped": 0, "error": null}
+{"video_id": "prqjNiwA_3A", "model": "claude-sonnet-5-5", "seconds": 40.0, "calls": 12, "dropped": 0, "error": null}
+{"video_id": "4N1x96jY0XI", "model": "claude-sonnet-5-5", "seconds": 51.4, "calls": 15, "dropped": 0, "error": null}
+{"video_id": "-HxH9J9uHRg", "model": "claude-sonnet-5-5", "seconds": 32.3, "calls": 9, "dropped": 0, "error": null}
+{"video_id": "j3lrfjw1AeM", "model": "claude-sonnet-5-5", "seconds": 12.1, "calls": 7, "dropped": 0, "error": null}
+{"video_id": "HlNm91qS-Eo", "model": "claude-sonnet-5-5", "seconds": 15.0, "calls": 6, "dropped": 2, "error": null}
+{"video_id": "XaLWESLvdQU", "model": "claude-sonnet-5-5", "seconds": 42.1, "calls": 15, "dropped": 0, "error": null}
+{"video_id": "NVPjm4Uxpdo", "model": "claude-sonnet-5-5", "seconds": 13.1, "calls": 8, "dropped": 0, "error": null}
+{"video_id": "QZ05S7ufvik", "model": "claude-sonnet-5-5", "seconds": 22.5, "calls": 6, "dropped": 0, "error": null}
+{"video_id": "9xBUjtHV2AM", "model": "claude-sonnet-5-5", "seconds": 14.0, "calls": 3, "dropped": 0, "error": null}
+{"video_id": "fibCZHqxB5g", "model": "claude-sonnet-5-5", "seconds": 30.2, "calls": 9, "dropped": 0, "error": null}
+{"video_id": "sdOrdD-gti8", "model": "claude-sonnet-5-5", "seconds": 24.7, "calls": 8, "dropped": 0, "error": null}
+{"video_id": "MBhpGSORC0A", "model": "claude-sonnet-5-5", "seconds": 115.2, "calls": 0, "dropped": 0, "error": "invalid JSON: Expecting ':' delimiter: line 1 column 1171 (char 1170)"}
+{"video_id": "zmcN01GJUXM", "model": "claude-sonnet-5-5", "seconds": 56.4, "calls": 18, "dropped": 0, "error": null}
+{"video_id": "sYRMlieMfcU", "model": "claude-sonnet-5-5", "seconds": 49.8, "calls": 16, "dropped": 0, "error": null}

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milkshakes Pod forecast ledger — plan</title>
+<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="project.css">
+<style>
+  /* page-local layout only. Tokens come from house.css. */
+  .hero{ border-bottom:1px solid var(--line-2); padding-bottom:var(--s5); margin-bottom:var(--s6); }
+  section[data-plan-section]{ margin-top:var(--s7); }
+  .figscroll{ overflow-x:auto; }
+  .mermaid{ min-width:640px; }
+  table.mid{ min-width:680px; }
+  td.nw, th.nw{ white-space:nowrap; }
+  pre.sig{ overflow-x:auto; font-size:var(--t-2); }
+  form.q{ display:grid; gap:var(--s2); }
+  form.q label{ display:flex; gap:var(--s2); align-items:flex-start; }
+  form.q label span small{ display:block; color:var(--muted); }
+  form.q button{ justify-self:start; }
+  .answer-box{ margin-top:var(--s3); }
+  /* coverage chart */
+  .cov svg{ width:100%; height:auto; display:block; }
+  .cov .bar{ fill:var(--accent); }
+  .cov .bar.low{ fill:var(--amber); }
+  .cov .axis{ stroke:var(--line-3); stroke-width:1; }
+  .cov text{ fill:var(--muted); font:var(--t-2) var(--mono); }
+  /* sampling comparison */
+  .opt h3{ margin-top:0; }
+  .opt .big{ font:600 var(--t4)/1 var(--sans); color:var(--ink); }
+  .opt ul{ margin:var(--s2) 0 0; padding-left:var(--s5); }
+  /* ledger mockup */
+  .mock{ border:1px solid var(--line-2); border-radius:var(--r); background:var(--panel); padding:var(--s5); }
+  .mock .mhead{ display:flex; flex-wrap:wrap; gap:var(--s3); align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--line-2); padding-bottom:var(--s3); margin-bottom:var(--s4); }
+  .mock .mhead b{ font:600 var(--t1) var(--sans); }
+  .heat{ display:grid; grid-template-columns:150px repeat(16, minmax(0,1fr)); gap:2px; font:var(--t-2) var(--mono); color:var(--muted); }
+  .heat > div{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .heat .c{ height:18px; border-radius:2px; background:var(--accent); }
+  .heat .l{ padding-right:var(--s2); }
+  .thesis{ border-top:1px solid var(--line-2); padding:var(--s3) 0; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s3); }
+  .thesis p{ margin:var(--s1) 0 0; font-size:var(--t-1); }
+  .thesis .meta{ font:var(--t-2) var(--mono); color:var(--muted); }
+  .spark{ display:flex; gap:3px; align-items:flex-end; height:22px; margin-top:var(--s2); }
+  .spark i{ display:block; width:6px; background:var(--accent-soft); border-radius:1px; }
+  .spark i.k{ background:var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">transcript-rag-agent · s29 · feature plan · branch milkshake-pod</span>
+  <h1>Turn four years of Milkshakes Pod into a dated ledger of Brent Johnson's calls, showing which have played out and which are still open.</h1>
+  <p class="lede">Two randomly chosen episodes from every month since Dec 2022 (98 of 260, decided in D1) go into the corpus. Each call gets pulled out with a verbatim quote and its date. Calls are joined into threads ("rates stay structurally higher": first seen on X, in N of the sampled episodes), so you get a short list of <b>open theses to track</b>. The sample is seeded and can grow: moving to 3 or 4 per month later keeps every episode already picked.</p>
+  <div class="verdict">
+    <div class="stat"><div class="l">status</div><div class="n">draft</div></div>
+    <div class="stat"><div class="l">slices</div><div class="n">6</div></div>
+    <div class="stat"><div class="l">open decisions</div><div class="n">0</div></div>
+    <div class="stat"><div class="l">unverified assumptions</div><div class="n">7</div></div>
+  </div>
+</header>
+
+<section id="sec-00" data-plan-section="00">
+  <span class="eyebrow">00 · size gate</span>
+  <h2>Why this needs a plan</h2>
+  <ul>
+    <li><b>New module and file format:</b> a new <code>src/forecasts/</code> package and a new committed data directory, <code>forecasts/&lt;source&gt;/</code>, holding extractions, theses and marks.</li>
+    <li><b>Public contract:</b> a new <code>forecasts</code> CLI command group.</li>
+    <li><b>User-visible change:</b> a new ledger page and outlook brief.</li>
+    <li><b>Corpus change:</b> 98 videos enter the shared Chroma store through the ingest queue. That costs Supadata credits and triggers graph enrichment.</li>
+  </ul>
+</section>
+
+<section id="sec-01" data-plan-section="01">
+  <span class="eyebrow">01 · problem and desired behaviour</span>
+  <h2>You can't see which of a macro commentator's calls are still open</h2>
+  <p>For you, as an investor shaping your own outlook: Brent Johnson has made weekly calls for four years. They cover the dollar, rates, gold, the Fed, geopolitics and stablecoins. Today there's no way to see, by date, what he expected, how often he repeated it, and whether it has happened yet.</p>
+  <div class="split">
+    <div class="card"><h3>Today</h3><p>None of the 260 episodes are in the corpus. Chat can answer a question about one indexed video. Nothing records a <i>prediction</i> as a dated object with a horizon, a condition and a status. GraphRAG claims have a date but only a generic <code>polarity</code> (<code>src/rag/graph_models.py:66</code>), so "he expects X by 2025" looks the same as any other sentence.</p></div>
+    <div class="card"><h3>After</h3><p>98 sampled episodes (2 per month) are in the corpus. A ledger page shows three views:</p><ul class="tight"><li>a topic × quarter heatmap of what he talks about</li><li>a list of <b>theses</b>, each with the date first seen, how many sampled episodes it appears in, its trajectory (restated, softened, reversed), horizon, what would confirm or refute it, and a status</li><li>a short <b>outlook brief</b> of the open theses worth watching</li></ul><p>Every row links to the exact second of the video. Running <code>forecasts update</code> after each new episode keeps the ledger current.</p></div>
+  </div>
+
+  <h3>Channel coverage: how far back it really goes</h3>
+  <p class="sub">Measured on 21 Dec 2026 with yt-dlp, which costs no credits (§02). One bar per month; amber marks months with fewer than 3 uploads.</p>
+  <figure class="card cov" id="coverage"><svg viewBox="0 0 980 220" role="img" aria-label="Uploads per month, Dec 2022 to Dec 2026"><title>Uploads per month</title>
+<line class="axis" x1="34" x2="972" y1="192.0" y2="192.0" opacity="1"/><text x="28" y="196.0" text-anchor="end">0</text>
+<line class="axis" x1="34" x2="972" y1="147.0" y2="147.0" opacity="0.35"/><text x="28" y="151.0" text-anchor="end">5</text>
+<line class="axis" x1="34" x2="972" y1="102.0" y2="102.0" opacity="0.35"/><text x="28" y="106.0" text-anchor="end">10</text>
+<line class="axis" x1="34" x2="972" y1="57.0" y2="57.0" opacity="0.35"/><text x="28" y="61.0" text-anchor="end">15</text>
+<line class="axis" x1="34" x2="972" y1="12.0" y2="12.0" opacity="0.35"/><text x="28" y="16.0" text-anchor="end">20</text>
+<rect id="m202212" class="bar" x="35.5" y="147.0" width="16.1" height="45.0"><title>2022-12: 5 uploads</title></rect>
+<text x="35.5" y="212">Dec 22</text>
+<rect id="m202301" class="bar" x="54.6" y="147.0" width="16.1" height="45.0"><title>2023-01: 5 uploads</title></rect>
+<text x="54.6" y="212">2023</text>
+<rect id="m202302" class="bar" x="73.8" y="147.0" width="16.1" height="45.0"><title>2023-02: 5 uploads</title></rect>
+<rect id="m202303" class="bar" x="92.9" y="84.0" width="16.1" height="108.0"><title>2023-03: 12 uploads</title></rect>
+<rect id="m202304" class="bar" x="112.1" y="138.0" width="16.1" height="54.0"><title>2023-04: 6 uploads</title></rect>
+<rect id="m202305" class="bar" x="131.2" y="147.0" width="16.1" height="45.0"><title>2023-05: 5 uploads</title></rect>
+<rect id="m202306" class="bar" x="150.4" y="156.0" width="16.1" height="36.0"><title>2023-06: 4 uploads</title></rect>
+<rect id="m202307" class="bar" x="169.5" y="66.0" width="16.1" height="126.0"><title>2023-07: 14 uploads</title></rect>
+<rect id="m202308" class="bar" x="188.6" y="21.0" width="16.1" height="171.0"><title>2023-08: 19 uploads</title></rect>
+<rect id="m202309" class="bar" x="207.8" y="39.0" width="16.1" height="153.0"><title>2023-09: 17 uploads</title></rect>
+<rect id="m202310" class="bar" x="226.9" y="93.0" width="16.1" height="99.0"><title>2023-10: 11 uploads</title></rect>
+<rect id="m202311" class="bar" x="246.1" y="111.0" width="16.1" height="81.0"><title>2023-11: 9 uploads</title></rect>
+<rect id="m202312" class="bar" x="265.2" y="165.0" width="16.1" height="27.0"><title>2023-12: 3 uploads</title></rect>
+<rect id="m202401" class="bar" x="284.4" y="165.0" width="16.1" height="27.0"><title>2024-01: 3 uploads</title></rect>
+<text x="284.4" y="212">2024</text>
+<rect id="m202402" class="bar" x="303.5" y="147.0" width="16.1" height="45.0"><title>2024-02: 5 uploads</title></rect>
+<rect id="m202403" class="bar" x="322.6" y="147.0" width="16.1" height="45.0"><title>2024-03: 5 uploads</title></rect>
+<rect id="m202404" class="bar" x="341.8" y="156.0" width="16.1" height="36.0"><title>2024-04: 4 uploads</title></rect>
+<rect id="m202405" class="bar" x="360.9" y="147.0" width="16.1" height="45.0"><title>2024-05: 5 uploads</title></rect>
+<rect id="m202406" class="bar" x="380.1" y="147.0" width="16.1" height="45.0"><title>2024-06: 5 uploads</title></rect>
+<rect id="m202407" class="bar" x="399.2" y="156.0" width="16.1" height="36.0"><title>2024-07: 4 uploads</title></rect>
+<rect id="m202408" class="bar" x="418.4" y="147.0" width="16.1" height="45.0"><title>2024-08: 5 uploads</title></rect>
+<rect id="m202409" class="bar" x="437.5" y="147.0" width="16.1" height="45.0"><title>2024-09: 5 uploads</title></rect>
+<rect id="m202410" class="bar" x="456.6" y="156.0" width="16.1" height="36.0"><title>2024-10: 4 uploads</title></rect>
+<rect id="m202411" class="bar" x="475.8" y="156.0" width="16.1" height="36.0"><title>2024-11: 4 uploads</title></rect>
+<rect id="m202412" class="bar" x="494.9" y="165.0" width="16.1" height="27.0"><title>2024-12: 3 uploads</title></rect>
+<rect id="m202501" class="bar low" x="514.1" y="174.0" width="16.1" height="18.0"><title>2025-01: 2 uploads</title></rect>
+<text x="514.1" y="212">2025</text>
+<rect id="m202502" class="bar" x="533.2" y="165.0" width="16.1" height="27.0"><title>2025-02: 3 uploads</title></rect>
+<rect id="m202503" class="bar" x="552.4" y="147.0" width="16.1" height="45.0"><title>2025-03: 5 uploads</title></rect>
+<rect id="m202504" class="bar" x="571.5" y="156.0" width="16.1" height="36.0"><title>2025-04: 4 uploads</title></rect>
+<rect id="m202505" class="bar" x="590.6" y="156.0" width="16.1" height="36.0"><title>2025-05: 4 uploads</title></rect>
+<rect id="m202506" class="bar" x="609.8" y="147.0" width="16.1" height="45.0"><title>2025-06: 5 uploads</title></rect>
+<rect id="m202507" class="bar" x="628.9" y="165.0" width="16.1" height="27.0"><title>2025-07: 3 uploads</title></rect>
+<rect id="m202508" class="bar" x="648.1" y="147.0" width="16.1" height="45.0"><title>2025-08: 5 uploads</title></rect>
+<rect id="m202509" class="bar" x="667.2" y="156.0" width="16.1" height="36.0"><title>2025-09: 4 uploads</title></rect>
+<rect id="m202510" class="bar" x="686.4" y="147.0" width="16.1" height="45.0"><title>2025-10: 5 uploads</title></rect>
+<rect id="m202511" class="bar" x="705.5" y="156.0" width="16.1" height="36.0"><title>2025-11: 4 uploads</title></rect>
+<rect id="m202512" class="bar low" x="724.6" y="174.0" width="16.1" height="18.0"><title>2025-12: 2 uploads</title></rect>
+<rect id="m202601" class="bar" x="743.8" y="156.0" width="16.1" height="36.0"><title>2026-01: 4 uploads</title></rect>
+<text x="743.8" y="212">2026</text>
+<rect id="m202602" class="bar" x="762.9" y="156.0" width="16.1" height="36.0"><title>2026-02: 4 uploads</title></rect>
+<rect id="m202603" class="bar" x="782.1" y="156.0" width="16.1" height="36.0"><title>2026-03: 4 uploads</title></rect>
+<rect id="m202604" class="bar" x="801.2" y="165.0" width="16.1" height="27.0"><title>2026-04: 3 uploads</title></rect>
+<rect id="m202605" class="bar" x="820.4" y="156.0" width="16.1" height="36.0"><title>2026-05: 4 uploads</title></rect>
+<rect id="m202606" class="bar" x="839.5" y="156.0" width="16.1" height="36.0"><title>2026-06: 4 uploads</title></rect>
+<rect id="m202607" class="bar" x="858.6" y="165.0" width="16.1" height="27.0"><title>2026-07: 3 uploads</title></rect>
+<rect id="m202608" class="bar" x="877.8" y="147.0" width="16.1" height="45.0"><title>2026-08: 5 uploads</title></rect>
+<rect id="m202609" class="bar" x="896.9" y="156.0" width="16.1" height="36.0"><title>2026-09: 4 uploads</title></rect>
+<rect id="m202610" class="bar" x="916.1" y="156.0" width="16.1" height="36.0"><title>2026-10: 4 uploads</title></rect>
+<rect id="m202611" class="bar" x="935.2" y="147.0" width="16.1" height="45.0"><title>2026-11: 5 uploads</title></rect>
+<rect id="m202612" class="bar" x="954.4" y="165.0" width="16.1" height="27.0"><title>2026-12: 3 uploads</title></rect>
+</svg>
+<figcaption class="sub">260 uploads in 49 months: 5 in Dec 2022, 110 in 2023, 52 in 2024, 46 in 2025, 47 in 2026. Every month has at least 2. The Jul–Nov 2023 burst (14–19 a month) is short "week-ahead" market episodes; from 2024 it is a steady weekly show. One per month would keep 49 of 260.</figcaption></figure>
+  <div class="callout warn"><p><b>Your 2018 example predates this channel.</b> The first upload is 9 Dec 2022 (S00:E01, "Welcome to the Show"). A 2018 call that rates would be "structurally higher" would come from his guest appearances elsewhere, such as Real Vision and MacroVoices, not from Milkshakes Pod. The ledger can still catch it if he <i>restates</i> it on the channel ("as I've said since 2018…"), and the trajectory records that. D2 keeps the scope to the channel; his 2018–2022 appearances stay out of this build.</p></div>
+
+  <h3>How many episodes per month (D1, decided: 2 per month, picked at random)</h3>
+  <div class="cards">
+    <article class="card opt">
+      <h3>Every main episode</h3>
+      <div class="big">251</div><p class="sub">videos of 5 minutes or longer (9 shorter trailers or teasers skipped), about 133 hours</p>
+      <ul class="tight">
+        <li>Captures the <b>first</b> time a call is made, so the "first stated" date is real rather than off by up to 3 weeks</li>
+        <li>Restatement count is a <b>conviction signal</b>: a call repeated 30 times isn't the same as an aside made once</li>
+        <li>Catches event clusters, which one a month misses: the banking stress of Mar 2023 alone had 12 episodes</li>
+        <li>Shows quiet reversals (when a call stops being made)</li>
+        <li>Cost: about 251 Supadata credits (A2) and about 251 extractor calls on the subscription</li>
+      </ul>
+    </article>
+    <article class="card rec opt">
+      <h3>2 per month, picked at random <span class="badge ok">chosen · D1</span></h3>
+      <div class="big">98</div><p class="sub">videos: 2 of the main episodes (5 minutes or longer) from each of 49 months. Jan 2025 and Dec 2025 have exactly 2, so both are taken.</p>
+      <ul class="tight">
+        <li>About 60% fewer credits and LLM calls than every episode: about 98 of each</li>
+        <li>Even coverage over time. The 2023 burst (up to 19 episodes a month) no longer outweighs 2024–26 in the topic timeline</li>
+        <li>Random within each month avoids a "longest episode" bias toward interviews</li>
+        <li>Seeded and stable: each month's episodes are ordered by <code>sha256(seed + video_id)</code> and the first <i>k</i> are taken, so raising <i>k</i> later only adds episodes</li>
+        <li>Cost of the choice: "first stated" becomes "first seen in the sample", which can be off by a few weeks. A mention count becomes "seen in N of 98 sampled episodes". The ledger labels both.</li>
+      </ul>
+    </article>
+    <article class="card opt">
+      <h3>One per month</h3>
+      <div class="big">≈49</div><p class="sub">videos, picked as the longest main episode each month</p>
+      <ul class="tight">
+        <li>About 80% fewer credits and LLM calls</li>
+        <li>Keeps about 1 in 5 episodes: first-stated dates can be off by up to 3 weeks, and restatement counts become meaningless</li>
+        <li>Short tactical calls ("week-ahead" episodes from 2023) mostly vanish</li>
+        <li>The pick rule (longest) is itself a bias towards interview and deep-dive episodes</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3>Non-goals</h3>
+  <ul>
+    <li><b>Not investment advice, and no automated trading signals.</b> The ledger records what he said and when. You decide what it means for your portfolio.</li>
+    <li><b>No new market-data fetching.</b> If D3 adds market evidence, it is read from market-getdata's existing <code>market</code> database; this repo never fetches a price.</li>
+    <li><b>No LLM world-knowledge verdicts.</b> The model never decides "this came true" from its own memory, because its training cutoff predates recent months.</li>
+    <li>No other channels yet. The code is written per source (<code>--source</code>) so a second commentator is a config change, but only this channel is built and reviewed.</li>
+    <li>No new Workbench tab (D5): the ledger is a static page, and marks are set through the CLI.</li><li>No pre-channel guest appearances (D2).</li>
+  </ul>
+
+  <h3>The ledger page (mockup, house UI)</h3>
+  <p class="sub">Illustrative rows only. The two thesis titles are your example and his publicly known "dollar milkshake" thesis. Real rows, dates and counts come from V3.</p>
+  <div class="mock" aria-label="ledger mockup">
+    <div class="mhead"><b>Milkshakes Pod · forecast ledger</b><span class="badge info">98 sampled episodes (2 per month) · Dec 2022 → Dec 2026</span></div>
+    <span class="eyebrow">what he talks about · share of calls per quarter</span>
+    <div class="heat" id="mock-heat"></div>
+    <span class="eyebrow" style="display:block;margin-top:var(--s5)">open theses · sorted by mentions</span>
+    <div class="thesis">
+      <div><b>US long rates stay structurally higher</b>
+        <div class="meta">rates &amp; bonds · structural · first seen 2023-01 · in 17 of 98 sampled episodes · last 2026-12</div>
+        <p>Would confirm: the 10-year yield holds above the 2010s range through cuts. Would refute: a sustained return to sub-2% yields.</p>
+        <div class="spark"><i style="height:6px"></i><i class="k" style="height:14px"></i><i style="height:9px"></i><i class="k" style="height:20px"></i><i style="height:11px"></i><i class="k" style="height:16px"></i><i style="height:8px"></i><i class="k" style="height:22px"></i></div>
+      </div>
+      <div><span class="badge ok">playing out · marked</span></div>
+    </div>
+    <div class="thesis">
+      <div><b>A global dollar shortage drives the USD higher (the "milkshake")</b>
+        <div class="meta">usd · cyclical → structural · first seen 2022-12 · in 29 of 98 sampled episodes · softened 2025-04</div>
+        <p>Would confirm: the DXY breaks the top of its band during a risk-off episode. Would refute: a sustained DXY slide alongside wider EM credit spreads.</p>
+        <div class="spark"><i class="k" style="height:20px"></i><i class="k" style="height:18px"></i><i style="height:12px"></i><i class="k" style="height:16px"></i><i style="height:6px"></i><i class="k" style="height:14px"></i><i class="k" style="height:21px"></i><i style="height:10px"></i></div>
+      </div>
+      <div><span class="badge warn">open · proposed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-02" data-plan-section="02">
+  <span class="eyebrow">02 · ground truth</span>
+  <h2>What exists today, verified</h2>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Fact</th><th>Evidence</th><th class="nw">Status</th></tr></thead>
+    <tbody>
+      <tr><td>The channel is "Brent Johnson Milkshakes Pod", id <code>UChvlmVy6Q0a9uC1jRFRpp8Q</code>. Its Videos tab lists 260 videos (6 Shorts and 1 stream sit separately). The first upload is 2022-12-09. Per year: 5 in 2022, 110 in 2023, 52 in 2024, 46 in 2025, 47 in 2026; every month has at least 2. All 260 report this channel id.</td><td>yt-dlp census, 21 Dec 2026 (<code>--flat-playlist</code> plus per-video dates), output in the session scratchpad</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>Durations: 9 under 5 min, 37 at 5–15 min, 80 at 15–30 min, 122 at 30–60 min and 12 over 60 min (longest 2.9 h, a ZeroHedge debate). Median 31 min; 133.4 hours in total.</td><td>yt-dlp durations, same census</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>No Milkshakes or Brent Johnson video is in the corpus yet. The corpus holds 658 videos and 17,166 chunks.</td><td><code>sqlite3 …/chroma.sqlite3?mode=ro</code> channel_name query; <code>GET :8000/api/corpus</code> returns 658</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>Channel discovery already exists. It lists a channel's video ids through Supadata <code>youtube/channel/videos</code>, using a <code>limit</code> parameter and a disk cache.</td><td><code>src/transcripts/discovery.py:57-89</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>The ingest queue runs <code>index-rag</code> <b>inside the server process</b> (3 workers), so ingesting through it respects the one-process-per-Chroma-store rule. The channel form is capped at <code>latest ≤ 50</code>.</td><td><code>src/api/ingestion_queue.py:278</code>, <code>src/api/main.py:169</code>, <code>:2100</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td><code>serve</code> (pid 61730, port 8000) holds the store open, so any second process that opens Chroma risks corrupting it.</td><td><code>lsof +D .yt-agent/chroma</code>; memory note from the 2026-10-28 corruption</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>A video's chunks can be read over HTTP. The route returns <code>{video_id, chunks:[{chunk_index, text, start_seconds, end_seconds, …}], total}</code>, and chunk ids are <code>chunk:&lt;video_id&gt;:&lt;index&gt;</code>.</td><td><code>src/api/main.py:1212</code>; a live probe of <code>/api/corpus/{id}/chunks</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>Chunks have no speaker labels, so host and guest have to be inferred.</td><td>chunk keys from the probe above</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>After indexing, the queue runs graph enrichment (one DeepSeek call per chunk) on newly added videos.</td><td><code>src/api/ingestion_queue.py:306-319</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>A stateless Claude Agent SDK runner on subscription billing already exists. It runs a fresh session per stage, and <code>sdk_env()</code> blanks the API key when an OAuth token is set.</td><td><code>src/guides/writer.py:160</code>, <code>:182</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>The Field Guides pipeline already verifies quotes: a cite only counts if its quote occurs in its chunk. This feature uses the same rule for calls.</td><td><code>src/guides/verify.py:194</code>; readme "Field Guides"</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>Some videos get stored under an <code>@handle</code> instead of the <code>UC…</code> id, which splits one channel into two.</td><td>memory note on split channel ids; <code>src/rag/storage.py</code> <code>_raw_document_with_metadata</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td><b>No Milkshakes or Brent Johnson data exists anywhere in the portfolio</b>: not in Chroma, not in any repo, not in Postgres.</td><td><code>grep -ri "MilkshakesPod|Brent Johnson|milkshake"</code> across every repo (no hits outside this plan)</td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td><b>Market data you already own</b>: <code>market-getdata</code> loads Yahoo and FRED into the central Postgres, database <code>market</code>, schema <code>staging</code>. It's refreshed weekly by launchd (last run 2026-12-18). The table <code>series_values(series, date, value, close)</code> already has the series his calls are about: <code>fred:DGS10</code> (from 1962), <code>fred:DGS30</code>, <code>fred:DFF</code>, <code>fred:CPIAUCSL</code>, <code>fred:T5YIE</code>, <code>fred:WALCL</code>, <code>fred:DTWEXBGS</code>, <code>yahoo:DX-Y.NYB</code>, <code>yahoo:GLD</code>, <code>yahoo:SLV</code>, <code>yahoo:BTC-USD</code> and <code>yahoo:SPY</code>. All run to 17–18 Dec 2026.</td><td>A query as <code>market_ro</code> on <code>staging.series_values</code>; <code>market-getdata/instruments/rotation-tracker.txt</code>; <code>~/.market/update.log</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td><b>A near-twin pipeline exists:</b> <code>rotation-tracker</code> does catalog → pick (one wrap a week) → ingest via transcript·lab → sync to Postgres → mine. Mining is one Opus 5.5 call per video with a verbatim-quote check, and each mention records <code>speaker</code> (him/reported), <code>horizon</code>, stance and assets. An asset → price-series proxy map (<code>assets/proxies.yaml</code>, e.g. bonds → <code>fred:DGS10</code>) feeds a viewer with a quarterly chart. It is single-channel: FX Evolution is hard-coded.</td><td><code>rotation-tracker/readme.md</code>; <code>src/rotation_tracker/mining/schema.py:67-72</code>; <code>src/rotation_tracker/config.py:58</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>rotation-tracker ingests by running <code>index-rag</code> as a subprocess in this checkout, and it opens this Chroma store with <code>chromadb.PersistentClient</code>. That's a second process on the store while <code>serve</code> runs.</td><td><code>rotation-tracker/src/rotation_tracker/transcript_lab.py:46-86</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+      <tr><td>A sibling project, <code>value-invest-agent</code>, scores <i>stock</i> calls from a different channel against prices. It reads from this corpus and never writes to it.</td><td><code>../value-invest-agent/readme.md</code></td><td class="nw"><span class="badge ok">verified</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sec-03" data-plan-section="03">
+  <span class="eyebrow">03 · system architecture</span>
+  <h2>Components, contracts, data model</h2>
+  <div class="figscroll card"><pre class="mermaid">
+flowchart LR
+  YT["Supadata discovery<br/>channel video ids"] --> CEN["forecasts census<br/>source.json"]
+  CEN --> ING["forecasts ingest<br/>POST /api/index/queue"]
+  ING --> SRV["serve :8000<br/>(sole Chroma holder)"]
+  SRV --> EXT["forecasts extract<br/>GET /api/corpus/{id}/chunks"]
+  EXT --> LLM["Sonnet 5.5 via SDK<br/>one call per video"]
+  LLM --> VER["verify quotes<br/>(no LLM)"]
+  VER --> X["extractions/&lt;id&gt;.json"]
+  X --> CON["forecasts consolidate<br/>one call per topic"]
+  CON --> TH["theses.json<br/>(Opus 5.5)"]
+  MK["marks.jsonl<br/>(your status calls)"] --> REN
+  X --> REN["forecasts render"]
+  TH --> REN
+  MKT["market.staging<br/>(market-getdata, read-only)"] --> EVD["forecasts evidence<br/>series.yaml → market.json"]
+  TH --> EVD
+  EVD --> REN
+  REN --> PAGE["ledger.html + outlook.md"]
+  </pre></div>
+
+  <h3>Components</h3>
+  <dl class="kv">
+    <dt>census</dt><dd>Lists the channel's video ids with Supadata discovery and gets each one's date and duration from Supadata metadata (cached on disk). Applies the D1 sample: per month, main episodes (5 minutes or longer) are ordered by <code>sha256(seed + video_id)</code> and the first 2 are taken. Writes <code>source.json</code> with every video, an <code>included</code> flag, a reason, and the seed and per-month count used.</dd>
+    <dt>ingest</dt><dd>Posts one <code>{"mode":"video"}</code> job per missing included video to the server's queue and waits on <code>GET /api/index/queue</code>. It never opens Chroma and needs no new ingestion code.</dd>
+    <dt>extract</dt><dd>Sends one Sonnet 5.5 call per video over its numbered chunks, which returns calls and topic shares as JSON. Results are cached per video and keyed on prompt version, so a rerun or resume is lossless.</dd>
+    <dt>verify</dt><dd>Runs deterministically. A call survives only if its quote occurs, after normalisation, in the chunk it cites. Dropped calls are kept with a reason, never silently discarded.</dd>
+    <dt>consolidate</dt><dd>Makes one Opus 5.5 call per topic over that topic's calls in date order and groups them into theses with a trajectory. <code>first_stated</code>, <code>last_stated</code> and <code>mentions</code> are computed from the calls, never taken from the model.</dd>
+    <dt>evidence</dt><dd>Maps each measurable thesis to a market series through <code>forecasts/series.yaml</code>, in rotation-tracker's proxy style (subject → <code>fred:DGS10</code>, <code>yahoo:DX-Y.NYB</code>, …, or <code>none</code> with a reason). It reads values from first-seen date to today from <code>market.staging.series_values</code> as <code>market_ro</code> and writes <code>market.json</code>. Read-only: it never fetches a price and never writes to Postgres (D3, D6).</dd>
+    <dt>marks</dt><dd>Your status decisions, appended with <code>forecasts mark</code>. A mark always overrides a proposed status.</dd>
+    <dt>render</dt><dd>Builds the ledger page (house UI, static, no network) and the outlook brief: one Opus 5.5 call over open theses, written to markdown.</dd>
+  </dl>
+
+  <h3>Contracts (exact shapes)</h3>
+<pre class="sig card"><code># CLI (new group; every command takes --source, default milkshakes-pod)
+forecasts census  --channel @MilkshakesPod [--per-month 2] [--seed milkshakes-2026] [--min-seconds 300]
+forecasts ingest  [--dry-run] [--server http://127.0.0.1:8000]
+forecasts extract [--videos ID,ID | --pilot 12] [--refresh] [--model claude-sonnet-5-5]
+forecasts consolidate [--model claude-opus-5-5]
+forecasts mark    THESIS_ID --status {open,playing-out,realised,failed,abandoned,untestable} --note TEXT
+forecasts evidence   # thesis → series.yaml → market.json (read-only, MARKET_RO_DATABASE_URL)
+forecasts render
+forecasts outlook [--model claude-opus-5-5]
+forecasts update  # census → ingest new → extract new → consolidate → evidence → render
+
+# Existing server routes used as-is (no change)
+POST /api/index/queue        {"mode":"video","url":"https://www.youtube.com/watch?v=ID"} -&gt; job
+GET  /api/index/queue        -&gt; {"jobs":[{id,status,stage,error,…}]}
+GET  /api/corpus             -&gt; {"videos":[{video_id,channel_id,upload_date,duration_seconds,…}]}
+GET  /api/corpus/{id}/chunks -&gt; {"video_id","total","chunks":[{chunk_index,text,start_seconds,…}]}
+
+# Extractor contract — the model returns exactly this per video
+{"topics":[{"topic":Topic,"share":float}],
+ "calls":[{"chunk_index":int,"quote":str,"statement":str,"kind":Kind,"topic":Topic,
+           "subject":str,"direction":Direction,"horizon":Horizon,"horizon_text":str|null,
+           "due_by":"YYYY-MM-DD"|null,"condition":str|null,"conviction":"high|medium|low",
+           "speaker":"host|reported|guest|unclear","falsifiable":bool,
+           "would_confirm":str,"would_refute":str}]}</code></pre>
+
+  <h3>Data model</h3>
+<pre class="sig card"><code>forecasts/milkshakes-pod/          # committed, like guides/
+  source.json                      # Source: channel ids, policy {per_month, seed, min_seconds}, every video {video_id,title,upload_date,duration_seconds,included,reason}
+  extractions/&lt;video_id&gt;.json      # VideoExtraction: topics, calls (verified), dropped (with reason), model, prompt_version
+  theses.json                      # [Thesis]
+  marks.jsonl                      # Mark per line, append-only; the last line per thesis wins
+  market.json                      # {thesis_id: {series, label, unit, start:{date,value}, now:{date,value}, change, points:[[date,value]…]}}
+forecasts/series.yaml              # subject → series key or none+reason (proxy style borrowed from rotation-tracker, D6)
+  ledger.html                      # generated
+  outlook.md                       # generated
+  runs/&lt;stamp&gt;.jsonl               # per-run events: video, model, tokens, seconds, error
+
+Topic     = usd | rates-bonds | fed-central-banks | inflation-deflation | gold-silver | equities
+          | us-fiscal-debt | geopolitics | de-dollarization | stablecoins-crypto | fx-em-asia
+          | energy-commodities | banking-credit | portfolio-process | other
+Kind      = prediction | expectation | thesis | warning | positioning
+Horizon   = tactical (&lt;3 mo) | cyclical (3–24 mo) | structural (2 y+)
+Direction = up | down | higher-for-longer | lower-for-longer | event | n/a
+Speaker   = host | reported | guest | unclear     # "reported" = him relaying someone else's view (rotation-tracker's field, D6)
+Stance    = asserts | restates | strengthens | softens | reverses | says-played-out
+Status    = open | playing-out | realised | failed | abandoned | untestable</code></pre>
+  <p>Chroma changes: none to the schema or metadata keys. The corpus gains 98 ordinary videos.</p>
+
+  <h3>Constraints</h3>
+  <ul>
+    <li><b>One process per Chroma store:</b> every <code>forecasts</code> command reaches the corpus only over the server's HTTP API, and <code>serve</code> must be running. No <code>chromadb</code> import.</li>
+    <li><b>Platform:</b> no MLflow, DB or gateway work is needed; run logs are local jsonl like <code>guides/</code>. Nothing here touches the <code>PLATFORM.md</code> contract.</li>
+    <li><b>Secrets:</b> <code>CLAUDE_CODE_OAUTH_TOKEN</code> from <code>~/.env</code> (subscription), the existing Supadata keys with failover, and <code>MARKET_RO_DATABASE_URL</code> (the read-only <code>market</code> URL from <code>.db-urls.env</code>) in <code>.env</code>, never hardcoded.</li>
+    <li><b>Cost:</b> about 260 Supadata metadata lookups for the census (A11), plus about 98 transcript credits (A2); about 98 Sonnet 5.5 extractor calls + 15 Opus 5.5 consolidation calls + 1 Opus 5.5 outlook call, all on the subscription (D4); graph enrichment at about 3,000 DeepSeek chunk calls (cents) if Neo4j is up.</li>
+    <li><b>The LLM gets no tools.</b> Web, Bash and file tools are all disallowed, because extraction must come from the transcript alone.</li>
+  </ul>
+</section>
+
+<section id="sec-04" data-plan-section="04">
+  <span class="eyebrow">04 · program design</span>
+  <h2>Files, signatures, call stack</h2>
+  <h3>File layout</h3>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>File</th><th class="nw">New / changed</th><th>Owns</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/forecasts/models.py</code></td><td class="nw">new</td><td>Pydantic records: Source, SourceVideo, Call, DroppedCall, TopicShare, VideoExtraction, Thesis, TrajectoryPoint, Mark, plus the Literal enums</td></tr>
+      <tr><td><code>src/forecasts/corpus_client.py</code></td><td class="nw">new</td><td>The only door to the corpus: an HTTP client for the four routes in §03</td></tr>
+      <tr><td><code>src/forecasts/census.py</code></td><td class="nw">new</td><td>Discovery, per-video metadata, and the seeded 2-per-month sample (D1)</td></tr>
+      <tr><td><code>src/forecasts/ingest.py</code></td><td class="nw">new</td><td>Enqueues missing videos, polls jobs, and reports results</td></tr>
+      <tr><td><code>src/forecasts/llm.py</code></td><td class="nw">new</td><td>The <code>JsonLLM</code> protocol, plus <code>SdkJsonLLM</code>: a tool-less SDK session that reuses <code>guides.writer.sdk_env</code></td></tr>
+      <tr><td><code>src/forecasts/prompts.py</code></td><td class="nw">new</td><td>Versioned prompts: <code>EXTRACT_V1</code>, <code>CONSOLIDATE_V1</code>, <code>OUTLOOK_V1</code>; the version is stored in every output</td></tr>
+      <tr><td><code>src/forecasts/extract.py</code></td><td class="nw">new</td><td>Per-video extraction, JSON parsing, and the cache check</td></tr>
+      <tr><td><code>src/forecasts/verify.py</code></td><td class="nw">new</td><td>Quote-in-chunk check and call id assignment</td></tr>
+      <tr><td><code>src/forecasts/consolidate.py</code></td><td class="nw">new</td><td>Per-topic grouping into theses, derived dates and counts, and the proposed status rule</td></tr>
+      <tr><td><code>src/forecasts/timeline.py</code></td><td class="nw">new</td><td>The topic × quarter matrix (pure function)</td></tr>
+      <tr><td><code>src/forecasts/market.py</code></td><td class="nw">new</td><td>Read-only market reader (psycopg, as <code>market_ro</code>) and the <code>series.yaml</code> mapping → <code>market.json</code></td></tr>
+      <tr><td><code>forecasts/series.yaml</code></td><td class="nw">new</td><td>Subject → series key, or <code>none</code> with a reason</td></tr>
+      <tr><td><code>pyproject.toml</code></td><td class="nw">changed</td><td>Optional <code>forecasts</code> dependency group: <code>psycopg[binary]</code> (only for evidence) and <code>claude-agent-sdk</code> (already in <code>guides</code>)</td></tr>
+      <tr><td><code>src/forecasts/render.py</code></td><td class="nw">new</td><td>The ledger HTML and outlook markdown</td></tr>
+      <tr><td><code>src/forecasts/store.py</code></td><td class="nw">new</td><td>Paths under <code>forecasts/&lt;source&gt;/</code>, atomic JSON writes, and the marks log</td></tr>
+      <tr><td><code>src/forecasts/cli.py</code></td><td class="nw">new</td><td>The <code>forecasts</code> subcommands</td></tr>
+      <tr><td><code>src/cli.py</code></td><td class="nw">changed</td><td>Registers the <code>forecasts</code> parser and dispatches to <code>src.forecasts.cli</code> (a few lines)</td></tr>
+      <tr><td><code>readme.md</code></td><td class="nw">changed</td><td>A new "Forecast ledger" section with commands and setup</td></tr>
+      <tr><td><code>tests/forecasts/*</code></td><td class="nw">new</td><td>See §06</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Signatures (every new public function or class)</h3>
+<pre class="sig card"><code>class CorpusClient:
+    def __init__(self, base_url: str = "http://127.0.0.1:8000", timeout: float = 30.0) -&gt; None: ...
+    def videos(self) -&gt; list[dict[str, Any]]: ...
+    def chunks(self, video_id: str) -&gt; list[ChunkText]: ...
+    def enqueue_video(self, video_id: str) -&gt; str: ...            # returns the job id
+    def jobs(self) -&gt; list[dict[str, Any]]: ...
+
+def run_census(source: str, channel: str, *, discovery: SupadataDiscoveryClient,
+               corpus: CorpusClient, policy: SamplingPolicy) -&gt; Source: ...
+class SamplingPolicy(BaseModel):
+    per_month: int = 2; seed: str = "milkshakes-2026"; min_seconds: int = 300
+def sample(videos: list[SourceVideo], policy: SamplingPolicy) -&gt; list[SourceVideo]: ...  # pure; raising per_month only adds videos
+
+def backfill(source: Source, corpus: CorpusClient, *, dry_run: bool = False,
+             poll_seconds: float = 5.0) -&gt; BackfillReport: ...
+
+class JsonLLM(Protocol):
+    async def complete(self, system: str, prompt: str) -&gt; str: ...
+class SdkJsonLLM:
+    def __init__(self, model: str, max_turns: int = 1) -&gt; None: ...   # extract: claude-sonnet-5-5 · consolidate/outlook: claude-opus-5-5 (D4)
+    async def complete(self, system: str, prompt: str) -&gt; str: ...
+
+async def extract_video(video: SourceVideo, chunks: list[ChunkText], *, llm: JsonLLM,
+                        prompt_version: str = "extract-v1") -&gt; VideoExtraction: ...
+def verify_calls(video: SourceVideo, raw: list[RawCall],
+                 chunks: list[ChunkText]) -&gt; tuple[list[Call], list[DroppedCall]]: ...
+
+async def consolidate(extractions: list[VideoExtraction], *, llm: JsonLLM,
+                      prompt_version: str = "consolidate-v1") -&gt; list[Thesis]: ...
+def derive(thesis: ThesisDraft, calls: dict[str, Call]) -&gt; Thesis: ...   # dates, mentions, horizon, due_by
+def proposed_status(thesis: Thesis, today: date) -&gt; Status: ...          # rule below, no LLM
+
+class MarketReader:
+    def __init__(self, dsn: str) -&gt; None: ...
+    def series(self, key: str, start: date) -&gt; list[tuple[date, float]]: ...
+    def known(self, keys: list[str]) -&gt; set[str]: ...
+def build_evidence(theses: list[Thesis], mapping: SeriesMap, reader: MarketReader,
+                   today: date) -&gt; dict[str, ThesisEvidence]: ...
+
+def topic_matrix(extractions: list[VideoExtraction], *,
+                 bucket: Literal["month", "quarter"] = "quarter") -&gt; dict[str, dict[Topic, float]]: ...
+def render_ledger(source: Source, extractions: list[VideoExtraction], theses: list[Thesis],
+                  marks: list[Mark]) -&gt; str: ...
+async def write_outlook(theses: list[Thesis], marks: list[Mark], *, llm: JsonLLM) -&gt; str: ...
+
+class ForecastStore:
+    def __init__(self, root: Path) -&gt; None: ...                  # forecasts/&lt;source&gt;/
+    def read_source(self) -&gt; Source | None: ...
+    def write_source(self, source: Source) -&gt; None: ...
+    def read_extraction(self, video_id: str) -&gt; VideoExtraction | None: ...
+    def write_extraction(self, x: VideoExtraction) -&gt; None: ...
+    def read_theses(self) -&gt; list[Thesis]: ...
+    def write_theses(self, theses: list[Thesis]) -&gt; None: ...
+    def append_mark(self, mark: Mark) -&gt; None: ...
+    def marks(self) -&gt; list[Mark]: ...                           # the last mark per thesis wins</code></pre>
+  <p><b>Proposed status rule (deterministic):</b> <code>says-played-out</code> as the latest stance → <code>playing-out</code>, shown with the label "self-reported". <code>reverses</code> as the latest stance → <code>abandoned</code>. No falsifiable call → <code>untestable</code>. Otherwise → <code>open</code>, flagged <i>overdue</i> once <code>due_by &lt; today</code>. Only your mark can set <code>realised</code> or <code>failed</code>.</p>
+
+  <h3>Call stack — main path</h3>
+<pre class="sig card"><code>python -m src.cli forecasts extract --source milkshakes-pod
+ └ src.cli.main → src.forecasts.cli.extract_cmd(args)
+    ├ ForecastStore(forecasts/milkshakes-pod).read_source()              # included videos
+    ├ for each video without a current extraction (prompt_version match):
+    │   ├ CorpusClient.chunks(id)            → GET :8000/api/corpus/{id}/chunks
+    │   ├ extract_video(video, chunks, llm=SdkJsonLLM())
+    │   │   ├ prompts.EXTRACT_V1.format(numbered chunks, upload_date, title)
+    │   │   ├ SdkJsonLLM.complete()         → claude-agent-sdk, no tools, fresh session
+    │   │   ├ parse JSON → list[RawCall]     (one bounded retry on invalid JSON)
+    │   │   └ verify_calls()                 → calls + dropped
+    │   └ ForecastStore.write_extraction()   → extractions/{id}.json (atomic)
+    └ render_ledger() → ledger.html</code></pre>
+
+  <h3>Boundaries</h3>
+  <ul>
+    <li><code>src/forecasts</code> must not import <code>chromadb</code>, <code>src.rag.storage</code>, <code>src.api</code> or <code>src.agents</code>. The corpus is reached only through <code>CorpusClient</code>.</li>
+    <li>From the rest of the repo it imports only <code>src.transcripts.discovery.SupadataDiscoveryClient</code>, <code>src.config.Settings</code> and <code>src.guides.writer.sdk_env</code>.</li>
+    <li>Nothing else imports <code>src.forecasts</code> except <code>src/cli.py</code>.</li>
+    <li>No price fetching and no Postgres writes: <code>market.py</code> only SELECTs from <code>staging.series_values</code> as <code>market_ro</code>. No web access from the LLM. No imports from rotation-tracker or market-getdata; their ideas are copied, not their code (D6).</li>
+  </ul>
+</section>
+
+<section id="sec-05" data-plan-section="05">
+  <span class="eyebrow">05 · vertical slices</span>
+  <h2>Build order — each slice visible on its own</h2>
+  <div class="cards">
+    <article class="card" data-slice="V0">
+      <h3>V0 · Census and backfill</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">The 98 sampled episodes (2 per month for 49 months) land in the corpus under the one real channel id. The ledger's coverage strip shows 2 for every month, set against the full counts from the §01 census.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts census --channel @MilkshakesPod &amp;&amp; forecasts ingest &amp;&amp; forecasts render</code>, then <code>open forecasts/milkshakes-pod/ledger.html</code> (coverage strip) and the Workbench corpus at <code>http://127.0.0.1:8000</code>, which shows one Milkshakes channel</dd>
+        <dt>gate</dt><dd data-field="gate">Unit tests green. <code>source.json</code> has 260 ids (= census) and 98 included, exactly 2 per month. Re-running census with the same seed picks the same 98. Every included id has chunks. Every stored <code>channel_id</code> is <code>UChvlmVy6Q0a9uC1jRFRpp8Q</code>, not an @handle. Credits used ≈ included count. <code>lsof +D .yt-agent/chroma</code> shows only <code>serve</code> throughout.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent</dd>
+      </dl>
+    </article>
+    <article class="card" data-slice="V1">
+      <h3>V1 · Pilot extraction on 12 episodes</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">On 12 of the sampled episodes, the extractor finds the calls a careful listener would write down, each with a verbatim quote that links to the right second. Speaker tags keep guests' views out of Brent's column.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts extract --pilot 12 &amp;&amp; forecasts render</code> → <code>ledger.html</code> "Calls" table, filtered to the pilot. Three sampled episodes per year; if the sample has a guest episode, one of them is it.</dd>
+        <dt>gate</dt><dd data-field="gate">Deterministic first: schema-valid, ≥95% of quotes verify, every call has a chunk link. Then judge: you check 3 episodes against the audio and mark missed or false calls. Prompt v2 if recall looks under about 80%.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent</dd>
+      </dl>
+    </article>
+    <article class="card" data-slice="V2">
+      <h3>V2 · Extraction across the whole sample and the topic timeline</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">Across all 98 sampled episodes (6 per quarter), the topic × quarter heatmap shows how his focus moved, and it matches the titles. Banking stress should spike in Q1 2023 and gold-silver should dominate 2025–26.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts extract &amp;&amp; forecasts render</code> → <code>ledger.html</code> heatmap plus the calls table with topic, kind and horizon filters</dd>
+        <dt>gate</dt><dd data-field="gate">Every included video has an extraction or a logged error. A rerun makes zero LLM calls (cache). Topic shares sum to 1 per video. Then you spot-check the heatmap against titles.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent</dd>
+      </dl>
+    </article>
+    <article class="card" data-slice="V3">
+      <h3>V3 · Theses, trajectories, status</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">Repeated calls collapse into a short list of theses, each with a first-seen date and a count of sampled episodes it appears in, so "what is still open" becomes a readable list you can mark.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts consolidate &amp;&amp; forecasts render</code> → <code>ledger.html</code> "Theses", then <code>forecasts mark &lt;id&gt; --status playing-out --note …</code> and re-render to see the badge flip from proposed to marked</dd>
+        <dt>gate</dt><dd data-field="gate">Each call belongs to at most one thesis. Every <code>call_id</code> exists. Dates are derived, never from the model. <code>proposed_status</code> is unit-tested on fixtures. Then you review the top 20 theses for merges or splits.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent</dd>
+      </dl>
+    </article>
+    <article class="card" data-slice="V4">
+      <h3>V4 · Outlook brief and update</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">One command keeps the ledger current: the sample rule picks up new episodes as their month fills, and their calls attach to existing theses without re-extracting old ones. The brief turns the open theses into a what-to-watch list for your outlook.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts update</code> once January 2027 has at least 2 episodes → that month's 2 picks appear in <code>ledger.html</code>. <code>forecasts outlook</code> → <code>forecasts/milkshakes-pod/outlook.md</code>.</dd>
+        <dt>gate</dt><dd data-field="gate">The update test proves only new ids are extracted. Every claim in the outlook cites a thesis id that exists. Then you read the brief.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent</dd>
+      </dl>
+    </article>
+    <article class="card" data-slice="V5">
+      <h3>V5 · Market evidence next to each thesis</h3>
+      <dl class="kv">
+        <dt>hypothesis</dt><dd data-field="hypothesis">Each measurable thesis shows how its market series actually moved from the date first seen to today, so you can judge it against data rather than his own account.</dd>
+        <dt>review path</dt><dd data-field="review-path"><code>forecasts evidence &amp;&amp; forecasts render</code> → <code>ledger.html</code> theses, each with a series chart and start → now values</dd>
+        <dt>gate</dt><dd data-field="gate">Every mapped key exists in <code>market.staging</code>, and every unmapped subject has a <code>none</code> reason. The reader is SELECT-only, as <code>market_ro</code>. Tests run on fixture rows with no database. Then you review the mapping.</dd>
+        <dt>repos</dt><dd>transcript-rag-agent (reads market-getdata's database; no change there)</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="sec-06" data-plan-section="06">
+  <span class="eyebrow">06 · verification</span>
+  <h2>How each slice is proven</h2>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th class="nw">Slice</th><th>Tests (file)</th><th>Eval / metric</th><th>Mocked</th><th>Done means</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">V0</td><td><code>tests/forecasts/test_census.py</code> (sample: 2 per month, deterministic, superset when <i>k</i> rises, months with fewer than <i>k</i> take them all), <code>test_ingest.py</code>, <code>test_corpus_client.py</code></td><td>Coverage: included ids with chunks ÷ included ids = 1.0. Channel-id purity = 1.0. The sample is stable and grows as a superset (a property test).</td><td>Supadata discovery, and the HTTP server (respx or a fake client)</td><td>Gate in §05 passes. The coverage strip renders.</td></tr>
+      <tr><td class="nw">V1</td><td><code>test_verify.py</code> (quote normalisation, wrong chunk, paraphrase rejected), <code>test_extract.py</code> (fixture JSON → calls; invalid JSON → one retry → error), <code>test_models.py</code></td><td>Quote verification rate. Your hand-labelled recall and precision on 3 episodes.</td><td>LLM (a fixed JSON fixture). Synthetic chunk text, no real transcripts in fixtures.</td><td>≥95% verify. You accept the 3-episode check.</td></tr>
+      <tr><td class="nw">V2</td><td><code>test_timeline.py</code> (bucketing, shares), <code>test_render.py</code> (sections present, no external URLs except YouTube links)</td><td>Extraction coverage. Zero LLM calls on rerun.</td><td>LLM</td><td>All included videos are extracted or logged. The heatmap is reviewed.</td></tr>
+      <tr><td class="nw">V3</td><td><code>test_consolidate.py</code> (derived dates and mentions, assignment invariants, status rule table), <code>test_store.py</code> (last mark wins, atomic writes)</td><td>Thesis count and singleton ratio, reported rather than gated</td><td>LLM</td><td>Invariants hold. Your top-20 review is applied.</td></tr>
+      <tr><td class="nw">V4</td><td><code>test_update.py</code> (only new ids extracted, theses re-derived), <code>test_outlook.py</code> (cited thesis ids exist)</td><td>Cites resolve: 100%</td><td>LLM, discovery, HTTP</td><td>The update works on a real new episode. The brief is read.</td></tr>
+      <tr><td class="nw">V5</td><td><code>test_market.py</code> (fake reader: start and now, change, a gap in the series, unmapped → none), <code>test_series_map.py</code> (every subject maps or has a reason)</td><td>Mapped share of measurable theses</td><td>Postgres (a fake <code>MarketReader</code>)</td><td>Evidence renders. You accept the mapping.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sec-07" data-plan-section="07">
+  <span class="eyebrow">07 · risks, migration, rollback</span>
+  <h2>What can go wrong</h2>
+  <div class="tablewrap"><table class="mid">
+    <thead><tr><th>Risk / failure mode</th><th>What covers it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Guest views attributed to Brent.</b> Interview episodes (Michael Every, Hugh Hendry, the ZeroHedge debate) have no speaker labels.</td><td>The extractor tags <code>speaker</code> on every call. The ledger defaults to host-only calls with a toggle. V1's pilot includes a guest episode, and titles with "Featuring" or "with" are flagged in <code>source.json</code>.</td></tr>
+      <tr><td><b>Hindsight bias:</b> his own "as I said, this played out" taken as proof</td><td>That stance only ever produces <code>playing-out · self-reported</code>. Only your mark can set <code>realised</code> or <code>failed</code>.</td></tr>
+      <tr><td><b>Vague hedges logged as predictions</b> ("something will break")</td><td>The <code>falsifiable</code> flag, plus <code>would_confirm</code> and <code>would_refute</code> as required fields. Unfalsifiable theses go to <code>untestable</code> and sort last.</td></tr>
+      <tr><td><b>Auto-caption errors in numbers and names</b> ("4.5%" heard as "for five percent")</td><td>Quotes are kept verbatim and the statement is a normalised paraphrase. Every row deep-links to the second, so you can listen.</td></tr>
+      <tr><td><b>Chroma corruption</b> from a second process</td><td>HTTP-only access, with the boundary enforced by a test that greps for <code>chromadb</code> imports. The V0 gate runs <code>lsof</code>.</td></tr>
+      <tr><td><b>Split channel id</b> (@MilkshakesPod stored instead of the UC id)</td><td>The V0 gate checks purity. If it fails, re-tag the metadata per the memory recipe while <code>serve</code> is stopped.</td></tr>
+      <tr><td><b>Supadata credits run out</b> mid-backfill</td><td>Key failover already exists, and ingest is resumable (it only enqueues missing ids). <code>--dry-run</code> prints the count (98) first.</td></tr>
+      <tr><td><b>Subscription rate limit</b> during about 98 extractor calls</td><td>The per-video cache makes resume lossless, runs are sequential with backoff, and the runs log records where it stopped.</td></tr>
+      <tr><td><b>The sample misses when a call was first made, or misses a one-off call</b> (98 of 260 episodes)</td><td>The ledger labels dates as "first seen in the sample" and counts as "in N of 98". Raising <code>--per-month</code> adds episodes without re-picking. Chat over the full channel stays possible if more episodes are ingested later.</td></tr>
+      <tr><td><b>Over-merged or under-merged theses</b></td><td>Your top-20 review in V3. <code>call_ids</code> are explicit, so a merge or split is a file edit plus re-render.</td></tr>
+    </tbody>
+  </table></div>
+  <dl class="kv">
+    <dt>migration</dt><dd>None, because this adds a new package and a new directory. The corpus only gains videos through the existing path.</dd>
+    <dt>back-compat</dt><dd>None affected, because no existing route, flag, schema or file format changes.</dd>
+    <dt>rollback</dt><dd>Delete <code>src/forecasts/</code>, <code>forecasts/</code> and the CLI registration. The ingested videos stay as ordinary corpus entries, which is harmless and useful for Chat.</dd>
+  </dl>
+</section>
+
+<section id="sec-08" data-plan-section="08">
+  <span class="eyebrow">08 · assumptions register</span>
+  <h2>Everything this plan takes as true</h2>
+  <p class="sub">The build may rely on nothing that is not in this table.</p>
+  <div class="tablewrap"><table class="mid" id="assumptions">
+    <thead><tr><th class="nw">#</th><th>Assumption</th><th class="nw">Status</th><th>Evidence / how it gets checked</th></tr></thead>
+    <tbody>
+      <tr><td class="nw">A1</td><td>Supadata <code>youtube/channel/videos</code> with <code>limit=300</code> returns all 260 ids</td><td class="nw"><span class="badge warn">verify in V0</span></td><td><code>forecasts census</code> count compared with the yt-dlp count of 260</td></tr>
+      <tr><td class="nw">A2</td><td>Most episodes have native or auto captions, so <code>mode=auto</code> costs about 1 credit each</td><td class="nw"><span class="badge warn">verify in V0</span></td><td>Ingest 5 first, then compare the credit balance before and after</td></tr>
+      <tr><td class="nw">A3</td><td>Supadata per-video metadata gives the <code>UC…</code> channel id for this channel</td><td class="nw"><span class="badge warn">verify in V0</span></td><td>V0 purity gate</td></tr>
+      <tr><td class="nw">A4</td><td><code>/api/corpus/{id}/chunks</code> returns every chunk's full text in order</td><td class="nw"><span class="badge ok">verified</span></td><td>Live probe; <code>total</code> equals <code>len(chunks)</code></td></tr>
+      <tr><td class="nw">A5</td><td>Ingesting through the queue keeps a single Chroma holder</td><td class="nw"><span class="badge ok">verified</span></td><td><code>src/api/ingestion_queue.py:278</code> runs <code>index_fn</code> in a thread of the server</td></tr>
+      <tr><td class="nw">A6</td><td>The longest episode (2.9 h, about 30k words, about 40k tokens) fits one extractor call</td><td class="nw"><span class="badge ok">verified</span></td><td>Duration census × about 170 wpm, well under a 200k context</td></tr>
+      <tr><td class="nw">A7</td><td>Sonnet extraction quality is good enough: ≥95% of quotes verify and you accept recall</td><td class="nw"><span class="badge warn">verify in V1</span></td><td>Pilot gate</td></tr>
+      <tr><td class="nw">A8</td><td>Committing short verbatim quotes and derived files under <code>forecasts/</code> is acceptable (no full transcripts), as <code>guides/</code> already does</td><td class="nw"><span class="badge warn">verify in V1</span></td><td>You confirm at the V1 review. Otherwise <code>forecasts/</code> becomes gitignored and the page is local-only.</td></tr>
+      <tr><td class="nw">A9</td><td>The host is Brent Johnson, and the channel posts roughly weekly from Dec 2022</td><td class="nw"><span class="badge ok">verified</span></td><td>yt-dlp channel name and upload dates (§01 chart)</td></tr>
+      <tr><td class="nw">A11</td><td>Supadata per-video metadata returns an upload date for every video, so the census can sample by month without ingesting first</td><td class="nw"><span class="badge warn">verify in V0</span></td><td><code>forecasts census</code>: every one of the 260 has a date matching the yt-dlp census. That every month has at least 2 eligible episodes is already verified with yt-dlp. Also check what a metadata lookup costs on 5 videos first: if about 260 lookups would cost more credits than the sample saves, the census reads dates with yt-dlp instead (dev-only, nothing added to the runtime).</td></tr>
+      <tr><td class="nw">A12</td><td>This repo may read <code>market</code> directly as <code>market_ro</code> (P4 has no Postgres database of its own to hold a <code>postgres_fdw</code> import)</td><td class="nw"><span class="badge warn">verify in V5</span></td><td>Check against the platform-db skill and PLATFORM.md roles before the first query; if not allowed, export a CSV snapshot from market-getdata instead</td></tr>
+      <tr><td class="nw">A10</td><td>Graph enrichment on the new videos is acceptable side work (cents in DeepSeek, extra time)</td><td class="nw"><span class="badge ok">verified</span></td><td><code>ingestion_queue.py:306</code>: it's enrichment-only, so a failure never fails the ingest</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sec-09" data-plan-section="09">
+  <span class="eyebrow">09 · decisions</span>
+  <h2>Open choices</h2>
+  <div class="cards">
+    </div>
+  <h3>Resolved</h3>
+  <ul id="resolved"><li><b>D3 · Status:</b> proposed from his later statements, shown beside the real market move from market-getdata (read-only), and confirmed by your mark. Adds V5.</li><li><b>D6 · Home:</b> <code>transcript-rag-agent/src/forecasts</code>. Borrows rotation-tracker's <code>speaker</code> (incl. "reported") and <code>horizon</code> fields and its asset → series proxy style, without importing its code.</li><li><b>D2 · History scope:</b> channel only, Dec 2022 onwards. Older calls are caught only when he restates them on the channel.</li><li><b>D4 · Models:</b> Sonnet 5.5 extracts the calls; Opus 5.5 consolidates them and writes the outlook. Both bill to the subscription through the Agent SDK, with no tools.</li><li><b>D5 · Surface:</b> a static <code>ledger.html</code> plus the <code>forecasts mark</code> CLI. No Workbench tab.</li><li><b>D1 · Sampling:</b> 2 per month, picked at random. A seeded hash order within each month over main episodes (5 minutes or longer), giving 98 of 260. Raising <code>--per-month</code> later only adds episodes. Applied in §01, §03, §04, §05, §06, §07 and §08.</li></ul>
+</section>
+
+<section id="sec-10" data-plan-section="10">
+  <span class="eyebrow">10 · review contract</span>
+  <h2>What each PR is checked against</h2>
+  <p>Each PR is checked against §03–§06 and the resolved decisions. Each PR names its slice and lists any deviations from this plan with reasons. A deviation updates §04 or §05 here before merge.</p>
+<pre class="sig card"><code>## Plan
+- Plan: transcript-rag-agent/.lavish/s29_milkshakes-forecast-ledger-plan.html
+- Slice: V&lt;n&gt; — &lt;hypothesis&gt;
+- Review path: &lt;url or command&gt;
+
+## Deviations from plan
+- none   (or: what changed — why — plan §n updated)</code></pre>
+  <div class="callout"><p><b>Definition of ready:</b> §00–§10 each filled or marked n/a with a reason · no TODO left · every assumption verified or tied to a slice · no open decisions · every slice has a review path.</p></div>
+  <h3>Deviations recorded during the build (2026-12-21)</h3>
+  <ul>
+    <li><b>Census dates come from yt-dlp, not Supadata metadata.</b> Supadata would charge 1 credit per video (260). yt-dlp is free and takes 82 s for the whole channel when run in 8 parallel slices. This is the A11 fallback, now the main path.</li>
+    <li><b>A3 failed: the channel id is split.</b> Supadata stores most Milkshakes videos under <code>@MilkshakesPod</code> rather than <code>UChvlmVy6Q0a9uC1jRFRpp8Q</code>. The ledger keys on video ids, so it is unaffected. Re-tagging the corpus needs <code>serve</code> stopped (one process per Chroma store), so it is offered, not done.</li>
+    <li><b>Quote location prefers a whole-chunk match</b> over one that spans into the next chunk. A unit test caught a quote credited to the chunk before it.</li>
+    <li><b>Theses include only <code>host</code> and <code>unclear</code> calls.</b> Guest and relayed calls stay in the calls table.</li>
+  </ul>
+</section>
+
+</main>
+<script>
+  // mockup heatmap: illustrative intensities only
+  (function(){
+    const rows = ['usd','rates-bonds','fed-central-banks','gold-silver','geopolitics','stablecoins-crypto'];
+    const qs = ['22Q4','23Q1','23Q2','23Q3','23Q4','24Q1','24Q2','24Q3','24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'];
+    const el = document.getElementById('mock-heat'); if(!el) return;
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    el.appendChild(Object.assign(document.createElement('div'), {className:'l', textContent:''}));
+    qs.forEach((q,i) => el.appendChild(Object.assign(document.createElement('div'), {textContent: i%4===1 ? q.slice(0,2) : ''})));
+    rows.forEach((r,ri) => {
+      el.appendChild(Object.assign(document.createElement('div'), {className:'l', textContent:r}));
+      qs.forEach((q,qi) => { const c = document.createElement('div'); c.className='c';
+        let v = 0.15 + rnd()*0.5; if (r==='gold-silver' && qi>9) v += 0.4; if (r==='fed-central-banks' && qi<5) v += 0.35; if (r==='stablecoins-crypto' && qi>10) v+=0.3;
+        c.style.opacity = Math.min(1, v).toFixed(2); c.title = r+' '+q; el.appendChild(c); });
+    });
+  })();
+</script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  const cs = getComputedStyle(document.documentElement);
+  const v = (n) => cs.getPropertyValue(n).trim();
+  mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+    fontFamily: v('--sans'), primaryColor: v('--panel'), primaryBorderColor: v('--accent'),
+    primaryTextColor: v('--ink'), lineColor: v('--line-3'), secondaryColor: v('--band'), tertiaryColor: v('--panel') } });
+</script>
+</body>
+</html>

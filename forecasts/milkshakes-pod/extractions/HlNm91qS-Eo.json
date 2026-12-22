@@ -1,0 +1,227 @@
+{
+  "video_id": "HlNm91qS-Eo",
+  "upload_date": "2023-07-31",
+  "title": "Apple earnings and employment data could mean trouble for markets",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "extract-v1",
+  "extracted_at": "2026-12-21T05:39:30.767763Z",
+  "topics": [
+    {
+      "topic": "equities",
+      "share": 0.45
+    },
+    {
+      "topic": "inflation-deflation",
+      "share": 0.15
+    },
+    {
+      "topic": "geopolitics",
+      "share": 0.1
+    },
+    {
+      "topic": "other",
+      "share": 0.1
+    },
+    {
+      "topic": "fed-central-banks",
+      "share": 0.05
+    },
+    {
+      "topic": "rates-bonds",
+      "share": 0.05
+    },
+    {
+      "topic": "banking-credit",
+      "share": 0.0
+    },
+    {
+      "topic": "portfolio-process",
+      "share": 0.1
+    }
+  ],
+  "calls": [
+    {
+      "chunk_index": 2,
+      "quote": "I I don't think we're going to see some big big change over what we've seen I I think and I'm not expecting us to just hit the wall one day",
+      "statement": "Brent Johnson expects this week's data releases will not show a sudden, big change in the US economy and no abrupt hit-the-wall moment.",
+      "kind": "expectation",
+      "topic": "other",
+      "subject": "US economic data trend",
+      "direction": "n/a",
+      "horizon": "tactical",
+      "horizon_text": "this week",
+      "due_by": "2023-08-04",
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "This week's jobs, ISM and JOLTS data come in broadly in line with recent trends with no sharp break.",
+      "would_refute": "Data this week show a sharp, sudden deterioration or surge versus trend.",
+      "id": "HlNm91qS-Eo#1",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:2",
+      "start_seconds": 159.54
+    },
+    {
+      "chunk_index": 2,
+      "quote": "but I think the trend has been that that is holding up pretty well but that inflation and growth is slowing slightly I I and I kind of think that that is going to continue",
+      "statement": "Brent Johnson expects the US economy to keep holding up well while inflation and growth continue to slow slightly.",
+      "kind": "expectation",
+      "topic": "inflation-deflation",
+      "subject": "US inflation and growth trend",
+      "direction": "down",
+      "horizon": "cyclical",
+      "horizon_text": null,
+      "due_by": null,
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Inflation and GDP growth readings continue to edge lower while employment stays resilient.",
+      "would_refute": "Inflation re-accelerates or growth/employment drops sharply.",
+      "id": "HlNm91qS-Eo#2",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:2",
+      "start_seconds": 159.54
+    },
+    {
+      "chunk_index": 3,
+      "quote": "I think problems overseas may be what causes this eventual downturn which I think will have as opposed to something here in the United States",
+      "statement": "Brent Johnson thinks an eventual downturn will be triggered by problems overseas, especially in Europe and the UK, rather than by something originating in the US.",
+      "kind": "thesis",
+      "topic": "geopolitics",
+      "subject": "source of next global downturn",
+      "direction": "event",
+      "horizon": "cyclical",
+      "horizon_text": "eventual downturn",
+      "due_by": null,
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "A downturn begins with stress centered in Europe/UK before US-originated trouble.",
+      "would_refute": "A downturn is triggered by a US-originated problem.",
+      "id": "HlNm91qS-Eo#3",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:3",
+      "start_seconds": 223.319
+    },
+    {
+      "chunk_index": 4,
+      "quote": "if something were bad to happen with apple it can cause a lot of problems especially when you think about all the things we've talked about on the previous shows",
+      "statement": "Brent Johnson warns that a disappointing Apple earnings report or guidance could trigger a broader market selloff given low VIX, low put/call ratios and high sentiment.",
+      "kind": "warning",
+      "topic": "equities",
+      "subject": "US equity market / Apple earnings",
+      "direction": "down",
+      "horizon": "tactical",
+      "horizon_text": "this week",
+      "due_by": "2023-08-04",
+      "condition": "Apple misses, guides lower, or says something that the market interprets negatively",
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Apple earnings disappoint and the Nasdaq/S&P sell off notably in the days after.",
+      "would_refute": "Apple reports and the broader market rallies or holds steady.",
+      "id": "HlNm91qS-Eo#4",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:4",
+      "start_seconds": 301.139
+    },
+    {
+      "chunk_index": 6,
+      "quote": "with this much data and with sentiment and positioning the way it is now you could have because there's this big tug of war",
+      "statement": "Brent Johnson says this week's heavy data and stretched sentiment/positioning could produce very large daily swings in US equities.",
+      "kind": "warning",
+      "topic": "equities",
+      "subject": "US equity market volatility",
+      "direction": "event",
+      "horizon": "tactical",
+      "horizon_text": "this week",
+      "due_by": "2023-08-04",
+      "condition": null,
+      "conviction": "low",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Major US indices show multiple large daily moves (several percent) this week.",
+      "would_refute": "Indices trade in a quiet range with small daily moves this week.",
+      "id": "HlNm91qS-Eo#5",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:6",
+      "start_seconds": 425.28
+    },
+    {
+      "chunk_index": 4,
+      "quote": "I think this is probably the biggest week uh of the summer coming up with all the data coming out",
+      "statement": "Brent Johnson expects this week to be the most important and volatile market week of the summer.",
+      "kind": "expectation",
+      "topic": "equities",
+      "subject": "US market event risk this week",
+      "direction": "event",
+      "horizon": "tactical",
+      "horizon_text": "this week",
+      "due_by": "2023-08-04",
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": false,
+      "would_confirm": "This week produces the largest market moves of the summer.",
+      "would_refute": "This week is quiet and less eventful than other summer weeks.",
+      "id": "HlNm91qS-Eo#6",
+      "video_id": "HlNm91qS-Eo",
+      "upload_date": "2023-07-31",
+      "chunk_id": "chunk:HlNm91qS-Eo:4",
+      "start_seconds": 301.139
+    }
+  ],
+  "dropped": [
+    {
+      "reason": "quote not in transcript",
+      "raw": {
+        "chunk_index": 2,
+        "quote": "I think to me it's more like what happens when we get into September or October than it is what happens when we get into Monday or Tuesday",
+        "statement": "Brent Johnson thinks the meaningful market and economic test will come in September or October rather than from this week's data.",
+        "kind": "expectation",
+        "topic": "equities",
+        "subject": "US market/economy inflection timing",
+        "direction": "event",
+        "horizon": "cyclical",
+        "horizon_text": "September or October",
+        "due_by": "2023-10-31",
+        "condition": null,
+        "conviction": "low",
+        "speaker": "host",
+        "falsifiable": false,
+        "would_confirm": "Notable market or economic shifts emerge in September-October 2023 rather than in the first week of August.",
+        "would_refute": "The key market move occurs during the data-heavy week with nothing notable in September-October."
+      }
+    },
+    {
+      "reason": "quote not in transcript",
+      "raw": {
+        "chunk_index": 2,
+        "quote": "I think the UK is having a lot of troubles and and I think Europe in general is having a lot of troubles",
+        "statement": "Brent Johnson believes the UK and Europe are experiencing significant economic trouble and are not immune to a downturn.",
+        "kind": "thesis",
+        "topic": "fx-em-asia",
+        "subject": "UK and European economies",
+        "direction": "down",
+        "horizon": "cyclical",
+        "horizon_text": null,
+        "due_by": null,
+        "condition": null,
+        "conviction": "medium",
+        "speaker": "host",
+        "falsifiable": true,
+        "would_confirm": "UK and Eurozone data weaken and fall into recession or sharp slowdown.",
+        "would_refute": "UK and Eurozone economies prove resilient and outperform the US."
+      }
+    }
+  ],
+  "error": null
+}

@@ -1515,6 +1515,63 @@ receipt, plus a table of every published version. The tab stays visible in demo 
 comments are plain GETs over committed files); composing and commenting are
 hidden there and refused by the server.
 
+### Forecast ledger (a commentator's calls, tracked over time)
+
+`src/forecasts/` turns a YouTube commentator's back catalogue into a dated ledger:
+every forward-looking call with a verbatim quote, the calls grouped into **theses**
+(first seen, how many sampled episodes repeat it, whether it softened or reversed),
+a proposed status, the real move of a matching market series, and an outlook brief.
+The first source is Brent Johnson's Milkshakes Pod (`forecasts/milkshakes-pod/`).
+Plan of record: `.lavish/s29_milkshakes-forecast-ledger-plan.html`.
+
+- **Sample (D1):** 2 main episodes (≥ 5 min) per calendar month, picked by a seeded
+  `sha256(seed:video_id)` order, so raising `--per-month` only adds episodes. Dates come
+  from yt-dlp (free); a Supadata metadata lookup costs a credit per video. Ingest costs
+  2 Supadata credits per video (transcript + metadata), measured 2026-12-21.
+- **Corpus access:** HTTP only (`/api/corpus…`, `/api/index/queue`). `serve` must be
+  running and stays the one process holding Chroma; `src/forecasts` never imports
+  `chromadb` (a test enforces it).
+- **Models (D4):** Sonnet 5.5 extracts (one call per episode) and proposes the market
+  tests, Opus 5.5 groups calls into theses (one call per topic) and writes the outlook. All
+  run tool-less at `effort=medium` on the Claude subscription through the Agent SDK
+  (`CLAUDE_CODE_OAUTH_TOKEN`, no API key). Every quote is checked against the transcript
+  without an LLM; a quote that isn't there is dropped with a reason.
+- **Status (D3):** proposed from his own later statements ("as I said, this played out"
+  is labelled *self-reported*), shown beside the market series. Realised or failed comes only
+  from the market test below or `forecasts mark`. The model never judges outcomes from memory.
+- **Market test:** `forecasts resolve` applies a model-proposed level or move to the daily
+  path since first seen (a market verdict ranks below your mark, above the proposal). Each call
+  that asserts, restates or strengthens an idea renews its deadline by the original span, and
+  a reversal that is the latest stance closes the window. A deadline is judged only once the series has data covering it.
+  `render` and `outlook` ignore stored market data whose thesis title or series has since changed;
+  `resolve` stops and asks for `forecasts evidence` first.
+- **Core views:** theses seen in 4 or more sampled episodes lead `ledger.html`; the rest
+  are folded.
+- **Partial failures:** a topic whose consolidation fails keeps its previous theses; `update`
+  reports ingest failures and carries on without those videos.
+- **Market evidence:** read-only from market-getdata's `market.staging.series_values` as
+  `market_ro`; `forecasts/series.yaml` maps a thesis subject to a series key in
+  rotation-tracker's proxy style. Put `MARKET_RO_DATABASE_URL` (the P12 `market_ro` line of
+  `nmp-central-ai/.db-urls.env`) in `~/.env`.
+
+```bash
+uv sync --group forecasts --inexact          # claude-agent-sdk + psycopg
+uv run python -m src.cli forecasts census    # list @MilkshakesPod, date it, sample 2/month → source.json
+uv run python -m src.cli forecasts ingest --dry-run   # how many sampled videos are missing
+uv run python -m src.cli forecasts ingest    # enqueue them on the running server, wait
+uv run python -m src.cli forecasts extract --pilot 12 # or --videos ID,ID; cached per video + prompt version
+uv run python -m src.cli forecasts extract   # every sampled episode
+uv run python -m src.cli forecasts consolidate        # theses.json
+uv run python -m src.cli forecasts evidence  # market.json from market-getdata
+uv run python -m src.cli forecasts resolve   # tests.json + resolutions.json (--refresh re-proposes)
+uv run python -m src.cli forecasts render    # ledger.html (open it in a browser)
+uv run python -m src.cli forecasts outlook   # outlook.md
+uv run python -m src.cli forecasts mark rates-bonds/<key> --status realised --note "10y at 5% in Dec 2026"
+uv run python -m src.cli forecasts update    # census → … → render for new uploads (no outlook; market steps need the DB URL)
+```
+
+Records what he said and what the market did; it is not investment advice.
+
 ### Command Sequence
 
 The chat menu above is the recommended entry point. The individual commands

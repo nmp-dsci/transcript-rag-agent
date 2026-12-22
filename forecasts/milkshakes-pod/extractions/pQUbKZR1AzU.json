@@ -1,0 +1,76 @@
+{
+  "video_id": "pQUbKZR1AzU",
+  "upload_date": "2026-07-19",
+  "title": "Why the Thucydides Trap has EVERYTHING to do with Markets...",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "extract-v1",
+  "extracted_at": "2026-12-21T08:38:32.809517Z",
+  "topics": [
+    {
+      "topic": "geopolitics",
+      "share": 0.82
+    },
+    {
+      "topic": "other",
+      "share": 0.08
+    },
+    {
+      "topic": "portfolio-process",
+      "share": 0.05
+    },
+    {
+      "topic": "gold-silver",
+      "share": 0.05
+    }
+  ],
+  "calls": [
+    {
+      "chunk_index": 23,
+      "quote": "And I think we are in a world now, I've said this many, many times, where the pendulum is now swinging from globalization to deglobalization.",
+      "statement": "The world is shifting from globalization toward deglobalization, from cooperation to non-cooperation and from the greater good to an America-first stance, and this will have consequences for markets.",
+      "kind": "thesis",
+      "topic": "geopolitics",
+      "subject": "globalization vs deglobalization",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": "now swinging",
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Continued rises in tariffs and trade barriers, reshoring, shrinking cross-border trade and capital flows as a share of GDP, and unilateral US policy over multilateral cooperation.",
+      "would_refute": "A renewed broad expansion of multilateral trade agreements, falling tariffs and rising cross-border trade and investment as a share of GDP.",
+      "id": "pQUbKZR1AzU#1",
+      "video_id": "pQUbKZR1AzU",
+      "upload_date": "2026-07-19",
+      "chunk_id": "chunk:pQUbKZR1AzU:23",
+      "start_seconds": 1680.4
+    },
+    {
+      "chunk_index": 24,
+      "quote": "But I think we are now swinging into an area where macro and geopolitics and the madness of crowds, whether the madness has to do with the citizens or whether the madness has to do with the governments or whether the madness has to do with the central bankers, I think that is the environment in which we're moving.",
+      "statement": "Macro and geopolitical forces, including the madness of citizens, governments and central bankers, will now matter far more for markets than they did earlier in his career.",
+      "kind": "thesis",
+      "topic": "geopolitics",
+      "subject": "macro and geopolitics as market drivers",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": "we are now swinging into an area",
+      "due_by": null,
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Markets are repeatedly driven by geopolitical shocks, war and policy errors, with macro and geopolitical events dominating asset-price moves and volatility.",
+      "would_refute": "Markets return to a prolonged calm regime where geopolitical and macro events have little lasting effect on asset prices.",
+      "id": "pQUbKZR1AzU#2",
+      "video_id": "pQUbKZR1AzU",
+      "upload_date": "2026-07-19",
+      "chunk_id": "chunk:pQUbKZR1AzU:24",
+      "start_seconds": 1742.08
+    }
+  ],
+  "dropped": [],
+  "error": null
+}

@@ -1,0 +1,98 @@
+# forecasts/series.yaml — which market series is the evidence for a thesis (plan D3, V5).
+#
+# Proxy style borrowed from rotation-tracker's assets/proxies.yaml (plan D6): one primary
+# typed key per idea, read from market-getdata's `market.staging.series_values` as market_ro.
+# This repo never fetches a price. Rules are tried in order against the thesis subject and
+# title (lower-cased); the first rule whose any `match` term occurs as a whole word wins (a plural
+# "s" is allowed; a trailing "*" allows any ending). A thesis that matches
+# a `none` rule, or no rule, gets no chart, with the reason shown.
+
+rules:
+  - match: ["yen", "jpy", "usd/jpy"]
+    series: yahoo:USDJPY=X
+    label: USD/JPY (yen per dollar)
+    unit: "index"
+  - match: ["jgb", "japanese government bond", "japan bond", "japanese bond"]
+    series: fred:IRLTLT01JPM156N
+    label: Japan 10-year government bond yield
+    unit: "%"
+  - match: ["semiconductor", "nvidia", "chip", "chipmaker"]
+    series: yahoo:SMH
+    label: Semiconductors (SMH)
+    unit: "$"
+  - match: ["stablecoin", "brics", "de-dollar*", "dedollar*", "reserve currenc*", "swap line",
+            "petrodollar*", "hegemon*", "sanction*", "war", "tariff", "china", "iran*", "russia*"]
+    series: none
+    reason: geopolitical or structural claim with no single market series
+  - match: ["dollar", "usd", "dxy", "greenback", "milkshake", "eurodollar", "dollar shortage"]
+    series: yahoo:DX-Y.NYB
+    label: US dollar index (DXY)
+    unit: "index"
+  - match: ["30-year", "30 year", "long bond"]
+    series: fred:DGS30
+    label: US 30-year Treasury yield
+    unit: "%"
+  - match: ["2-year", "2 year", "front end", "short-term rate", "short rates"]
+    series: fred:DGS2
+    label: US 2-year Treasury yield
+    unit: "%"
+  - match: ["yield curve", "curve inversion", "inverted curve", "10s2s", "2s10s"]
+    series: fred:T10Y2Y
+    label: 10-year minus 2-year Treasury spread
+    unit: "pp"
+  - match: ["fed funds", "policy rate", "rate cut", "rate hike", "interest rates set",
+            "fed will cut", "fed will hike", "fed rate"]
+    series: fred:DFF
+    label: Effective federal funds rate
+    unit: "%"
+  - match: ["balance sheet", "quantitative", "qe", "qt", "money printing", "print money",
+            "liquidity"]
+    series: fred:WALCL
+    label: Fed balance sheet (total assets)
+    unit: "$m"
+  - match: ["mortgage"]
+    series: fred:MORTGAGE30US
+    label: 30-year fixed mortgage rate
+    unit: "%"
+  - match: ["10-year", "10 year", "treasury yield", "bond yield", "long rates", "long-term rates",
+            "long end", "interest rates", "rates", "yields", "treasur*", "bond market", "bonds"]
+    series: fred:DGS10
+    label: US 10-year Treasury yield
+    unit: "%"
+  - match: ["inflation expectation", "breakeven"]
+    series: fred:T5YIE
+    label: 5-year breakeven inflation
+    unit: "%"
+  - match: ["inflation*", "cpi", "consumer price", "deflation*", "disinflation*"]
+    series: fred:CPIAUCSL
+    label: US CPI (index)
+    unit: "index"
+  - match: ["silver"]
+    series: yahoo:SLV
+    label: Silver (SLV)
+    unit: "$"
+  - match: ["gold"]
+    series: yahoo:GLD
+    label: Gold (GLD)
+    unit: "$"
+  - match: ["bitcoin", "btc", "crypto*"]
+    series: yahoo:BTC-USD
+    label: Bitcoin (USD)
+    unit: "$"
+  - match: ["oil", "crude", "petroleum", "energy price"]
+    series: fred:DCOILWTICO
+    label: WTI crude oil
+    unit: "$"
+  - match: ["unemployment", "jobless", "labor market", "labour market", "jobs"]
+    series: fred:UNRATE
+    label: US unemployment rate
+    unit: "%"
+  - match: ["volatility", "vix"]
+    series: yahoo:^VIX
+    label: VIX
+    unit: "index"
+  - match: ["s&p", "stock market", "stocks", "equities", "equity market", "bull market",
+            "bear market", "market crash", "correction", "blow-off", "melt-up"]
+    series: yahoo:SPY
+    label: S&P 500 (SPY)
+    unit: "$"

@@ -1,0 +1,2093 @@
+{
+  "slug": "milkshakes-pod",
+  "channel": "@MilkshakesPod",
+  "channel_id": "UChvlmVy6Q0a9uC1jRFRpp8Q",
+  "policy": {
+    "per_month": 2,
+    "seed": "milkshakes-2026",
+    "min_seconds": 300
+  },
+  "census_at": "2026-12-21T05:28:40.768751Z",
+  "videos": [
+    {
+      "video_id": "U5Z0CSOJ_0k",
+      "title": "Welcome to the Show (not a podcast)  -- S00:E01 -- MILKSHAKES MARKETS MADNESS",
+      "upload_date": "2022-12-09",
+      "duration_seconds": 255,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "QSUHXiu1Z3M",
+      "title": "Twitter Haters and the $80 Trillion Time Bomb -- S00:E02 -- MILKSHAKES MARKETS MADNESS",
+      "upload_date": "2022-12-10",
+      "duration_seconds": 1517,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2022-12)"
+    },
+    {
+      "video_id": "m0P9wBMHLDc",
+      "title": "The Worst Trade Ever? -- S00:E03 -- MILKSHAKES MARKETS MADNESS",
+      "upload_date": "2022-12-17",
+      "duration_seconds": 1192,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2022-12)"
+    },
+    {
+      "video_id": "J9Wk8ozTFwI",
+      "title": "What are the Central Banks Cooking Up Now? -- S00:E04 -- MILKSHAKES MARKETS MADNESS",
+      "upload_date": "2022-12-24",
+      "duration_seconds": 1673,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2022-12"
+    },
+    {
+      "video_id": "4dPIfBEaq58",
+      "title": "Hedge Fund Storytellers and the Art of the Narrative -- S00:E05 -- MILKSHAKES MARKETS MADNESS",
+      "upload_date": "2022-12-31",
+      "duration_seconds": 1584,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2022-12"
+    },
+    {
+      "video_id": "pFIh5rSM5tg",
+      "title": "Is this the year of hyper-inflation?",
+      "upload_date": "2023-01-07",
+      "duration_seconds": 1876,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-01)"
+    },
+    {
+      "video_id": "GhNI_AR3TD8",
+      "title": "Biden's blunder, bitcoin, and debating hard money versus elastic money",
+      "upload_date": "2023-01-14",
+      "duration_seconds": 1721,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-01)"
+    },
+    {
+      "video_id": "pxjC5xUOzzc",
+      "title": "The Japanese Yen carry trade and why it matters to global markets",
+      "upload_date": "2023-01-21",
+      "duration_seconds": 1589,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2023-01"
+    },
+    {
+      "video_id": "Tk0OWMxjGlo",
+      "title": "Central Bank influencers - will the real \"Ye\" please stand up",
+      "upload_date": "2023-01-27",
+      "duration_seconds": 527,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-01)"
+    },
+    {
+      "video_id": "npNJYXtTmzg",
+      "title": "Is it the calm before the storm or will seas of change rock the boat?",
+      "upload_date": "2023-01-28",
+      "duration_seconds": 2114,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2023-01"
+    },
+    {
+      "video_id": "Id49vbZBtvM",
+      "title": "Rate hike response could force asset managers to buy-the-dip",
+      "upload_date": "2023-02-04",
+      "duration_seconds": 1574,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2023-02"
+    },
+    {
+      "video_id": "CY786TamXAg",
+      "title": "Despite a massive short-squeeze the bears are still in the fight",
+      "upload_date": "2023-02-11",
+      "duration_seconds": 1791,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-02)"
+    },
+    {
+      "video_id": "TvZLM7UGYTc",
+      "title": "The violently sideways tug-of-war in markets and the end of T.I.N.A",
+      "upload_date": "2023-02-18",
+      "duration_seconds": 1424,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-02)"
+    },
+    {
+      "video_id": "FQJxifLCfTc",
+      "title": "Clickbait faith and the casualties of an economic cold war with China",
+      "upload_date": "2023-02-25",
+      "duration_seconds": 1856,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2023-02"
+    },
+    {
+      "video_id": "_kdsulCA750",
+      "title": "The dollar remains undisputed as Iraq taps out from China trade deal",
+      "upload_date": "2023-02-27",
+      "duration_seconds": 532,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-02)"
+    },
+    {
+      "video_id": "8v6yj1VSwuE",
+      "title": "An avalanche of financial risks is threatening investors",
+      "upload_date": "2023-03-04",
+      "duration_seconds": 1860,
+      "included": true,
+      "reason": "sampled 1 of 11 in 2023-03"
+    },
+    {
+      "video_id": "lSG5mF2Xb1M",
+      "title": "NOTE: Link in show notes for a version with **UPGRADED AUDIO**",
+      "upload_date": "2023-03-11",
+      "duration_seconds": 2399,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "mNzfvStCDWY",
+      "title": "Panic spreads as banks struggle to handle massive deposit withdrawals",
+      "upload_date": "2023-03-12",
+      "duration_seconds": 536,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "19Mzz0eHdHI",
+      "title": "The Fed is losing control as banks struggle to survive more rate hikes",
+      "upload_date": "2023-03-13",
+      "duration_seconds": 333,
+      "included": true,
+      "reason": "sampled 2 of 11 in 2023-03"
+    },
+    {
+      "video_id": "DApAvEyFWLs",
+      "title": "An extinction event is underway. Is your bank the next zombie to die?",
+      "upload_date": "2023-03-15",
+      "duration_seconds": 2600,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "5azN_chkyxI",
+      "title": "You were warned - Credit Suisse gets bailout from Swiss National Bank",
+      "upload_date": "2023-03-16",
+      "duration_seconds": 336,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "wYIfap3CMMM",
+      "title": "Small banks are bleeding after officials admit \"No Bailout for You\"",
+      "upload_date": "2023-03-18",
+      "duration_seconds": 1084,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "isfKxPp0rS0",
+      "title": "Is the financial system collapsing or is this just a crash test?",
+      "upload_date": "2023-03-21",
+      "duration_seconds": 1196,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "Lw33Hy9SuHk",
+      "title": "Is the financial system controlled by madmen or morons?",
+      "upload_date": "2023-03-23",
+      "duration_seconds": 173,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "91UhTVoNOwo",
+      "title": "Central Banks are trapped with the fate of the world in their hands",
+      "upload_date": "2023-03-25",
+      "duration_seconds": 1601,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "kYv1CLUin80",
+      "title": "The U.S. Dollar will inevitably die, how it happens will surprise you",
+      "upload_date": "2023-03-29",
+      "duration_seconds": 1339,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "FpxjJAjGr1k",
+      "title": "The world is desperate for dollars, thanks to its mysterious twin",
+      "upload_date": "2023-03-31",
+      "duration_seconds": 600,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-03)"
+    },
+    {
+      "video_id": "sj9SlOwCz8Q",
+      "title": "Is recent talk of a BRIC reserve currency a U.S. Dollar death threat?",
+      "upload_date": "2023-04-01",
+      "duration_seconds": 2131,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-04)"
+    },
+    {
+      "video_id": "LJ77rnGqQ4c",
+      "title": "Will global elites risk it all to kill the dollar?",
+      "upload_date": "2023-04-09",
+      "duration_seconds": 2168,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-04)"
+    },
+    {
+      "video_id": "YlCJFejWwKI",
+      "title": "The next financial crisis and why gold is headed to $5,000",
+      "upload_date": "2023-04-19",
+      "duration_seconds": 1395,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2023-04"
+    },
+    {
+      "video_id": "KIZk3XwdNf8",
+      "title": "Stock rally due for a correction as the rollercoaster start continues",
+      "upload_date": "2023-04-21",
+      "duration_seconds": 200,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "9_Cdb2uw0ao",
+      "title": "A war is brewing and the future of crypto hangs in the balance",
+      "upload_date": "2023-04-22",
+      "duration_seconds": 1894,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2023-04"
+    },
+    {
+      "video_id": "2gYQZVu1B0Y",
+      "title": "Despite countless risks the markets refuse to crash (for now)",
+      "upload_date": "2023-04-29",
+      "duration_seconds": 2285,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-04)"
+    },
+    {
+      "video_id": "_H7nuk1AZR0",
+      "title": "More banks cry for help as another Fed rate hike crashes the system",
+      "upload_date": "2023-05-06",
+      "duration_seconds": 1921,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-05)"
+    },
+    {
+      "video_id": "prqjNiwA_3A",
+      "title": "Countdown to chaos on Capital Hill, but will Yellen steal the throne?",
+      "upload_date": "2023-05-17",
+      "duration_seconds": 2192,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2023-05"
+    },
+    {
+      "video_id": "4N1x96jY0XI",
+      "title": "In the current financial system, fact and fairytale are often the same",
+      "upload_date": "2023-05-20",
+      "duration_seconds": 2513,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2023-05"
+    },
+    {
+      "video_id": "9Ri9NI80vaw",
+      "title": "If you want to escape financial prison, first play by their rules",
+      "upload_date": "2023-05-23",
+      "duration_seconds": 1028,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-05)"
+    },
+    {
+      "video_id": "z7ZS2Fc_AZI",
+      "title": "To survive this weapon of chaos you must first understand how it works",
+      "upload_date": "2023-05-27",
+      "duration_seconds": 2658,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2023-05)"
+    },
+    {
+      "video_id": "MBhpGSORC0A",
+      "title": "Follow Hugh Hendry down a rabbit hole of dystopian monetary madness",
+      "upload_date": "2023-06-02",
+      "duration_seconds": 4617,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2023-06"
+    },
+    {
+      "video_id": "-HxH9J9uHRg",
+      "title": "Trump, Tucker, Messi, and the PGA all have something in common",
+      "upload_date": "2023-06-11",
+      "duration_seconds": 2682,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2023-06"
+    },
+    {
+      "video_id": "vs8WipALnxg",
+      "title": "The Fed pause sent stocks higher but is this the final market melt-up?",
+      "upload_date": "2023-06-17",
+      "duration_seconds": 1980,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2023-06)"
+    },
+    {
+      "video_id": "bObodCYIJb4",
+      "title": "The relentless bull market begs the question, is this time different?",
+      "upload_date": "2023-06-24",
+      "duration_seconds": 2164,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2023-06)"
+    },
+    {
+      "video_id": "RLdmzZcCX4E",
+      "title": "Fed fireworks fizzle as Jerome Powell sends mixed messages",
+      "upload_date": "2023-07-01",
+      "duration_seconds": 2172,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "wkKv6qGw4es",
+      "title": "Will bearish beatdowns continue or is the party over for the bulls?",
+      "upload_date": "2023-07-09",
+      "duration_seconds": 1965,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "Hn9pW8XaJDw",
+      "title": "Digging up the buried truth behind financial failure in Argentina",
+      "upload_date": "2023-07-13",
+      "duration_seconds": 115,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "3BrKhht-3pc",
+      "title": "The world plays along to the U.S. Dollar song, unless the music stops",
+      "upload_date": "2023-07-15",
+      "duration_seconds": 816,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "sQbL9PAL4tA",
+      "title": "All you own, all your wealth, will be destroyed when this happens",
+      "upload_date": "2023-07-16",
+      "duration_seconds": 1586,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "0mvHpdb1z2I",
+      "title": "Markets brace for any surprise data as the Fed goes quiet",
+      "upload_date": "2023-07-17",
+      "duration_seconds": 287,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "beirVrteXfU",
+      "title": "South Africa \"handcuffed\" over whether to arrest Vladimir Putin",
+      "upload_date": "2023-07-19",
+      "duration_seconds": 519,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "MHAua_gZTIw",
+      "title": "The dollar collapse will unleash a chaos that few understand",
+      "upload_date": "2023-07-22",
+      "duration_seconds": 202,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "7hiEJTboSyQ",
+      "title": "Recession is looming, sentiment has shifted, and only 7 stocks matter",
+      "upload_date": "2023-07-23",
+      "duration_seconds": 1849,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "HBc3itsYZRs",
+      "title": "The Fed is destined to hike, but will housing data derail their plans?",
+      "upload_date": "2023-07-24",
+      "duration_seconds": 354,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "xw9uTdWN2WQ",
+      "title": "The shady and corrupt dealings of the world elites are finally exposed",
+      "upload_date": "2023-07-26",
+      "duration_seconds": 577,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "nyLD9nIcrrQ",
+      "title": "There is more than one way to place a trade",
+      "upload_date": "2023-07-29",
+      "duration_seconds": 323,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-07)"
+    },
+    {
+      "video_id": "XaLWESLvdQU",
+      "title": "The party is over, the dollar will rise, and hell is coming | Brent Johnson",
+      "upload_date": "2023-07-30",
+      "duration_seconds": 2145,
+      "included": true,
+      "reason": "sampled 1 of 11 in 2023-07"
+    },
+    {
+      "video_id": "HlNm91qS-Eo",
+      "title": "Apple earnings and employment data could mean trouble for markets",
+      "upload_date": "2023-07-31",
+      "duration_seconds": 509,
+      "included": true,
+      "reason": "sampled 2 of 11 in 2023-07"
+    },
+    {
+      "video_id": "6Xgm-aYgnSw",
+      "title": "The next crash is coming, but what happens afterward is more important",
+      "upload_date": "2023-08-03",
+      "duration_seconds": 774,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "AfozfYZVIQE",
+      "title": "Markets limp higher as conflicting data warns us to \"fight the FOMO\"",
+      "upload_date": "2023-08-05",
+      "duration_seconds": 684,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "E-b14UM_dGg",
+      "title": "Debt downgrade sends a warning as bond bloodbath unfolds | Brent Johnson",
+      "upload_date": "2023-08-06",
+      "duration_seconds": 2268,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "Ohh26_ZDo9Y",
+      "title": "All eyes on inflation data as investors start looking for the exits",
+      "upload_date": "2023-08-07",
+      "duration_seconds": 459,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "xwf6SCfdaAs",
+      "title": "Will the market crash or can stocks survive the next 48 hours?",
+      "upload_date": "2023-08-10",
+      "duration_seconds": 767,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "g_hAGLLk8LU",
+      "title": "When the paycheck is big, rules no longer apply, so grab that bag",
+      "upload_date": "2023-08-11",
+      "duration_seconds": 1175,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "vEC0Lzi8nHo",
+      "title": "Banks are in big trouble and denial could trigger the next major crash | Brent Johnson",
+      "upload_date": "2023-08-13",
+      "duration_seconds": 1900,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "j3lrfjw1AeM",
+      "title": "Get a look behind the scenes of the recent Fed rate hike decision",
+      "upload_date": "2023-08-14",
+      "duration_seconds": 610,
+      "included": true,
+      "reason": "sampled 1 of 19 in 2023-08"
+    },
+    {
+      "video_id": "zh00yVIvlcU",
+      "title": "The bond massacre continues as investors try to escape the bloodbath",
+      "upload_date": "2023-08-15",
+      "duration_seconds": 618,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "rWrl_FMoCpE",
+      "title": "Prepare to beg for mercy from the talons of The Fed",
+      "upload_date": "2023-08-17",
+      "duration_seconds": 713,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "NVPjm4Uxpdo",
+      "title": "Anger and frustration intensify as a new Civil War emerges in the U.S.A. | Brent Johnson",
+      "upload_date": "2023-08-18",
+      "duration_seconds": 1354,
+      "included": true,
+      "reason": "sampled 2 of 19 in 2023-08"
+    },
+    {
+      "video_id": "-CzaTxuC5QE",
+      "title": "The fuse has been lit and a global market collapse is coming | Brent Johnson",
+      "upload_date": "2023-08-20",
+      "duration_seconds": 2862,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "B3LWB8ZgwwM",
+      "title": "This is your last chance. After this, there is no turning back...",
+      "upload_date": "2023-08-21",
+      "duration_seconds": 612,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "UBGsV46LSZc",
+      "title": "Is the real estate meltdown contained or about to become a contagion?",
+      "upload_date": "2023-08-22",
+      "duration_seconds": 966,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "vIEMHDwGiXQ",
+      "title": "Clowns to the left, jokers to the right, stuck in the middle with you",
+      "upload_date": "2023-08-26",
+      "duration_seconds": 1964,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "0wP7ovpgi1k",
+      "title": "Few are prepared for the end of the dollar and the pain that follows | Brent Johnson",
+      "upload_date": "2023-08-27",
+      "duration_seconds": 2178,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "eBcjzbmv4rA",
+      "title": "The seas of change are rising fast, but can investors keep holding on?",
+      "upload_date": "2023-08-28",
+      "duration_seconds": 923,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "HrTEVk4PG0g",
+      "title": "The China real estate collapse will send the world economy to the grave",
+      "upload_date": "2023-08-29",
+      "duration_seconds": 738,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "ul_0nZtXqSE",
+      "title": "The Fed is ready to pounce as investors speed recklessly into their trap",
+      "upload_date": "2023-08-31",
+      "duration_seconds": 792,
+      "included": false,
+      "reason": "not sampled (19 eligible in 2023-08)"
+    },
+    {
+      "video_id": "3wif7eDhjyA",
+      "title": "They are coming for you, so lace up your crocs if you hope to escape",
+      "upload_date": "2023-09-01",
+      "duration_seconds": 1460,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "OQu7-5zK9YQ",
+      "title": "A financial storm awaits as we enter the season of volatility | Brent Johnson",
+      "upload_date": "2023-09-03",
+      "duration_seconds": 2105,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "da6hMy5sp1M",
+      "title": "Dollar Milkshake Theory EXPLAINED in this slide deck presentation by Brent Johnson",
+      "upload_date": "2023-09-03",
+      "duration_seconds": 1311,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "QZ05S7ufvik",
+      "title": "Gather round, gather round, the Fed circus is coming to town",
+      "upload_date": "2023-09-05",
+      "duration_seconds": 461,
+      "included": true,
+      "reason": "sampled 1 of 17 in 2023-09"
+    },
+    {
+      "video_id": "fibCZHqxB5g",
+      "title": "Is $100 MILLION dollars more valuable than GOLD | Brent Johnson",
+      "upload_date": "2023-09-06",
+      "duration_seconds": 912,
+      "included": true,
+      "reason": "sampled 2 of 17 in 2023-09"
+    },
+    {
+      "video_id": "Lnxc8YdKKnU",
+      "title": "Conspiracy theorists, crackheads, and children of the corn collide",
+      "upload_date": "2023-09-09",
+      "duration_seconds": 990,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "UoBO7XjdHQY",
+      "title": "The largest bubble in history is about to pop and the U.S. holds the pin | Brent Johnson",
+      "upload_date": "2023-09-10",
+      "duration_seconds": 2303,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "Z01cFRHKb5E",
+      "title": "Despite Fed rate hike expectations the dollar is due for a pullback | Brent Johnson",
+      "upload_date": "2023-09-11",
+      "duration_seconds": 594,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "61kLMLeh-MQ",
+      "title": "The BRICS miss an opportunity to kick the U.S. Dollar where it hurts | Brent Johnson",
+      "upload_date": "2023-09-12",
+      "duration_seconds": 1115,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "_F6Fq2kWs14",
+      "title": "Dangerously low U.S. emergency oil supplies could reignite inflation as Fed ponders a pause",
+      "upload_date": "2023-09-17",
+      "duration_seconds": 2641,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "paRadMIsc0c",
+      "title": "The economy is choking from rate hikes, but the Fed is not done yet | Brent Johnson",
+      "upload_date": "2023-09-18",
+      "duration_seconds": 1092,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "yWBzD3Y_3nU",
+      "title": "Buried beneath the ashes of their lies the government hides the truth | Brent Johnson",
+      "upload_date": "2023-09-19",
+      "duration_seconds": 1521,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "4mCfdmotLQ8",
+      "title": "Rate hikes body slammed bonds, but did the bond bull market tap out?",
+      "upload_date": "2023-09-20",
+      "duration_seconds": 360,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "9HSRaEZ8nfQ",
+      "title": "What would you do if given the greatest power known to modern society | Brent Johnson",
+      "upload_date": "2023-09-22",
+      "duration_seconds": 1377,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "yjmw4OheMfs",
+      "title": "Investors brace for impact as the Fed pause promises more pain ahead | Brent Johnson",
+      "upload_date": "2023-09-24",
+      "duration_seconds": 2100,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "hDBIjeNaptw",
+      "title": "The Fed prepares a kill shot for a bucking bull market that refuses to die | Brent Johnson",
+      "upload_date": "2023-09-25",
+      "duration_seconds": 929,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "rdue6uwgYqI",
+      "title": "Take a trip down an old country road in search of enlightenment and a missing fighter jet",
+      "upload_date": "2023-09-26",
+      "duration_seconds": 1093,
+      "included": false,
+      "reason": "not sampled (17 eligible in 2023-09)"
+    },
+    {
+      "video_id": "86thtH6eVgo",
+      "title": "The Fed is using the ultimate weapon to secretly punish U.S. enemies | Brent Johnson",
+      "upload_date": "2023-10-01",
+      "duration_seconds": 2992,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "9xBUjtHV2AM",
+      "title": "The threat of future rate hikes has investors begging The Fed to rip-off the bandage now",
+      "upload_date": "2023-10-02",
+      "duration_seconds": 672,
+      "included": true,
+      "reason": "sampled 2 of 11 in 2023-10"
+    },
+    {
+      "video_id": "sv5vvqw4MZU",
+      "title": "Fed rate hikes have been a stealth weapon penalizing U.S. enemies | Brent Johnson",
+      "upload_date": "2023-10-04",
+      "duration_seconds": 1453,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "5Nsk21mGMNI",
+      "title": "War fears escalate as investors brace for impact from risks never seen before | Brent Johnson",
+      "upload_date": "2023-10-08",
+      "duration_seconds": 2670,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "LvxEaVBbCO4",
+      "title": "Investors wait anxiously for what is expected to be a wild start to a short week | Brent Johnson",
+      "upload_date": "2023-10-09",
+      "duration_seconds": 658,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "k82x4c1_rvk",
+      "title": "The reasons to own GOLD and if it can continue to shine as war risks intensify | Brent Johnson",
+      "upload_date": "2023-10-15",
+      "duration_seconds": 2282,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "W77KjuevEKI",
+      "title": "Tesla and housing data will be a follow-up act to an endless encore of Fed speakers and war news",
+      "upload_date": "2023-10-16",
+      "duration_seconds": 924,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "chyAgJjNdEY",
+      "title": "Dive into a world on the brink, chart crimes unsolved, and yield curve recessions | Brent Johnson",
+      "upload_date": "2023-10-22",
+      "duration_seconds": 2674,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "zmcN01GJUXM",
+      "title": "Everyone thinks they are ready to buy the dip until blood is in the streets | Brent Johnson",
+      "upload_date": "2023-10-23",
+      "duration_seconds": 1056,
+      "included": true,
+      "reason": "sampled 1 of 11 in 2023-10"
+    },
+    {
+      "video_id": "X39yT9O0EFI",
+      "title": "Fed rate hikes have caused a chain reaction that is sucking the world into a Dollar Event Horizon",
+      "upload_date": "2023-10-29",
+      "duration_seconds": 2793,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "GtOYIB_5IO8",
+      "title": "The recent stumble in financial markets is about to be a painful fall and the Fed won't catch you",
+      "upload_date": "2023-10-30",
+      "duration_seconds": 769,
+      "included": false,
+      "reason": "not sampled (11 eligible in 2023-10)"
+    },
+    {
+      "video_id": "wrdlOSNc58A",
+      "title": "The Fed rate pause pumped up markets but prices could fizzle on Friday after the NFP employment data",
+      "upload_date": "2023-11-02",
+      "duration_seconds": 593,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "RnfWqkJHfrw",
+      "title": "Approval of a Bitcoin ETF looms, but are insiders scheming to smash the price lower? | Brent Johnson",
+      "upload_date": "2023-11-03",
+      "duration_seconds": 564,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "sdOrdD-gti8",
+      "title": "Gold surged along with fears of a world war, but is the move sustainable or just another bull trap?",
+      "upload_date": "2023-11-04",
+      "duration_seconds": 593,
+      "included": true,
+      "reason": "sampled 1 of 9 in 2023-11"
+    },
+    {
+      "video_id": "sYRMlieMfcU",
+      "title": "Bad news is good news as tone deaf investors bet on rate cuts contrary to The Fed's loud warnings",
+      "upload_date": "2023-11-05",
+      "duration_seconds": 1910,
+      "included": true,
+      "reason": "sampled 2 of 9 in 2023-11"
+    },
+    {
+      "video_id": "Iiu7mEDWLfg",
+      "title": "The world stares down a sovereign debt crisis as the U.S. safe haven is questioned | Brent Johnson",
+      "upload_date": "2023-11-12",
+      "duration_seconds": 2377,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "QlJjJsAawa0",
+      "title": "Frenzied investors froth and front-run the Fed with a ramp up on risk after soft inflation data",
+      "upload_date": "2023-11-15",
+      "duration_seconds": 1133,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "bKGFcPULnpk",
+      "title": "Things are heating up as investors ignite a red-hot rally despite signs that everything is NOT fine",
+      "upload_date": "2023-11-19",
+      "duration_seconds": 2763,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "kbft6sahmqQ",
+      "title": "Investor FOMO has been feasting on Fed speak, but a short week could leave their plates empty",
+      "upload_date": "2023-11-21",
+      "duration_seconds": 615,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "BJKBHq6sGPs",
+      "title": "Newly elected President Javier Milei wants to end socialism and save Argentina from hyperinflation",
+      "upload_date": "2023-11-24",
+      "duration_seconds": 4082,
+      "included": false,
+      "reason": "not sampled (9 eligible in 2023-11)"
+    },
+    {
+      "video_id": "56qikL21gSA",
+      "title": "Fed rate cut expectations soar along with asset prices, but winter is coming | Brent Johnson",
+      "upload_date": "2023-12-03",
+      "duration_seconds": 2610,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2023-12)"
+    },
+    {
+      "video_id": "rUeWayhzhkY",
+      "title": "It was a year for the bulls and it allowed The Fed to pull-off a Great Reset right under your nose",
+      "upload_date": "2023-12-10",
+      "duration_seconds": 2296,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2023-12"
+    },
+    {
+      "video_id": "SM1DZV3oXcM",
+      "title": "Powell sent markets into a pivot party frenzy, but a holiday hangover awaits investors in 2024",
+      "upload_date": "2023-12-17",
+      "duration_seconds": 2093,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2023-12"
+    },
+    {
+      "video_id": "9qfT2_3W5M4",
+      "title": "Markets are pricing in multiple rate cuts, so is it time to go all-in or does the bull run end here?",
+      "upload_date": "2024-01-14",
+      "duration_seconds": 2681,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2024-01)"
+    },
+    {
+      "video_id": "6nZse23FrGo",
+      "title": "Stocks hit a new all-time high, but hidden risks threaten to wipe out investors in 2024",
+      "upload_date": "2024-01-21",
+      "duration_seconds": 2389,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2024-01"
+    },
+    {
+      "video_id": "C_CKzVkRXTw",
+      "title": "Control of the world is on the line, but who will win, the U.S.A. or China? | Brent Johnson",
+      "upload_date": "2024-01-28",
+      "duration_seconds": 2670,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2024-01"
+    },
+    {
+      "video_id": "O88QpDZhKY0",
+      "title": "Markets are priced for perfection, but investors need to prepare for the coming wave of chaos",
+      "upload_date": "2024-02-04",
+      "duration_seconds": 2665,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-02)"
+    },
+    {
+      "video_id": "v1ch4tqKsT8",
+      "title": "Has the Dollar Endgame begun? Find out what this means for U.S. stocks and global financial markets.",
+      "upload_date": "2024-02-11",
+      "duration_seconds": 2600,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-02)"
+    },
+    {
+      "video_id": "9eRGHlvRkwI",
+      "title": "Find out the fate of America and the U.S. Dollar in this LIVE debate presented by ZeroHedge",
+      "upload_date": "2024-02-14",
+      "duration_seconds": 10380,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2024-02"
+    },
+    {
+      "video_id": "6Cj84UlgspE",
+      "title": "The Stock Market BUBBLE defies the experts as it soars higher, but is it finally about to CRASH?",
+      "upload_date": "2024-02-18",
+      "duration_seconds": 1460,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2024-02"
+    },
+    {
+      "video_id": "5VXIP16wI3U",
+      "title": "WARNINGS of a financial DISASTER echo in the infamous words of a message from the past",
+      "upload_date": "2024-02-25",
+      "duration_seconds": 1893,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-02)"
+    },
+    {
+      "video_id": "3GeyN0msP0E",
+      "title": "The Military-Industrial Complex wants to be fed and winning wars is not on the menu | Brent Johnson",
+      "upload_date": "2024-03-03",
+      "duration_seconds": 2569,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2024-03"
+    },
+    {
+      "video_id": "cjDgWT8BC5c",
+      "title": "The next financial CRISIS is unfolding and The Fed is TRAPPED | Brent Johnson",
+      "upload_date": "2024-03-10",
+      "duration_seconds": 2767,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-03)"
+    },
+    {
+      "video_id": "-RL_vzFEykk",
+      "title": "Can the WORLD free itself of the U.S. Dollar by DEFAULTING or will the U.S. do it first?",
+      "upload_date": "2024-03-17",
+      "duration_seconds": 2676,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2024-03"
+    },
+    {
+      "video_id": "zQ8vqU7CX0A",
+      "title": "The STOCK MARKET is about to face a major challenge as WORLD currencies signal a CRISIS is ahead",
+      "upload_date": "2024-03-24",
+      "duration_seconds": 3191,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-03)"
+    },
+    {
+      "video_id": "ndO8r_wFimY",
+      "title": "Risks of a market CRASH grow, but investors remain fearless knowing the MONEY printer is ready",
+      "upload_date": "2024-03-31",
+      "duration_seconds": 3148,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-03)"
+    },
+    {
+      "video_id": "fSm_2BFqYTw",
+      "title": "GOLD and SILVER surge as investors want bulletproof armor against a FAILURE of the financial system",
+      "upload_date": "2024-04-07",
+      "duration_seconds": 3219,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2024-04"
+    },
+    {
+      "video_id": "6Y3VBdWo0MQ",
+      "title": "The U.S. empire is on borrowed time, but who will claim the throne and is gold their secret weapon?",
+      "upload_date": "2024-04-14",
+      "duration_seconds": 4132,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-04)"
+    },
+    {
+      "video_id": "ImLm3RcO8nk",
+      "title": "Is the STOCK market CRASH here or have investors only just begun feeling the heat? | Brent Johnson",
+      "upload_date": "2024-04-21",
+      "duration_seconds": 3112,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2024-04"
+    },
+    {
+      "video_id": "IPSvEcC0z9M",
+      "title": "The $6 TRILLION dollar industry poised for disruption - is this the next TECH led EXTINCTION event?",
+      "upload_date": "2024-04-28",
+      "duration_seconds": 2804,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-04)"
+    },
+    {
+      "video_id": "pCMghuPGqjw",
+      "title": "Has the WORLD finally given up on governments and their MONEY printing charade? | Brent Johnson",
+      "upload_date": "2024-05-05",
+      "duration_seconds": 3403,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2024-05"
+    },
+    {
+      "video_id": "p2PEC-6REyY",
+      "title": "Is America evil or is it merely giving its enemies a taste of their own medicine? | Brent Johnson",
+      "upload_date": "2024-05-12",
+      "duration_seconds": 4295,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2024-05"
+    },
+    {
+      "video_id": "FS6CkSLDJ9o",
+      "title": "Are you ready to go all-in against a dealer with unlimited chips? | Brent Johnson",
+      "upload_date": "2024-05-16",
+      "duration_seconds": 856,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-05)"
+    },
+    {
+      "video_id": "JFspApOvpFo",
+      "title": "Stocks and gold hit new records, but are investors about to get surprised with a knockout punch?",
+      "upload_date": "2024-05-19",
+      "duration_seconds": 1976,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-05)"
+    },
+    {
+      "video_id": "PNJivrGmhjw",
+      "title": "What happens if the one STOCK holding up the WORLD starts to CRASH? | Brent Johnson",
+      "upload_date": "2024-05-26",
+      "duration_seconds": 2425,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-05)"
+    },
+    {
+      "video_id": "TxdJzbIiYbE",
+      "title": "Investors are unprepared for what is coming to financial markets in a nation divided | Brent Johnson",
+      "upload_date": "2024-06-02",
+      "duration_seconds": 2526,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-06)"
+    },
+    {
+      "video_id": "mvHC5RKIsnQ",
+      "title": "Rate cuts have begun as the economy sputters, but inflation and asset bubbles still pose a threat",
+      "upload_date": "2024-06-09",
+      "duration_seconds": 2407,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2024-06"
+    },
+    {
+      "video_id": "WfNb2BINyf0",
+      "title": "The rumor spread like an oil fire, but is this truly the end of the PETRODOLLAR and U.S. Hegemony?",
+      "upload_date": "2024-06-16",
+      "duration_seconds": 2322,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2024-06"
+    },
+    {
+      "video_id": "VceDyQvZPxM",
+      "title": "The President has good news and bad news. Find out what Brent Johnson has to share.",
+      "upload_date": "2024-06-23",
+      "duration_seconds": 57,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "9_CLL8D6I_c",
+      "title": "Uncertainty around politics and Fed policy has investors anxious, but the real pain still lies ahead",
+      "upload_date": "2024-06-30",
+      "duration_seconds": 2865,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-06)"
+    },
+    {
+      "video_id": "5ILjhFKl6KA",
+      "title": "Are you ready for the mother of all blow-off stock market tops? | Investing tips from Brent Johnson",
+      "upload_date": "2024-07-07",
+      "duration_seconds": 2017,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2024-07"
+    },
+    {
+      "video_id": "bwxy-TTnlgQ",
+      "title": "When the MONEY printer stops and the music ends, there will only be one PONZI left standing",
+      "upload_date": "2024-07-14",
+      "duration_seconds": 2345,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2024-07"
+    },
+    {
+      "video_id": "rI3A8M0sRlo",
+      "title": "WHAT HAPPENS NEXT - How Presidential Assassinations and Attempts Shape American History",
+      "upload_date": "2024-07-21",
+      "duration_seconds": 2979,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-07)"
+    },
+    {
+      "video_id": "ovq-LX9Uj9s",
+      "title": "This is still Madness",
+      "upload_date": "2024-07-28",
+      "duration_seconds": 1896,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-07)"
+    },
+    {
+      "video_id": "w6_iAeV610c",
+      "title": "Market Volatility Unshackled",
+      "upload_date": "2024-08-04",
+      "duration_seconds": 2417,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-08)"
+    },
+    {
+      "video_id": "GWhiM9UrjKw",
+      "title": "Geo-Political Endgame",
+      "upload_date": "2024-08-11",
+      "duration_seconds": 4799,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-08)"
+    },
+    {
+      "video_id": "5i-PTvKmajs",
+      "title": "The Calm Before the Storm...!",
+      "upload_date": "2024-08-18",
+      "duration_seconds": 1815,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2024-08"
+    },
+    {
+      "video_id": "pSp8ZXKzXz4",
+      "title": "Reporting from Summer Camp - The Calm Before the Storm",
+      "upload_date": "2024-08-18",
+      "duration_seconds": 1623,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-08)"
+    },
+    {
+      "video_id": "K-M3JhRMJ_M",
+      "title": "The Path to De-Dollarization",
+      "upload_date": "2024-08-24",
+      "duration_seconds": 1788,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2024-08"
+    },
+    {
+      "video_id": "gtWvMiUa8K0",
+      "title": "Extreme Gold Positioning...!",
+      "upload_date": "2024-09-01",
+      "duration_seconds": 1439,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-09)"
+    },
+    {
+      "video_id": "roNeIYdYZy0",
+      "title": "Chaos vs Control",
+      "upload_date": "2024-09-08",
+      "duration_seconds": 1659,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2024-09"
+    },
+    {
+      "video_id": "Nl_McCZ4aAg",
+      "title": "Carry Trade Chaos",
+      "upload_date": "2024-09-15",
+      "duration_seconds": 2684,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-09)"
+    },
+    {
+      "video_id": "2jfN1CH-kok",
+      "title": "Gold:  There Will Be Blood...!",
+      "upload_date": "2024-09-22",
+      "duration_seconds": 1673,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2024-09"
+    },
+    {
+      "video_id": "_xPxPagkRjc",
+      "title": "GOLD: Love & Hate",
+      "upload_date": "2024-09-29",
+      "duration_seconds": 2661,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2024-09)"
+    },
+    {
+      "video_id": "oQ9ybOS22gc",
+      "title": "Anatomy of a Trade",
+      "upload_date": "2024-10-06",
+      "duration_seconds": 1582,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-10)"
+    },
+    {
+      "video_id": "qVa6HVUwY9I",
+      "title": "Dollar Milkshake Masterclass Preview",
+      "upload_date": "2024-10-13",
+      "duration_seconds": 2244,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-10)"
+    },
+    {
+      "video_id": "kvKIYDHK9Oo",
+      "title": "Gold Silver & A Weaponized USD",
+      "upload_date": "2024-10-20",
+      "duration_seconds": 727,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2024-10"
+    },
+    {
+      "video_id": "L3-ZpTrOiN8",
+      "title": "China Dumping US Treasuries!",
+      "upload_date": "2024-10-27",
+      "duration_seconds": 2060,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2024-10"
+    },
+    {
+      "video_id": "GHS0WxwI4GY",
+      "title": "Monetary Musical Chairs - What you Need to Know...!",
+      "upload_date": "2024-11-03",
+      "duration_seconds": 1539,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-11)"
+    },
+    {
+      "video_id": "-o7XTmd89KM",
+      "title": "GRAND MACRO STRATEGY - Trump Election Update",
+      "upload_date": "2024-11-10",
+      "duration_seconds": 3092,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2024-11"
+    },
+    {
+      "video_id": "xIHtDFqxeaI",
+      "title": "Dollars & Gold in a World Gone Mad",
+      "upload_date": "2024-11-17",
+      "duration_seconds": 2522,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2024-11)"
+    },
+    {
+      "video_id": "0Sc6DyrHADY",
+      "title": "China's USD Bond - What really happened...!",
+      "upload_date": "2024-11-24",
+      "duration_seconds": 860,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2024-11"
+    },
+    {
+      "video_id": "sIzOAwzwRD8",
+      "title": "Trump Tariffs and Tesla",
+      "upload_date": "2024-12-08",
+      "duration_seconds": 2968,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2024-12)"
+    },
+    {
+      "video_id": "w07boGAD1K4",
+      "title": "The Monetary Matrix",
+      "upload_date": "2024-12-15",
+      "duration_seconds": 2266,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2024-12"
+    },
+    {
+      "video_id": "DkNpDi17020",
+      "title": "Dec 22",
+      "upload_date": "2024-12-22",
+      "duration_seconds": 2020,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2024-12"
+    },
+    {
+      "video_id": "EHJBZv3Hc5I",
+      "title": "EuroDollar Jesus - What a Rapid Rise in the USD means for Global Markets",
+      "upload_date": "2025-01-05",
+      "duration_seconds": 1465,
+      "included": true,
+      "reason": "sampled 1 of 2 in 2025-01"
+    },
+    {
+      "video_id": "f5fMrV0xEp4",
+      "title": "Countdown to a Currency Crisis",
+      "upload_date": "2025-01-19",
+      "duration_seconds": 1098,
+      "included": true,
+      "reason": "sampled 2 of 2 in 2025-01"
+    },
+    {
+      "video_id": "M69lPdC9PTg",
+      "title": "An Epic Battle for the Rules Based Order",
+      "upload_date": "2025-02-02",
+      "duration_seconds": 1918,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2025-02"
+    },
+    {
+      "video_id": "hqEiCNnkyTI",
+      "title": "Are the USA, Mexico, & Canada Breaking Bad...?",
+      "upload_date": "2025-02-09",
+      "duration_seconds": 2173,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2025-02"
+    },
+    {
+      "video_id": "odm343IXlGA",
+      "title": "US Treasury Gold Revaluation - Can They Do This?",
+      "upload_date": "2025-02-16",
+      "duration_seconds": 2394,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2025-02)"
+    },
+    {
+      "video_id": "0n2kRJL523M",
+      "title": "Triffin's Dilemma - What used to be a US disadvantage is now its greatest Weapon",
+      "upload_date": "2025-03-02",
+      "duration_seconds": 1384,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2025-03"
+    },
+    {
+      "video_id": "yPQfpVrXifM",
+      "title": "Critical Markets at Critical Levels",
+      "upload_date": "2025-03-09",
+      "duration_seconds": 1022,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-03)"
+    },
+    {
+      "video_id": "zHzFLoMLfpA",
+      "title": "The Dollar Milkshake - Why Does it Matter...???",
+      "upload_date": "2025-03-16",
+      "duration_seconds": 2013,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-03)"
+    },
+    {
+      "video_id": "YxclYvpGofo",
+      "title": "The US Dollar & US Empire:  Will it BOOM or is it DOOMED...?",
+      "upload_date": "2025-03-23",
+      "duration_seconds": 2079,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2025-03"
+    },
+    {
+      "video_id": "tAUUItUWJbc",
+      "title": "The Realpolitik of Global Hegemony and USD Swap Lines",
+      "upload_date": "2025-03-30",
+      "duration_seconds": 2377,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-03)"
+    },
+    {
+      "video_id": "AS_ohYaQlDU",
+      "title": "Panic, Populism, and Pendulums in Portfolio PANDEMONIUM",
+      "upload_date": "2025-04-06",
+      "duration_seconds": 2352,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2025-04"
+    },
+    {
+      "video_id": "LkypBQd9PvI",
+      "title": "The US Dollar  - Why is it Crashing?",
+      "upload_date": "2025-04-13",
+      "duration_seconds": 2932,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2025-04"
+    },
+    {
+      "video_id": "lbIQ-CFnSgo",
+      "title": "U.S. Dollar Dynamics - Is it Different this Time...?",
+      "upload_date": "2025-04-20",
+      "duration_seconds": 1422,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-04)"
+    },
+    {
+      "video_id": "pwpZ1Sv11hw",
+      "title": "Portfolio Hedges - The Cost of Surviving the Madness",
+      "upload_date": "2025-04-27",
+      "duration_seconds": 1439,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-04)"
+    },
+    {
+      "video_id": "jsQyvAWe7Dg",
+      "title": "Chinese Yuan Devaluation - What you Need to Know",
+      "upload_date": "2025-05-04",
+      "duration_seconds": 2488,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2025-05"
+    },
+    {
+      "video_id": "E9pFFnWK1zY",
+      "title": "Milkshakes, Markets, and Mother's Day",
+      "upload_date": "2025-05-11",
+      "duration_seconds": 2636,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2025-05)"
+    },
+    {
+      "video_id": "4nRNhXXaMoI",
+      "title": "US Debt Downgrade - What Comes Next...?",
+      "upload_date": "2025-05-18",
+      "duration_seconds": 1938,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2025-05"
+    },
+    {
+      "video_id": "hptfWNDheQ4",
+      "title": "Milkshakes, Markets, & Memorial Day - with Madness on Deck",
+      "upload_date": "2025-05-25",
+      "duration_seconds": 142,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "Ly2H3X0CP4s",
+      "title": "Mind the Gap - What the London tube can teach you about portfolio risk management",
+      "upload_date": "2025-06-01",
+      "duration_seconds": 1793,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-06)"
+    },
+    {
+      "video_id": "75Xx_DaFZVU",
+      "title": "Money Making Magic - What is the Trick...?",
+      "upload_date": "2025-06-08",
+      "duration_seconds": 2070,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-06)"
+    },
+    {
+      "video_id": "ZvQgHoJl_tA",
+      "title": "The Dollar on Death's Door",
+      "upload_date": "2025-06-15",
+      "duration_seconds": 1437,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2025-06"
+    },
+    {
+      "video_id": "MQlOfYsLdXQ",
+      "title": "Have House Prices to Wage Ratios Peaked - What comes Next?",
+      "upload_date": "2025-06-22",
+      "duration_seconds": 1049,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2025-06"
+    },
+    {
+      "video_id": "hf5kF-wBx8Q",
+      "title": "This Dollar Setup Has Only Happened Twice in 20 Years",
+      "upload_date": "2025-06-29",
+      "duration_seconds": 2299,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-06)"
+    },
+    {
+      "video_id": "9znvcboKI7M",
+      "title": "This May Be the Most Important Gold Innovation Since 1971",
+      "upload_date": "2025-07-13",
+      "duration_seconds": 3757,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2025-07"
+    },
+    {
+      "video_id": "1XMVI93gjSs",
+      "title": "Trump’s Secret Plan to Take Over the Federal Reserve",
+      "upload_date": "2025-07-20",
+      "duration_seconds": 1658,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2025-07)"
+    },
+    {
+      "video_id": "JzWqOHjI7VI",
+      "title": "What is Money?  And What is the Role of the Central Bank?",
+      "upload_date": "2025-07-27",
+      "duration_seconds": 2149,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2025-07"
+    },
+    {
+      "video_id": "cnPB_3KSns8",
+      "title": "Did the Relentless Stock Market Rally finally Break?",
+      "upload_date": "2025-08-03",
+      "duration_seconds": 1357,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-08)"
+    },
+    {
+      "video_id": "eSsB3M0RA9c",
+      "title": "Is the US Surrendering Hegemony & Retreating on the Global Stage...?",
+      "upload_date": "2025-08-10",
+      "duration_seconds": 2598,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-08)"
+    },
+    {
+      "video_id": "GzITsykAMfI",
+      "title": "Stock Market Correction in Q3 - How Do I Know...?",
+      "upload_date": "2025-08-17",
+      "duration_seconds": 1754,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2025-08"
+    },
+    {
+      "video_id": "fWjpDxvqSSE",
+      "title": "Has the U.S. lost the Trade War?  What you need to Know...!",
+      "upload_date": "2025-08-24",
+      "duration_seconds": 1705,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2025-08"
+    },
+    {
+      "video_id": "zJPkT8e_RXQ",
+      "title": "What you need to Understand about the Battle for Global Sovereignty & the role Stablecoins will play",
+      "upload_date": "2025-08-31",
+      "duration_seconds": 1875,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2025-08)"
+    },
+    {
+      "video_id": "yr7_Uf7plg4",
+      "title": "Are EMs Swapping out of their USD Debt & does it threaten USD Hegemony?  What you should know...",
+      "upload_date": "2025-09-07",
+      "duration_seconds": 1945,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2025-09"
+    },
+    {
+      "video_id": "rjFjKvwNl84",
+      "title": "Is the Stock Market's correction finally here?  Why you need to be ready.",
+      "upload_date": "2025-09-14",
+      "duration_seconds": 1826,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2025-09"
+    },
+    {
+      "video_id": "MWZ1m8-c9fI",
+      "title": "A new Investment Paradigm is sweeping the Globe - Are you Prepared...?",
+      "upload_date": "2025-09-21",
+      "duration_seconds": 1323,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-09)"
+    },
+    {
+      "video_id": "nOoOaDG6Aoc",
+      "title": "Why Gold replacing US Treasuries has huge implications for Global Markets",
+      "upload_date": "2025-09-28",
+      "duration_seconds": 1725,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-09)"
+    },
+    {
+      "video_id": "UeJqcsohXIk",
+      "title": "What You need to Understand about Paying Off the U.S. National Debt",
+      "upload_date": "2025-10-05",
+      "duration_seconds": 1999,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2025-10"
+    },
+    {
+      "video_id": "vTKCMs8XccU",
+      "title": "Did the US Treasury \"Bail Out\" or \"Buy Out\" Argentina?",
+      "upload_date": "2025-10-12",
+      "duration_seconds": 2185,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2025-10"
+    },
+    {
+      "video_id": "rJPb1_p0IHU",
+      "title": "Gold hits an all-time High - What comes next...?",
+      "upload_date": "2025-10-19",
+      "duration_seconds": 1854,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-10)"
+    },
+    {
+      "video_id": "fyOiHsH_tU4",
+      "title": "The Rise of USD Stablecoins",
+      "upload_date": "2025-10-22",
+      "duration_seconds": 282,
+      "included": false,
+      "reason": "short (<300s)"
+    },
+    {
+      "video_id": "eBesdsMsCS4",
+      "title": "The Danger of Deflation in an Inflationary Environment - What you Need to Know",
+      "upload_date": "2025-10-26",
+      "duration_seconds": 1754,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-10)"
+    },
+    {
+      "video_id": "PuI4o36-gRk",
+      "title": "Financial Battlefields are Multiplying -  Are you ready for the War?",
+      "upload_date": "2025-11-02",
+      "duration_seconds": 1195,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2025-11"
+    },
+    {
+      "video_id": "qab0S1W-t_Q",
+      "title": "The Secret to investing in the 21st Century Manhattan Project via the Office of Strategic Capital",
+      "upload_date": "2025-11-09",
+      "duration_seconds": 1498,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-11)"
+    },
+    {
+      "video_id": "Y1DhP_8mDy0",
+      "title": "\"Our Currency, Your Problem.\"  Digitally Weaponizing the U.S. Dollar as a tool of Empire.",
+      "upload_date": "2025-11-16",
+      "duration_seconds": 2850,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2025-11)"
+    },
+    {
+      "video_id": "JEJgHxKplmQ",
+      "title": "Why did Gold become Money...?",
+      "upload_date": "2025-11-23",
+      "duration_seconds": 1237,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2025-11"
+    },
+    {
+      "video_id": "jZtE_7ASDh8",
+      "title": "U.S. National Security Strategy & The United States of the Americas",
+      "upload_date": "2025-12-07",
+      "duration_seconds": 1522,
+      "included": true,
+      "reason": "sampled 2 of 2 in 2025-12"
+    },
+    {
+      "video_id": "hvOjz-qOqAY",
+      "title": "The Debasement Trade Isn’t as Safe as You Think - This video explains Why!",
+      "upload_date": "2025-12-21",
+      "duration_seconds": 1862,
+      "included": true,
+      "reason": "sampled 1 of 2 in 2025-12"
+    },
+    {
+      "video_id": "4aE3sLmtg_w",
+      "title": "My Flight over Venezuela - Will Trump let me return Home?",
+      "upload_date": "2026-01-04",
+      "duration_seconds": 1626,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-01"
+    },
+    {
+      "video_id": "lXidpA90QK8",
+      "title": "The Secret Truth of Global Power Dynamics & what it means for Markets",
+      "upload_date": "2026-01-11",
+      "duration_seconds": 2450,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-01"
+    },
+    {
+      "video_id": "re5Ys6NYQKo",
+      "title": "What most people Misunderstand about the Collapse of the Rules Based Order: Featuring Michael Every",
+      "upload_date": "2026-01-18",
+      "duration_seconds": 4690,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-01)"
+    },
+    {
+      "video_id": "owiFTPSG7A4",
+      "title": "Gold has surged to almost $5,000 – under the surface Drivers of this Explosive Move",
+      "upload_date": "2026-01-25",
+      "duration_seconds": 3446,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-01)"
+    },
+    {
+      "video_id": "KSRfhvTAWWg",
+      "title": "The Reality of Selling Physical Silver in a Volatile Market",
+      "upload_date": "2026-02-01",
+      "duration_seconds": 2551,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-02"
+    },
+    {
+      "video_id": "wtbwA2bWHBc",
+      "title": "This Secret Framework from Soros' old Playbook may Explain Trump’s Fed Chair Decision",
+      "upload_date": "2026-02-08",
+      "duration_seconds": 2202,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-02)"
+    },
+    {
+      "video_id": "NGUAwUAH7Uk",
+      "title": "Just When You Thought They Were Out…The Dollar Pulls Russia Back In",
+      "upload_date": "2026-02-15",
+      "duration_seconds": 823,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-02"
+    },
+    {
+      "video_id": "Xcaycr8iMKs",
+      "title": "The US Dollar is not Dying but the System might be...",
+      "upload_date": "2026-02-22",
+      "duration_seconds": 3817,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-02)"
+    },
+    {
+      "video_id": "WA5POz9bVhE",
+      "title": "Is Iran a Pawn in a Global Game of 3D Chess...?",
+      "upload_date": "2026-03-08",
+      "duration_seconds": 2125,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-03"
+    },
+    {
+      "video_id": "CexsCGGCkIk",
+      "title": "The Middle East Is Moving Markets — Here's What You Need to Know",
+      "upload_date": "2026-03-15",
+      "duration_seconds": 1682,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-03)"
+    },
+    {
+      "video_id": "rjUIudopgKs",
+      "title": "Does Iran have a Plan to use the Chinese Yuan to Dethrone the US Dollar?",
+      "upload_date": "2026-03-22",
+      "duration_seconds": 1291,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-03"
+    },
+    {
+      "video_id": "6AGfgue2VBo",
+      "title": "What this means for allocating your Portfolio",
+      "upload_date": "2026-03-29",
+      "duration_seconds": 2243,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-03)"
+    },
+    {
+      "video_id": "9OPT1VEXHqo",
+      "title": "How & Why Your Grocery Bill will be Affected by the coming Food Shock",
+      "upload_date": "2026-04-05",
+      "duration_seconds": 1273,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2026-04"
+    },
+    {
+      "video_id": "x3eUAWjvXl0",
+      "title": "Why the Food and Energy shock will outlast the War — and how You can position for it",
+      "upload_date": "2026-04-12",
+      "duration_seconds": 1255,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2026-04)"
+    },
+    {
+      "video_id": "zNqZbe_ayD0",
+      "title": "Bombs, Blunders, and Your Portfolio's Bottom Line",
+      "upload_date": "2026-04-19",
+      "duration_seconds": 3753,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2026-04"
+    },
+    {
+      "video_id": "NcmjwHNpsPI",
+      "title": "How the U.S. will use the 1 - 2 Punch of Stablecoins & Swaplines to Run the Global Monetary System",
+      "upload_date": "2026-05-03",
+      "duration_seconds": 2149,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-05)"
+    },
+    {
+      "video_id": "czKgnGAn7DA",
+      "title": "Grounded...!  The Hidden Tail Risk of a Broken Sky",
+      "upload_date": "2026-05-10",
+      "duration_seconds": 1341,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-05"
+    },
+    {
+      "video_id": "A29mlEodQTg",
+      "title": "Destined for War?  Chairman Xi's & President Trump's Thucydides Trap",
+      "upload_date": "2026-05-17",
+      "duration_seconds": 1624,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-05"
+    },
+    {
+      "video_id": "UtpnPEMdOOM",
+      "title": "Gold DOES pay a yield.  You just have to know how to put it to Productive use...",
+      "upload_date": "2026-05-31",
+      "duration_seconds": 1453,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-05)"
+    },
+    {
+      "video_id": "Bej0-8r8Rmk",
+      "title": "How the U.S. flipped Triffin's Dilemma into a USD Dagger & why the Rest of the World cant stop it.",
+      "upload_date": "2026-06-07",
+      "duration_seconds": 1689,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-06"
+    },
+    {
+      "video_id": "7KjCjxLoqms",
+      "title": "The Secret Reason the US Dollar will NOT Die of Weakness",
+      "upload_date": "2026-06-14",
+      "duration_seconds": 342,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-06)"
+    },
+    {
+      "video_id": "PP5OX48tAL4",
+      "title": "How much did it Cost for Iran to win its Political Victory...?",
+      "upload_date": "2026-06-21",
+      "duration_seconds": 1512,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-06"
+    },
+    {
+      "video_id": "KQdKsc7fsXM",
+      "title": "The Secret Mechanics behind the Debasement Trade Unwind...",
+      "upload_date": "2026-06-28",
+      "duration_seconds": 2067,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-06)"
+    },
+    {
+      "video_id": "RpmWWLgTgmM",
+      "title": "The High Cost of NOT Listening to a Legend regarding Gold & Silver",
+      "upload_date": "2026-07-05",
+      "duration_seconds": 1286,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2026-07)"
+    },
+    {
+      "video_id": "pQUbKZR1AzU",
+      "title": "Why the Thucydides Trap has EVERYTHING to do with Markets...",
+      "upload_date": "2026-07-19",
+      "duration_seconds": 1824,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2026-07"
+    },
+    {
+      "video_id": "n0iHxB4ecOU",
+      "title": "Why you Need to Understand the Steady Bid for U.S. Assets that is Preventing the Market's fall...",
+      "upload_date": "2026-07-26",
+      "duration_seconds": 1893,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2026-07"
+    },
+    {
+      "video_id": "oMWtyXZyOOA",
+      "title": "Why the Strategic Petroleum Reserve is not a Disaster & instead the best run Gov Program in History.",
+      "upload_date": "2026-08-02",
+      "duration_seconds": 1222,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2026-08"
+    },
+    {
+      "video_id": "J7aFOPxJFsA",
+      "title": "The Great Yen Intervention is a Problem for the Whole World & your Portfolio needs to Understand Why",
+      "upload_date": "2026-08-09",
+      "duration_seconds": 2442,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2026-08"
+    },
+    {
+      "video_id": "Q5qdRK5kze0",
+      "title": "The Fort Knox Gold Problem Nobody Considers...",
+      "upload_date": "2026-08-16",
+      "duration_seconds": 1970,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-08)"
+    },
+    {
+      "video_id": "6UNpL51bayc",
+      "title": "Understanding what the Drunk Man in the US Treasury Market means for your Portfolio",
+      "upload_date": "2026-08-23",
+      "duration_seconds": 2817,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-08)"
+    },
+    {
+      "video_id": "7tK1msqW_y8",
+      "title": "What Bessent’s Bond Buybacks Mean for Your Mortgage",
+      "upload_date": "2026-08-30",
+      "duration_seconds": 3624,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-08)"
+    },
+    {
+      "video_id": "dFjKXcTZazE",
+      "title": "What You need to Understand about the BRICS Secret Plan to replace U.S. Dollar Dominance",
+      "upload_date": "2026-09-06",
+      "duration_seconds": 1562,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-09"
+    },
+    {
+      "video_id": "KhRLW58euDk",
+      "title": "How to Prepare your Portfolio for the Possibilities that arrive when the Fourth Turning is over.",
+      "upload_date": "2026-09-13",
+      "duration_seconds": 3174,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-09"
+    },
+    {
+      "video_id": "IoARPcbTGeM",
+      "title": "Will Trump Preside over the Wedding between the Fed & Treasury?  And what would it mean for Markets?",
+      "upload_date": "2026-09-20",
+      "duration_seconds": 2223,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-09)"
+    },
+    {
+      "video_id": "umx-RQmnhKk",
+      "title": "How the U.S. power move in Greenland impacts your Portfolio in the modern day Game of Thrones",
+      "upload_date": "2026-09-27",
+      "duration_seconds": 2115,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-09)"
+    },
+    {
+      "video_id": "CClD8UNVMKo",
+      "title": "Why rising Rates are a Problem for the USA & a Death Sentence for Short Stacks at the Poker table.",
+      "upload_date": "2026-10-04",
+      "duration_seconds": 1622,
+      "included": true,
+      "reason": "sampled 2 of 4 in 2026-10"
+    },
+    {
+      "video_id": "HNiL3FrcgHI",
+      "title": "Why Rubio Skipped Brussels: America’s Secret Ring Around Europe & How it will Impact Portfolios",
+      "upload_date": "2026-10-11",
+      "duration_seconds": 1613,
+      "included": true,
+      "reason": "sampled 1 of 4 in 2026-10"
+    },
+    {
+      "video_id": "mK4158pWiSQ",
+      "title": "Is China secretly hiding U.S. Treasury holdings in Canada? We explain why this confusion exists...",
+      "upload_date": "2026-10-18",
+      "duration_seconds": 918,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-10)"
+    },
+    {
+      "video_id": "wdSIHBAA830",
+      "title": "Does the Market Madness associated with Mercury in Retrograde mean Murder for your Portfolio...?",
+      "upload_date": "2026-10-25",
+      "duration_seconds": 2020,
+      "included": false,
+      "reason": "not sampled (4 eligible in 2026-10)"
+    },
+    {
+      "video_id": "tgGLPmrxibo",
+      "title": "Lessons from New Orleans: The Myth of De-Dollarization & its Impact on your Investment Portfolio.",
+      "upload_date": "2026-11-01",
+      "duration_seconds": 2232,
+      "included": true,
+      "reason": "sampled 2 of 5 in 2026-11"
+    },
+    {
+      "video_id": "kXgOrhOsYo8",
+      "title": "Washington's Not in Control. History is. If haven't already, now is time to Brace your Portfolio.",
+      "upload_date": "2026-11-08",
+      "duration_seconds": 2633,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-11)"
+    },
+    {
+      "video_id": "hE7NmVR7iYw",
+      "title": "Are Financial Markets correctly Pricing the Imperfect Power Plays on the Global Stage?",
+      "upload_date": "2026-11-15",
+      "duration_seconds": 4452,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-11)"
+    },
+    {
+      "video_id": "tnvC9JzCaRg",
+      "title": "If you don't fully understand the Debasement Trade it can be the Death of your Portfolio.",
+      "upload_date": "2026-11-22",
+      "duration_seconds": 2227,
+      "included": false,
+      "reason": "not sampled (5 eligible in 2026-11)"
+    },
+    {
+      "video_id": "0FYkr_iw6zc",
+      "title": "A Disciplined Process can Permanently Protect a Portfolio against the Lies Investors tell Themselves",
+      "upload_date": "2026-11-29",
+      "duration_seconds": 2147,
+      "included": true,
+      "reason": "sampled 1 of 5 in 2026-11"
+    },
+    {
+      "video_id": "jwK6nn7G-no",
+      "title": "With the Dollar Index poised to Break the upside of its Band, you need to Prepare your Portfolio.",
+      "upload_date": "2026-12-06",
+      "duration_seconds": 3099,
+      "included": true,
+      "reason": "sampled 2 of 3 in 2026-12"
+    },
+    {
+      "video_id": "xzccC26ICTM",
+      "title": "Is the Federal Reserve Raising Rates at the same time it is Printing Money?",
+      "upload_date": "2026-12-13",
+      "duration_seconds": 1232,
+      "included": true,
+      "reason": "sampled 1 of 3 in 2026-12"
+    },
+    {
+      "video_id": "P5RY4yAq-Bs",
+      "title": "Understanding how the Imperial Circle, which led to the Plaza Accord & a GBP Deval, is happening now",
+      "upload_date": "2026-12-20",
+      "duration_seconds": 1609,
+      "included": false,
+      "reason": "not sampled (3 eligible in 2026-12)"
+    }
+  ]
+}

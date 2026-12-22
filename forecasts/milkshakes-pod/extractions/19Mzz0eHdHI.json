@@ -1,0 +1,153 @@
+{
+  "video_id": "19Mzz0eHdHI",
+  "upload_date": "2023-03-13",
+  "title": "The Fed is losing control as banks struggle to survive more rate hikes",
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "extract-v1",
+  "extracted_at": "2026-12-21T05:38:09.699059Z",
+  "topics": [
+    {
+      "topic": "banking-credit",
+      "share": 0.3
+    },
+    {
+      "topic": "rates-bonds",
+      "share": 0.3
+    },
+    {
+      "topic": "fed-central-banks",
+      "share": 0.15
+    },
+    {
+      "topic": "gold-silver",
+      "share": 0.08
+    },
+    {
+      "topic": "portfolio-process",
+      "share": 0.12
+    },
+    {
+      "topic": "equities",
+      "share": 0.05
+    }
+  ],
+  "calls": [
+    {
+      "chunk_index": 1,
+      "quote": "this was the largest move in the two-year since Lehman um so 2008 it's very unlikely that this trend continues on Monday",
+      "statement": "The record-sized rally in the US 2-year Treasury (yield drop) will probably not continue on Monday, March 13, 2023.",
+      "kind": "prediction",
+      "topic": "rates-bonds",
+      "subject": "US 2-year Treasury yield",
+      "direction": "n/a",
+      "horizon": "tactical",
+      "horizon_text": "on Monday",
+      "due_by": "2023-03-13",
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "unclear",
+      "falsifiable": true,
+      "would_confirm": "The 2-year yield stalls or retraces part of the prior day's drop on Monday 2023-03-13.",
+      "would_refute": "The 2-year yield falls sharply again on Monday, extending the move.",
+      "id": "19Mzz0eHdHI#1",
+      "video_id": "19Mzz0eHdHI",
+      "upload_date": "2023-03-13",
+      "chunk_id": "chunk:19Mzz0eHdHI:1",
+      "start_seconds": 64.08
+    },
+    {
+      "chunk_index": 2,
+      "quote": "the markets are bigger than the governments and markets are bigger than regulators and ultimately the markets are going to win",
+      "statement": "Markets will ultimately prevail over central banks, governments and regulators when they conflict.",
+      "kind": "thesis",
+      "topic": "other",
+      "subject": "markets versus central banks and regulators",
+      "direction": "n/a",
+      "horizon": "structural",
+      "horizon_text": "ultimately",
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": false,
+      "would_confirm": "Policymakers are forced to reverse or abandon a policy stance because market pricing overwhelms it.",
+      "would_refute": "Policymakers durably hold their preferred outcome against market pricing without capitulating.",
+      "id": "19Mzz0eHdHI#2",
+      "video_id": "19Mzz0eHdHI",
+      "upload_date": "2023-03-13",
+      "chunk_id": "chunk:19Mzz0eHdHI:2",
+      "start_seconds": 129.3
+    },
+    {
+      "chunk_index": 3,
+      "quote": "okay so Gold's down now but in the long term gold is absolutely going to go higher right",
+      "statement": "The gold price will go higher over the long term despite being down now.",
+      "kind": "prediction",
+      "topic": "gold-silver",
+      "subject": "gold price",
+      "direction": "up",
+      "horizon": "structural",
+      "horizon_text": "in the long term",
+      "due_by": null,
+      "condition": null,
+      "conviction": "medium",
+      "speaker": "reported",
+      "falsifiable": true,
+      "would_confirm": "Gold trades well above its March 2023 level over a multi-year span.",
+      "would_refute": "Gold trades at or below its March 2023 level for years.",
+      "id": "19Mzz0eHdHI#3",
+      "video_id": "19Mzz0eHdHI",
+      "upload_date": "2023-03-13",
+      "chunk_id": "chunk:19Mzz0eHdHI:3",
+      "start_seconds": 185.22
+    },
+    {
+      "chunk_index": 3,
+      "quote": "they're trying to engineer a slowing economy they want to engineer a slowing economy in order to fight inflation",
+      "statement": "The Fed is deliberately raising rates to engineer a slowing economy, including lower collateral and bond prices, to fight inflation.",
+      "kind": "thesis",
+      "topic": "fed-central-banks",
+      "subject": "Fed rate hike policy",
+      "direction": "n/a",
+      "horizon": "cyclical",
+      "horizon_text": "over the last year",
+      "due_by": null,
+      "condition": null,
+      "conviction": "high",
+      "speaker": "host",
+      "falsifiable": false,
+      "would_confirm": "The Fed keeps tightening and accepts weaker growth and lower asset prices to bring inflation down.",
+      "would_refute": "The Fed pivots to easing early to protect asset prices while inflation is still above target.",
+      "id": "19Mzz0eHdHI#4",
+      "video_id": "19Mzz0eHdHI",
+      "upload_date": "2023-03-13",
+      "chunk_id": "chunk:19Mzz0eHdHI:3",
+      "start_seconds": 185.22
+    },
+    {
+      "chunk_index": 5,
+      "quote": "it wouldn't shock me at all to walk in on Monday morning and see you know markets are up a percent",
+      "statement": "US equity markets could be up about 1% on Monday, March 13, 2023, despite the weekend's bank-failure headlines.",
+      "kind": "expectation",
+      "topic": "equities",
+      "subject": "US equity market",
+      "direction": "up",
+      "horizon": "tactical",
+      "horizon_text": "Monday morning",
+      "due_by": "2023-03-13",
+      "condition": null,
+      "conviction": "low",
+      "speaker": "host",
+      "falsifiable": true,
+      "would_confirm": "Major US equity indices close up around 1% on Monday 2023-03-13.",
+      "would_refute": "Major US equity indices close down on Monday 2023-03-13.",
+      "id": "19Mzz0eHdHI#5",
+      "video_id": "19Mzz0eHdHI",
+      "upload_date": "2023-03-13",
+      "chunk_id": "chunk:19Mzz0eHdHI:5",
+      "start_seconds": 305.46
+    }
+  ],
+  "dropped": [],
+  "error": null
+}
