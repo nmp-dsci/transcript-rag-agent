@@ -6,6 +6,7 @@ publishes, nmp-central-ai registry P12) with plain SELECTs. Never fetches, never
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -57,6 +58,16 @@ def match_rule(thesis: Thesis, mapping: SeriesMap) -> SeriesRule | None:
         if any(_has_term(text, term) for term in rule.match):
             return rule
     return None
+
+
+def fingerprint(thesis: Thesis, series: str) -> str:
+    """What a stored market entry was made for: the claim's title and its series."""
+    return hashlib.sha256(f"{series}\n{thesis.title}".encode()).hexdigest()[:16]
+
+
+def current_prints(theses: list[Thesis], mapping: SeriesMap) -> dict[str, str]:
+    """The fingerprint a stored entry must carry to still belong to each thesis."""
+    return {t.id: fingerprint(t, rule.series) for t in theses if (rule := match_rule(t, mapping))}
 
 
 class SeriesReader(Protocol):
@@ -124,5 +135,6 @@ def build_evidence(
             change=round(change, 4),
             change_pct=round(100 * change / start[1], 2) if start[1] else None,
             points=_weekly(points),
+            fingerprint=fingerprint(thesis, rule.series),
         )
     return evidence, unmapped

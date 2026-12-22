@@ -432,7 +432,7 @@ def render_ledger(
 <div class="card">{_heatmap(good)}</div></section>
 
 <section id="core"><span class="eyebrow">core views</span><h2>What he keeps coming back to</h2>
-<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. For a claim that something will <i>not</i> happen, reaching the level is the failure and holding to the deadline realises it. Repeating an idea renews its deadline by the original span. Your marks override both.</p>
+<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. For a claim that something will <i>not</i> happen, reaching the level is the failure and holding to the deadline realises it. Repeating an idea renews its deadline by the original span, and reversing it closes the test. Your marks override both.</p>
 {_core_table(core, marks, evidence, resolutions)}
 </section>
 

@@ -211,6 +211,7 @@ class ThesisEvidence(BaseModel):
     change: float
     change_pct: float | None = None
     points: list[tuple[date, float]] = Field(default_factory=list)
+    fingerprint: str = ""
 
 
 TestKind = Literal["level", "move", "none"]

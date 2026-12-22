@@ -14,7 +14,10 @@ from src.forecasts.models import (
     STATUSES,
     Mark,
     SamplingPolicy,
+    Resolution,
     Source,
+    Thesis,
+    ThesisEvidence,
     VideoExtraction,
 )
 from src.forecasts.store import ForecastStore
@@ -279,6 +282,20 @@ def _evidence(store: ForecastStore) -> int:
     return 0
 
 
+def _current_market(
+    store: ForecastStore, theses: list[Thesis]
+) -> tuple[dict[str, ThesisEvidence], dict[str, Resolution]]:
+    """Stored market entries that still match each thesis's title and mapped series."""
+    from src.forecasts.market import current_prints, load_series_map
+
+    prints = current_prints(theses, load_series_map())
+    evidence = {k: v for k, v in store.read_evidence().items() if prints.get(k) == v.fingerprint}
+    resolutions = {
+        k: v for k, v in store.read_resolutions().items() if prints.get(k) == v.test.fingerprint
+    }
+    return evidence, resolutions
+
+
 def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
     from collections import Counter
 
@@ -290,7 +307,8 @@ def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
     if not dsn:
         _say("MARKET_RO_DATABASE_URL is not set (the market_ro block from .db-urls.env)")
         return 2
-    theses, evidence = store.read_theses(), store.read_evidence()
+    theses = store.read_theses()
+    evidence, _ = _current_market(store, theses)
     known = {} if args.refresh else store.read_tests()
     tests = asyncio.run(
         propose_tests(
@@ -320,14 +338,16 @@ def _render(store: ForecastStore) -> int:
     if source is None:
         _say("no source.json: run `forecasts census` first")
         return 2
+    theses = store.read_theses()
+    evidence, resolutions = _current_market(store, theses)
     html = render_ledger(
         source,
         _sampled_extractions(store, source),
-        store.read_theses(),
+        theses,
         store.marks(),
-        store.read_evidence(),
+        evidence,
         today=date.today(),
-        resolutions=store.read_resolutions(),
+        resolutions=resolutions,
     )
     path = store.write_text("ledger.html", html)
     _say(f"render → {path}")
@@ -338,14 +358,16 @@ def _outlook(args: argparse.Namespace, store: ForecastStore) -> int:
     from src.forecasts.llm import SdkJsonLLM
     from src.forecasts.outlook import write_outlook
 
+    theses = store.read_theses()
+    evidence, resolutions = _current_market(store, theses)
     text = asyncio.run(
         write_outlook(
-            store.read_theses(),
+            theses,
             store.marks(),
-            store.read_evidence(),
+            evidence,
             llm=SdkJsonLLM(args.model, effort=EFFORT),
             today=date.today(),
-            resolutions=store.read_resolutions(),
+            resolutions=resolutions,
         )
     )
     path = store.write_text("outlook.md", text)

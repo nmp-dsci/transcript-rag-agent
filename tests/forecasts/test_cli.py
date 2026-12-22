@@ -9,7 +9,9 @@ from pathlib import Path
 import pytest
 
 from src.forecasts import cli, corpus_client, ingest, llm
-from src.forecasts.models import ChunkText, Source, SourceVideo
+from src.forecasts.market import build_evidence, load_series_map
+from src.forecasts.models import ChunkText, MarketTest, Source, SourceVideo, Thesis
+from src.forecasts.resolve import resolve
 from src.forecasts.store import ForecastStore
 
 from .conftest import raw_call, reply
@@ -103,3 +105,38 @@ def test_consolidate_keeps_failed_topics_and_ignores_unsampled_videos(
     monkeypatch.setattr(_LLM, "fail_topic", "gold-silver")
     assert _run(store.root, "consolidate") == 1
     assert {t.id: t.call_ids for t in store.read_theses()} == before
+
+
+@pytest.mark.parametrize("title", ["DXY to 110", "Gold to new highs"])
+def test_render_drops_market_data_made_for_another_claim(store: ForecastStore, title: str) -> None:
+    class Reader:
+        def series(self, key: str, start: date) -> list[tuple[date, float]]:
+            return [(date(2024, 1, 1), 100.0), (date(2024, 1, 2), 120.0)]
+
+    old = Thesis(
+        id="usd/a",
+        title="DXY to 110",
+        topic="usd",
+        subject="",
+        summary="s",
+        call_ids=[],
+        first_seen=date(2024, 1, 1),
+        last_seen=date(2024, 1, 1),
+        episodes=4,
+        horizon="cyclical",
+    )
+    evidence, _ = build_evidence([old], load_series_map(), Reader(), today=date(2025, 1, 1))
+    test = MarketTest(
+        thesis_id=old.id, kind="level", level=110, fingerprint=evidence[old.id].fingerprint
+    )
+    store.write_source(_source("good"))
+    store.write_evidence(evidence)
+    store.write_resolutions(
+        resolve([old], {old.id: test}, evidence, Reader(), today=date(2025, 1, 1))
+    )
+    store.write_theses([old.model_copy(update={"title": title})])
+
+    assert _run(store.root, "render") == 0
+    html = (store.root / "ledger.html").read_text(encoding="utf-8")
+    assert ("realised · market" in html) == (title == old.title)
+    assert ('<figure class="ev">' in html) == (title == old.title)

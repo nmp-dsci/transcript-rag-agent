@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
+from src.forecasts.market import fingerprint
 from src.forecasts.models import (
     MarketTest,
     Mark,
@@ -18,7 +19,6 @@ from src.forecasts.outlook import outlook_rows
 from src.forecasts.render import render_ledger
 from src.forecasts.resolve import (
     effective_status,
-    fingerprint,
     propose_tests,
     resolve,
     resolve_one,
@@ -164,7 +164,9 @@ def test_propose_tests_reuses_known_and_never_shows_the_path() -> None:
     )
     known = {
         "usd/a": MarketTest(
-            thesis_id="usd/a", kind="none", fingerprint=fingerprint(theses[0], evidence["usd/a"])
+            thesis_id="usd/a",
+            kind="none",
+            fingerprint=fingerprint(theses[0], evidence["usd/a"].series),
         )
     }
     tests = asyncio.run(propose_tests(theses, evidence, llm=llm, known=known))
@@ -228,7 +230,7 @@ def test_only_repeating_calls_renew_the_deadline_by_its_span(
 
 @pytest.mark.parametrize(
     ("values", "shown"),
-    [([100, 90], "held"), ([100, 40], "broke on 2024-01-02")],
+    [([100, 90, 95], "held"), ([100, 40, 95], "broke on 2024-01-02")],
 )
 def test_avoid_is_shown_as_the_claim_he_made(values: list[float], shown: str) -> None:
     thesis = _thesis()
@@ -249,7 +251,7 @@ def test_avoid_is_shown_as_the_claim_he_made(values: list[float], shown: str) ->
 def test_cached_test_is_dropped_when_the_claim_changes(title: str, series: str) -> None:
     old = _thesis()
     evidence = {old.id: _ev(old.id).model_copy(update={"series": series})}
-    known = {old.id: _test(kind="level", level=1, fingerprint=fingerprint(old, evidence[old.id]))}
+    known = {old.id: _test(kind="level", level=1, fingerprint=fingerprint(old, series))}
     llm = FakeLLM(json.dumps({"tests": [{"thesis_id": old.id, "kind": "level", "level": 2}]}))
     new = old.model_copy(update={"title": title})
     tests = asyncio.run(propose_tests([new], evidence, llm=llm, known=known))
@@ -258,3 +260,45 @@ def test_cached_test_is_dropped_when_the_claim_changes(title: str, series: str) 
 
 def test_fractional_move_is_read_as_percent() -> None:
     assert _test(kind="move", move_pct=0.15).move_pct == 15
+
+
+@pytest.mark.parametrize("expect", ["reach", "avoid"])
+@pytest.mark.parametrize(
+    ("dates", "settled"),
+    [
+        ([date(2026, 10, 1), date(2026, 11, 1)], False),
+        ([date(2026, 11, 1), date(2026, 12, 1)], True),
+        ([date(2026, 12, 29), date(2026, 12, 30)], False),
+        ([date(2026, 12, 30), date(2027, 1, 4)], True),
+    ],
+)
+def test_deadline_is_judged_only_once_the_series_covers_it(
+    expect: str, dates: list[date], settled: bool
+) -> None:
+    thesis = _thesis().model_copy(update={"first_seen": date(2026, 10, 1)})
+    res = resolve_one(
+        thesis,
+        _test(kind="level", level=110, by="2026-12-31", expect=expect),
+        "s",
+        [(d, 100.0) for d in dates],
+        today=date(2027, 1, 5),
+    )
+    done = "missed" if expect == "reach" else "hit"
+    assert res and res.verdict == (done if settled else "pending")
+
+
+@pytest.mark.parametrize(
+    ("values", "status"),
+    [
+        ([100, 120, 100], ("realised", "market")),
+        ([100, 100, 120], ("abandoned", "proposed")),
+    ],
+)
+def test_a_reversal_closes_the_test_window(values: list[float], status: tuple[str, str]) -> None:
+    reversal = TrajectoryPoint(date=START + timedelta(days=1), call_id="c", stance="reverses")
+    thesis = _thesis().model_copy(update={"trajectory": [reversal], "proposed_status": "abandoned"})
+    res = resolve_one(
+        thesis, _test(kind="level", level=110), "s", _path(values), today=date(2025, 1, 1)
+    )
+    assert res and res.window_end == reversal.date
+    assert effective_status(thesis, None, res) == status

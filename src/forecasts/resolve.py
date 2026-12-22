@@ -15,13 +15,12 @@ Two steps, kept apart on purpose:
 from __future__ import annotations
 
 import asyncio
-import hashlib
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import date
 
 from src.forecasts.llm import JsonLLM, parse_json_object
-from src.forecasts.market import SeriesReader
+from src.forecasts.market import SeriesReader, fingerprint
 from src.forecasts.models import (
     MarketTest,
     Mark,
@@ -81,11 +80,6 @@ def test_rows(theses: list[Thesis], evidence: dict[str, ThesisEvidence]) -> list
     return rows
 
 
-def fingerprint(thesis: Thesis, evidence: ThesisEvidence) -> str:
-    """What a cached test was proposed for: the claim's title and its series."""
-    return hashlib.sha256(f"{evidence.series}\n{thesis.title}".encode()).hexdigest()[:16]
-
-
 async def propose_tests(
     theses: list[Thesis],
     evidence: dict[str, ThesisEvidence],
@@ -97,7 +91,7 @@ async def propose_tests(
 ) -> dict[str, MarketTest]:
     """Tests for every thesis that has market evidence. A ``known`` test is reused only while
     the thesis title and series it was proposed for are unchanged."""
-    prints = {t.id: fingerprint(t, evidence[t.id]) for t in theses if t.id in evidence}
+    prints = {t.id: fingerprint(t, evidence[t.id].series) for t in theses if t.id in evidence}
     tests = {
         tid: test for tid, test in (known or {}).items() if prints.get(tid) == test.fingerprint
     }
@@ -138,6 +132,13 @@ def _deadline(thesis: Thesis, by: date | None) -> date | None:
     return max([by, *(p.date + span for p in thesis.trajectory if p.stance in _RENEWING)])
 
 
+def _covers(points: list[tuple[date, float]], deadline: date) -> bool:
+    """Whether the series has been published through ``deadline``. A monthly series dates each
+    print on the 1st, so the deadline month's print covers it."""
+    monthly = len(points) > 1 and all(d.day == 1 for d, _ in points)
+    return points[-1][0] >= (deadline.replace(day=1) if monthly else deadline)
+
+
 def resolve_one(
     thesis: Thesis,
     test: MarketTest,
@@ -148,7 +149,8 @@ def resolve_one(
 ) -> Resolution | None:
     """Apply ``test`` to the daily path from first seen; None when there is no data."""
     deadline = _deadline(thesis, test.by)
-    window_end = min(deadline or today, today)
+    reversed_on = max((p.date for p in thesis.trajectory if p.stance == "reverses"), default=None)
+    window_end = min(deadline or today, reversed_on or today, today)
     path = [p for p in points if thesis.first_seen <= p[0] <= window_end]
     if not path:
         return None
@@ -188,7 +190,14 @@ def resolve_one(
     hit = next((d for d, v in path if (v >= target if up else v <= target)), None)
     best = peak[1] if up else trough[1]
     progress = max(0.0, min(1.0, (best - start) / (target - start)))
-    deadline_passed = deadline is not None and window_end < today
+    if not hit and reversed_on and (deadline is None or reversed_on <= deadline):
+        return base.model_copy(
+            update={
+                "target": target,
+                "note": f"he reversed on {reversed_on} before the target was reached",
+            }
+        )
+    deadline_passed = deadline is not None and deadline < today and _covers(points, deadline)
     verdict: Verdict
     if test.expect == "avoid":  # the target is the outcome he ruled out
         verdict = "missed" if hit else "hit" if deadline_passed else "pending"
