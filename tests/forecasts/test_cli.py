@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from src.forecasts import cli, corpus_client, ingest, llm
+from src.forecasts import cli, corpus_client, ingest, llm, market
 from src.forecasts.market import build_evidence, load_series_map
 from src.forecasts.models import ChunkText, MarketTest, Source, SourceVideo, Thesis
 from src.forecasts.resolve import resolve
@@ -140,3 +140,49 @@ def test_render_drops_market_data_made_for_another_claim(store: ForecastStore, t
     html = (store.root / "ledger.html").read_text(encoding="utf-8")
     assert ("realised · market" in html) == (title == old.title)
     assert ('<figure class="ev">' in html) == (title == old.title)
+
+
+@pytest.mark.parametrize("problem", ["stale evidence", "no tests produced"])
+def test_resolve_never_empties_stored_results(
+    store: ForecastStore, monkeypatch: pytest.MonkeyPatch, problem: str
+) -> None:
+    class Reader:
+        def __init__(self, *_args: object) -> None:
+            pass
+
+        def series(self, key: str, start: date) -> list[tuple[date, float]]:
+            return [(date(2024, 1, 1), 100.0), (date(2024, 1, 2), 120.0)]
+
+    class Broken(_LLM):
+        async def complete(self, system: str, prompt: str) -> str:
+            raise RuntimeError("boom")
+
+    monkeypatch.setattr(market, "MarketReader", Reader)
+    monkeypatch.setattr(llm, "SdkJsonLLM", Broken)
+    monkeypatch.setenv("MARKET_RO_DATABASE_URL", "dsn")
+    thesis = Thesis(
+        id="usd/a",
+        title="DXY to 110",
+        topic="usd",
+        subject="",
+        summary="s",
+        call_ids=[],
+        first_seen=date(2024, 1, 1),
+        last_seen=date(2024, 1, 1),
+        episodes=4,
+        horizon="cyclical",
+    )
+    evidence, _ = build_evidence([thesis], load_series_map(), Reader(), today=date(2025, 1, 1))
+    if problem == "stale evidence":
+        evidence = {k: v.model_copy(update={"fingerprint": ""}) for k, v in evidence.items()}
+    test = MarketTest(thesis_id=thesis.id, kind="level", level=110)
+    store.write_theses([thesis])
+    store.write_evidence(evidence)
+    store.write_tests({thesis.id: test})
+    store.write_resolutions(
+        resolve([thesis], {thesis.id: test}, evidence, Reader(), today=date(2025, 1, 1))
+    )
+    before = store.read_tests(), store.read_resolutions()
+
+    assert _run(store.root, "resolve") != 0
+    assert (store.read_tests(), store.read_resolutions()) == before

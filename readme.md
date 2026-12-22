@@ -1541,8 +1541,9 @@ Plan of record: `.lavish/s29_milkshakes-forecast-ledger-plan.html`.
 - **Market test:** `forecasts resolve` applies a model-proposed level or move to the daily
   path since first seen (a market verdict ranks below your mark, above the proposal). Each call
   that asserts, restates or strengthens an idea renews its deadline by the original span, and
-  a reversal closes the window. A deadline is judged only once the series has data covering it.
-  `render` and `outlook` ignore stored market data whose thesis title or series has since changed.
+  a reversal that is the latest stance closes the window. A deadline is judged only once the series has data covering it.
+  `render` and `outlook` ignore stored market data whose thesis title or series has since changed;
+  `resolve` stops and asks for `forecasts evidence` first.
 - **Partial failures:** a topic whose consolidation fails keeps its previous theses; `update`
   reports ingest failures and carries on without those videos.
 - **Market evidence:** read-only from market-getdata's `market.staging.series_values` as

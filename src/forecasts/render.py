@@ -203,6 +203,12 @@ def _resolution_line(res: Resolution, unit: str) -> str:
         f"since first seen: low {_fmt(res.trough_value, unit)} ({res.trough_date}) · "
         f"high {_fmt(res.peak_value, unit)} ({res.peak_date})"
     )
+    if res.reversed_on:
+        return (
+            f'<p class="res">test: {_target_text(res, unit)} → '
+            f"<b>closed by reversal on {res.reversed_on}</b> · {path}"
+            f' <span class="sub">({_e(res.note)})</span></p>'
+        )
     if res.target is None or res.verdict == "untested":
         why = f" · no market test: {_e(res.note)}" if res.note else ""
         return f'<p class="res">{path}{why}</p>'
@@ -262,7 +268,10 @@ def _core_table(
     for t in core:
         res, ev = resolutions.get(t.id), evidence.get(t.id)
         status, source = effective_status(t, marks.get(t.id), res)
-        if res and res.target is not None and res.verdict != "untested":
+        if res and res.reversed_on:
+            test = _target_text(res, ev.unit if ev else "")
+            test += f" · closed by reversal on {res.reversed_on}"
+        elif res and res.target is not None and res.verdict != "untested":
             test = _target_text(res, ev.unit if ev else "")
             if res.test.expect == "avoid":
                 test += f" · {_avoid_outcome(res)}"
@@ -432,7 +441,7 @@ def render_ledger(
 <div class="card">{_heatmap(good)}</div></section>
 
 <section id="core"><span class="eyebrow">core views</span><h2>What he keeps coming back to</h2>
-<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. For a claim that something will <i>not</i> happen, reaching the level is the failure and holding to the deadline realises it. Repeating an idea renews its deadline by the original span, and reversing it closes the test. Your marks override both.</p>
+<p class="sub">Ideas repeated in {CORE_MIN_EPISODES} or more sampled episodes. The market test is proposed by the model from the claim alone and applied by code to the daily path since he first said it: <b>realised</b> = the level or move was reached before any deadline, <b>failed</b> = its deadline passed without it. For a claim that something will <i>not</i> happen, reaching the level is the failure and holding to the deadline realises it. Repeating an idea renews its deadline by the original span, and a reversal that is his latest word on it closes the test. Your marks override both.</p>
 {_core_table(core, marks, evidence, resolutions)}
 </section>
 

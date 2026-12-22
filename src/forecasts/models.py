@@ -266,6 +266,7 @@ class Resolution(BaseModel):
     trough_value: float
     trough_date: date
     hit_date: date | None = None
+    reversed_on: date | None = None
     progress: float | None = None  # best fraction of the way from start to target, 0..1
     note: str = ""
 

@@ -302,3 +302,38 @@ def test_a_reversal_closes_the_test_window(values: list[float], status: tuple[st
     )
     assert res and res.window_end == reversal.date
     assert effective_status(thesis, None, res) == status
+
+
+@pytest.mark.parametrize("later", ["asserts", "restates", "strengthens"])
+def test_repeating_an_idea_after_a_reversal_reopens_the_window(later: str) -> None:
+    trajectory = [
+        TrajectoryPoint.model_validate(
+            {"date": START + timedelta(days=day), "call_id": "c", "stance": stance}
+        )
+        for day, stance in [(1, "reverses"), (2, later)]
+    ]
+    res = resolve_one(
+        _thesis().model_copy(update={"trajectory": trajectory}),
+        _test(kind="level", level=110),
+        "s",
+        _path([100, 100, 100, 120]),
+        today=date(2025, 1, 1),
+    )
+    assert res and res.verdict == "hit" and res.reversed_on is None
+
+
+def test_a_test_closed_by_reversal_still_shows_its_target() -> None:
+    reversal = TrajectoryPoint(date=START + timedelta(days=1), call_id="c", stance="reverses")
+    thesis = _thesis().model_copy(update={"trajectory": [reversal]})
+    res = resolve_one(
+        thesis, _test(kind="level", level=110), "s", _path([100, 100]), today=date(2025, 1, 1)
+    )
+    assert res
+    source = Source(slug="s", channel="@c", census_at=datetime.now(UTC))
+    html = render_ledger(
+        source, [], [thesis], {}, {}, today=date(2025, 1, 1), resolutions={thesis.id: res}
+    )
+    core, card = html.split('id="theses"')
+    for section in (core, card):
+        assert "≥ 110" in section and "closed by reversal on 2024-01-02" in section
+        assert "no numeric test" not in section and "no market test" not in section

@@ -300,7 +300,7 @@ def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
     from collections import Counter
 
     from src.forecasts.llm import SdkJsonLLM
-    from src.forecasts.market import MarketReader
+    from src.forecasts.market import MarketReader, load_series_map, match_rule
     from src.forecasts.resolve import propose_tests, resolve
 
     dsn = os.environ.get("MARKET_RO_DATABASE_URL")
@@ -309,6 +309,21 @@ def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
         return 2
     theses = store.read_theses()
     evidence, _ = _current_market(store, theses)
+    reader, mapping = MarketReader(dsn), load_series_map()
+    behind = [
+        t.id
+        for t in theses
+        if t.id not in evidence
+        and (rule := match_rule(t, mapping))
+        and rule.series != "none"
+        and any(d <= date.today() for d, _ in reader.series(rule.series, t.first_seen))
+    ]
+    if behind:
+        _say(
+            f"resolve: market.json is stale or missing for {len(behind)} theses; "
+            "run `forecasts evidence` first"
+        )
+        return 2
     known = {} if args.refresh else store.read_tests()
     tests = asyncio.run(
         propose_tests(
@@ -319,8 +334,11 @@ def _resolve(args: argparse.Namespace, store: ForecastStore) -> int:
             on_progress=_say,
         )
     )
+    if not tests and store.read_tests():
+        _say("resolve: no tests produced; tests.json and resolutions.json left unchanged")
+        return 1
     store.write_tests(tests)
-    resolutions = resolve(theses, tests, evidence, MarketReader(dsn), today=date.today())
+    resolutions = resolve(theses, tests, evidence, reader, today=date.today())
     store.write_resolutions(resolutions)
     counts = Counter(r.verdict for r in resolutions.values())
     _say(

@@ -149,7 +149,8 @@ def resolve_one(
 ) -> Resolution | None:
     """Apply ``test`` to the daily path from first seen; None when there is no data."""
     deadline = _deadline(thesis, test.by)
-    reversed_on = max((p.date for p in thesis.trajectory if p.stance == "reverses"), default=None)
+    latest = thesis.trajectory[-1] if thesis.trajectory else None
+    reversed_on = latest.date if latest and latest.stance == "reverses" else None
     window_end = min(deadline or today, reversed_on or today, today)
     path = [p for p in points if thesis.first_seen <= p[0] <= window_end]
     if not path:
@@ -191,12 +192,7 @@ def resolve_one(
     best = peak[1] if up else trough[1]
     progress = max(0.0, min(1.0, (best - start) / (target - start)))
     if not hit and reversed_on and (deadline is None or reversed_on <= deadline):
-        return base.model_copy(
-            update={
-                "target": target,
-                "note": f"he reversed on {reversed_on} before the target was reached",
-            }
-        )
+        return base.model_copy(update={"target": target, "reversed_on": reversed_on})
     deadline_passed = deadline is not None and deadline < today and _covers(points, deadline)
     verdict: Verdict
     if test.expect == "avoid":  # the target is the outcome he ruled out
