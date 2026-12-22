@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s30 · Milkshakes forecast ledger — progress, cost, signal</title>
+<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="project.css">
+<style>
+  section{ margin-top:var(--s7); }
+  .grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:var(--s4); }
+  .grid2 > *{ min-width:0; }
+  .bars{ display:grid; gap:var(--s2); }
+  .bar{ display:grid; grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,88px); gap:var(--s3); align-items:center; font-size:var(--t-1); }
+  .bar .track{ background:var(--accent-wash); border-radius:var(--r-sm); height:16px; overflow:hidden; display:flex; }
+  .bar .fill{ background:var(--accent); height:100%; }
+  .bar .fill.soft{ background:var(--accent-soft); }
+  .bar .v{ font-family:var(--mono); text-align:right; }
+  .bar .l{ overflow-wrap:anywhere; }
+  td .q{ color:var(--muted); font-size:var(--t-2); }
+  td.num, th.num{ text-align:right; font-family:var(--mono); white-space:nowrap; }
+  .pipe{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:var(--s2); }
+  .pipe > div{ min-width:0; border:1px solid var(--line-2); border-radius:var(--r-sm); padding:var(--s3); background:var(--panel); }
+  .pipe b{ display:block; } .pipe .n{ font-family:var(--mono); font-size:var(--t1); }
+  .pipe .s{ font-size:var(--t-2); color:var(--muted); }
+  form .opt{ display:block; padding:var(--s2) 0; border-bottom:1px solid var(--line); }
+  form .opt:last-of-type{ border-bottom:0; }
+  form button{ margin-top:var(--s3); }
+  .muted{ color:var(--muted); }
+  code{ overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <span class="eyebrow">s30 · transcript-rag-agent · milkshake-pod branch · 2026-12-22</span>
+  <h1>Milkshakes forecast ledger: what's built, what it cost, how far to trust it</h1>
+  <p class="lede">The full pipeline from the s29 plan has run end to end on 98 sampled episodes (Dec 2022 → Dec 2026): <b>1,317 calls, each checked against a verbatim quote</b>, grouped into <b>360 theses</b>, with <b>215 compared to a real market series</b>. It cost about <b>$7–12 at API list prices</b>, billed to your Claude subscription (that is what used up your usage window), plus <b>~205 of 300 Supadata credits</b>. The pipeline is finished. The weak link isn't the data volume; it's <b>status</b>. Going down to 1 per month would save nothing now. The cheaper route to a signal is fixing how theses get resolved.</p>
+  <div class="verdict">
+    <div class="stat"><div class="l">episodes sampled · ingested · extracted</div><div class="n">98 / 98 / 98</div></div>
+    <div class="stat"><div class="l">calls with a verified quote</div><div class="n">1,317</div></div>
+    <div class="stat"><div class="l">theses · in ≥ 4 episodes</div><div class="n">360 · 75</div></div>
+    <div class="stat accent"><div class="l">spent (API-equivalent)</div><div class="n">≈ $7–12</div></div>
+    <div class="stat"><div class="l">left to finish</div><div class="n">$0</div></div>
+  </div>
+</header>
+
+<section id="progress">
+  <span class="eyebrow">01 · progress</span>
+  <h2>Every slice of the plan has run</h2>
+  <div class="pipe">
+    <div><b>V0 census</b><span class="n">260 → 98</span><span class="s">2 per month, seeded random, ≥ 5 min. yt-dlp dates, 82 s, free</span></div>
+    <div><b>V0 ingest</b><span class="n">98 / 98</span><span class="s">93 new + 5 already in. 0 failed. 2 Supadata credits each</span></div>
+    <div><b>V1–V2 extract</b><span class="n">1,317</span><span class="s">Sonnet 5.5, one call per episode, 5 dropped (quote not found), 0 errors</span></div>
+    <div><b>V3 consolidate</b><span class="n">360</span><span class="s">Opus 5.5, one call per topic, 15 topics</span></div>
+    <div><b>V5 evidence</b><span class="n">215</span><span class="s">market-getdata read-only; 145 have no fitting series</span></div>
+    <div><b>V4 ledger + outlook</b><span class="n">ledger.html</span><span class="s">both written (outlook.md on Opus)</span></div>
+  </div>
+  <div class="grid2" style="margin-top:var(--s4)">
+    <div class="card">
+      <h3>Code</h3>
+      <p><code>src/forecasts/</code>: 13 modules, 30 tests. The full suite (1,922) passes; ruff and mypy strict are clean. Resumable everywhere: extraction is cached per video and prompt version, so a re-run makes no LLM calls.</p>
+      <p class="sub">Open the ledger: <code>forecasts/milkshakes-pod/ledger.html</code> (static, filter by status, every quote links to the second it was said on YouTube).</p>
+    </div>
+    <div class="card">
+      <h3>Fixed during the build</h3>
+      <ul>
+        <li><b>Opus 5.5 was refused</b> by the CLI bundled with Agent SDK 0.2.131 (400: needs 2.1.280+). Bumped the <code>forecasts</code> group to <code>claude-agent-sdk&gt;=0.2.200</code>.</li>
+        <li><b>One failed topic sank the whole consolidation.</b> Failures are now per topic (test added).</li>
+        <li><b>Quote location</b> credited the chunk before a quote; it now prefers a whole-chunk match.</li>
+        <li><b>3 wrong market proxies</b> in the top 30: yen (was the JGB yield, now USD/JPY), semiconductors (was SPY, now SMH), dollar stress (was the Fed balance sheet, now DXY).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="cost">
+  <span class="eyebrow">02 · where the tokens went</span>
+  <h2>Transcripts in, calls out: extraction is two-thirds of it</h2>
+  <p class="sub">Tokens are measured from the actual prompts and replies (characters ÷ 4). Thinking tokens weren't logged, so the high end assumes thinking roughly equal to the visible output. Prices: Sonnet 5.5 $2 / $10 per M tokens in / out, Opus 5.5 $4 / $20. Billing went to the subscription, not to an API key.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Tokens by step</h3>
+      <div class="bars">
+        <div class="bar"><span class="l">extract · input (transcripts)</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">959k</span></div>
+        <div class="bar"><span class="l">extract · output (calls JSON)</span><span class="track"><span class="fill" style="width:27%"></span></span><span class="v">257k</span></div>
+        <div class="bar"><span class="l">consolidate · input</span><span class="track"><span class="fill soft" style="width:7%"></span></span><span class="v">63k</span></div>
+        <div class="bar"><span class="l">consolidate · output</span><span class="track"><span class="fill soft" style="width:8%"></span></span><span class="v">~70k</span></div>
+        <div class="bar"><span class="l">outlook · in + out</span><span class="track"><span class="fill soft" style="width:3%"></span></span><span class="v">~30k</span></div>
+      </div>
+      <p class="sub">Per episode: ~9.8k tokens in (a 31-minute median episode), ~2.6k out, 41 s of model time. 4,255 s across all 99 calls; about 18 min of wall time at 4 in parallel.</p>
+    </div>
+    <div class="card">
+      <h3>Dollars (API-equivalent)</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>step</th><th>model</th><th class="num">low</th><th class="num">high</th></tr></thead>
+        <tbody>
+          <tr><td>extract 98 episodes (+1 retry, smoke test)</td><td>Sonnet 5.5</td><td class="num">$4.6</td><td class="num">$7.2</td></tr>
+          <tr><td>consolidate 15 topics</td><td>Opus 5.5 · high</td><td class="num">$1.7</td><td class="num">$4.0</td></tr>
+          <tr><td>outlook</td><td>Opus 5.5 · high</td><td class="num">$0.3</td><td class="num">$0.6</td></tr>
+          <tr><td>census, ingest, verify, evidence, render</td><td>none</td><td class="num">$0</td><td class="num">$0</td></tr>
+          <tr><td><b>total</b></td><td></td><td class="num"><b>$6.6</b></td><td class="num"><b>$11.8</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="sub"><b>Supadata:</b> 186 credits for this ingest plus ~19 for earlier probes, so ~205 of 300 used on key 1 (Basic). The channel list cost 1 credit. Upload dates came from yt-dlp, which avoided 260 credits.</p>
+    </div>
+  </div>
+  <div class="callout"><p><b>Cost to finish:</b> done. outlook.md is written (~$0.5, counted above); marks and re-renders are free. <b>Upkeep:</b> 2 new episodes a month ≈ $0.10–0.15 and 4 Supadata credits.</p></div>
+</section>
+
+<section id="signal">
+  <span class="eyebrow">03 · how far to trust it</span>
+  <h2>Quotes are solid; grouping is noisy; status is weak</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>layer</th><th>measure</th><th>reading</th><th>trust</th></tr></thead>
+    <tbody>
+      <tr><td>quotes</td><td>1,317 of 1,322 found verbatim in the transcript (no LLM in the check)</td><td>99.6%</td><td><span class="badge ok">high</span></td></tr>
+      <tr><td>speaker</td><td>host 1,153 · guest 148 · reported 15 · unclear 1. Theses use host + unclear only</td><td>guests kept out</td><td><span class="badge ok">good</span></td></tr>
+      <tr><td>statement ↔ quote</td><td>does the one-line paraphrase say what the quote says? <i>Not measured yet</i></td><td>spot reads look right</td><td><span class="badge warn">unmeasured</span></td></tr>
+      <tr><td>grouping</td><td>176 of 360 theses appear in only one episode; the same idea is split across topics (e.g. dollar dominance under both <code>usd</code> and <code>de-dollarization</code>)</td><td>fragmented</td><td><span class="badge warn">medium</span></td></tr>
+      <tr><td>status</td><td>337 open, 22 untestable, 1 playing out. <b>91 are past their own due date</b> and still say "open"</td><td>rule too weak</td><td><span class="badge bad">low</span></td></tr>
+      <tr><td>market proxy</td><td>215 mapped. 3 of the top 30 were wrong (fixed), so expect ~10% mis-mapped</td><td>usable</td><td><span class="badge warn">medium</span></td></tr>
+      <tr><td>start → now</td><td>the chart compares first-seen to today, which misses round trips: semis fell 20% in Apr 2025 (his call) but are +110% today</td><td>misleading on paths</td><td><span class="badge bad">low</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="scorecard">
+  <span class="eyebrow">04 · first read of his core views</span>
+  <h2>My reading of the most-repeated theses against market data</h2>
+  <p class="sub">These are my verdicts from market-getdata, <b>not yet marked</b>. "Eps" counts sampled episodes, so with 2 per month a count of 9 means he says it often. Tick the ones you agree with and I'll record them with <code>forecasts mark</code>.</p>
+  <form data-lavish-question="marks" onsubmit="event.preventDefault(); const sel=[...event.currentTarget.querySelectorAll('input[name=items]:checked')].map(i=>({id:i.value,label:i.dataset.label,disposition:i.dataset.disposition})); if(sel.length) window.lavish.queuePrompt('Record these as marks with forecasts mark (status = disposition, note = my reading), re-render the ledger, and give an item-by-item receipt. Account for every submitted ID.', {tag:'tracked-batch', text:'Mark '+sel.length+' theses', element:event.currentTarget, data:{items:sel}});">
+  <div class="tablewrap"><table>
+    <thead><tr><th>mark</th><th>thesis</th><th class="num">eps</th><th>first → last</th><th>market since first seen</th><th>my reading</th></tr></thead>
+    <tbody>
+      <tr><td><input type="checkbox" name="items" value="rates-bonds/us-long-yields-higher-for-longer" data-label="Long yields stay elevated or rise" data-disposition="playing-out" aria-label="mark long yields"></td><td>US long yields stay elevated or rise absent a crisis<div class="q">your 2018 "structurally higher rates" example</div></td><td class="num">9</td><td>2023-11 → 2026-10</td><td>10y 4.67 → 4.99%, peak 5.31 (3.53% when the sample starts)</td><td><span class="badge ok">playing out</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="fed-central-banks/fed-keeps-hiking-2023" data-label="Fed keeps hiking through 2023" data-disposition="realised" aria-label="mark fed hiking"></td><td>The Fed keeps raising rates through 2023</td><td class="num">9</td><td>2022-12 → 2023-12</td><td>fed funds 4.33 → 5.33% in 2023</td><td><span class="badge ok">realised</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="equities/volatility-will-rise-from-lows" data-label="VIX will spike from lows" data-disposition="realised" aria-label="mark vix"></td><td>Low volatility won't last; the VIX will spike</td><td class="num">18</td><td>2023-07 → 2025-10</td><td>VIX 13.6 → peak 52.3 (8 Apr 2025)</td><td><span class="badge ok">realised</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="equities/us-equities-global-capital-magnet" data-label="Global capital drives US large caps higher" data-disposition="playing-out" aria-label="mark us equities"></td><td>Global capital drives US large caps much higher</td><td class="num">11</td><td>2023-12 → 2026-11</td><td>SPY 462 → 727 (+57%)</td><td><span class="badge ok">playing out</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="fed-central-banks/fed-cuts-less-than-priced" data-label="Fed cuts later and less than priced" data-disposition="playing-out" aria-label="mark fed cuts"></td><td>The Fed cuts later and less than markets price</td><td class="num">13</td><td>2023-02 → 2024-07</td><td>fed funds 4.58 → 4.14%: slow, shallow cutting</td><td><span class="badge ok">playing out</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="equities/semiconductor-pullback" data-label="Semis pull back sharply" data-disposition="realised" aria-label="mark semis"></td><td>Overextended semis, led by Nvidia, pull back sharply</td><td class="num">7</td><td>2024-03 → 2026-01</td><td>SMH 224 → low 180 (−20%) → 471 today</td><td><span class="badge ok">realised, then recovered</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="equities/2023-risk-off-new-lows" data-label="New equity lows in 2023" data-disposition="failed" aria-label="mark 2023 lows"></td><td>US equities make new lows in 2023</td><td class="num">6</td><td>2022-12 → 2023-03</td><td>2023 low 379 vs Oct 2022 low 357: no new low</td><td><span class="badge bad">failed</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="equities/stretched-rally-correction-2023-24" data-label="Correction by mid-2024" data-disposition="failed" aria-label="mark correction"></td><td>The late-2023 rally gives way to a correction by mid-2024</td><td class="num">7</td><td>2023-11 → 2024-05</td><td>SPY 436 → 548 by June 2024</td><td><span class="badge bad">failed</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="gold-silver/gold-to-5000-and-higher" data-label="Gold to $5,000+" data-disposition="open" aria-label="mark gold"></td><td>Gold eventually reaches $5,000 or higher</td><td class="num">15</td><td>2023-02 → 2026-11</td><td>GLD 174 → 334 (+92%); right direction, target not reached</td><td><span class="badge info">open, on track</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="usd/dxy-to-150-new-high" data-label="DXY to ~150" data-disposition="open" aria-label="mark dxy 150"></td><td>The DXY surges to about 150 before a lasting decline</td><td class="num">9</td><td>2023-01 → 2026-12</td><td>DXY 102 → 106, peak 110 (Jan 2025)</td><td><span class="badge info">open, far off</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="fx-em-asia/yen-weakens-to-200-plus" data-label="USD/JPY to 200+" data-disposition="open" aria-label="mark yen"></td><td>USD/JPY ultimately goes to 200 or higher</td><td class="num">6</td><td>2022-12 → 2026-08</td><td>USD/JPY 133 → 162, peak 164</td><td><span class="badge info">open, right direction</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="usd/dollar-rises-in-crisis" data-label="Dollar rises in the next crisis" data-disposition="open" aria-label="mark dollar crisis"></td><td>The dollar rises, not falls, in the next global crisis</td><td class="num">12</td><td>2023-05 → 2025-06</td><td>DXY 103 → 106; no full crisis yet to test it</td><td><span class="badge info">open, untested</span></td></tr>
+      <tr><td><input type="checkbox" name="items" value="usd/dollar-reserve-dominance-endures" data-label="Dollar dominance endures" data-disposition="playing-out" aria-label="mark dominance"></td><td>The dollar stays the dominant global currency longer than expected</td><td class="num">10</td><td>2023-02 → 2026-12</td><td>structural; no single series</td><td><span class="badge info">playing out so far</span></td></tr>
+    </tbody>
+  </table></div>
+  <button type="submit" class="btn-sm">Queue the ticked marks</button>
+  </form>
+  <div class="callout"><p><b>Rough signal so far:</b> of the 8 with a clear outcome, 6 went his way. His misses are short-term equity-timing calls (2023 lows, mid-2024 correction); his hits are slow macro views (rates, Fed path, volatility, US exceptionalism). His big open calls (DXY 150, USD/JPY 200, gold $5k) point the right way but are far from their targets. That's the part to track.</p></div>
+</section>
+
+<section id="next">
+  <span class="eyebrow">05 · opportunities</span>
+  <h2>Cheapest ways to a trustworthy signal</h2>
+  <p class="sub">1 per month would have halved extraction (~$3 instead of ~$6, ~100 credits instead of ~200), but that money is already spent and the sample isn't what limits the signal. Below, ordered by signal gained per dollar.</p>
+  <form data-lavish-question="next-steps" onsubmit="event.preventDefault(); const sel=[...event.currentTarget.querySelectorAll('input[name=step]:checked')].map(i=>i.value); if(sel.length) window.lavish.queuePrompt('Do these next steps on the Milkshakes ledger, in order: '+sel.join('; '), {tag:'choice', text:'Next: '+sel.join(', '), element:event.currentTarget, data:{question:'next-steps', answer:sel}});">
+  <div class="card">
+    <label class="opt"><input type="checkbox" name="step" value="O1 path-aware resolver" checked> <b>O1 · Path-aware resolution (free, deterministic).</b> Pull a numeric target and direction from each dated thesis (gold $5,000, DXY 150, USD/JPY 200, a "pullback" of ~15%) and check the market <i>path</i> (peak and trough after first seen), not just start → now. This would give real realised/failed verdicts for many of the 91 overdue theses. <span class="muted">~$0.3 Sonnet to pull targets for ~120 theses; the rest is SQL.</span></label>
+    <label class="opt"><input type="checkbox" name="step" value="O2 core-views view" checked> <b>O2 · Core-views view (free).</b> Lead the ledger with the 75 theses seen in ≥ 4 episodes and fold the 176 one-off theses under "mentions". This turns 360 cards into a readable top list.</label>
+    <label class="opt"><input type="checkbox" name="step" value="O3 cross-topic merge pass"> <b>O3 · Cross-topic merge pass (~$1–2 Opus).</b> One Opus call over the 75 core thesis titles to merge duplicates across topics (dollar dominance, crisis → Fed easing, US hurt least).</label>
+    <label class="opt"><input type="checkbox" name="step" value="O4 30-call accuracy audit"> <b>O4 · 30-call accuracy audit (free, ~15 min of your time).</b> A lavish page of 30 random calls, each with its quote, paraphrase, speaker and due date, for you to grade right / wrong. That gives a measured accuracy number for the "statement ↔ quote" row above.</label>
+    <label class="opt"><input type="checkbox" name="step" value="O5 1-per-month for new channels"> <b>O5 · Use 1 per month for the next channel you add.</b> Pilot at 1 per month (~$0.03–0.06 an episode); go to 2 only if the core views look worth tracking.</label>
+    <label class="opt"><input type="checkbox" name="step" value="O6 re-tag channel id (stops serve briefly)"> <b>O6 · Re-tag the split channel id.</b> Move the Milkshakes videos from <code>@MilkshakesPod</code> to the UC… id so the Workbench groups them. This needs <code>serve</code> stopped for a minute (one process per Chroma store).</label>
+    <button type="submit" class="btn-sm">Queue the selected steps</button>
+  </div>
+  </form>
+  <p class="sub">My recommendation: O1 + O2. Together they cost under $0.50 and turn "337 open" into a scored list of hits, misses and live calls.</p>
+</section>
+
+<section id="deviations">
+  <span class="eyebrow">06 · deviations from the s29 plan</span>
+  <h2>What changed, and why</h2>
+  <ul>
+    <li><b>Census dates from yt-dlp, not Supadata metadata.</b> Saved 260 credits; free and 82 s. Recorded in s29 §10.</li>
+    <li><b>A3 failed: the channel id is split.</b> Videos are stored under <code>@MilkshakesPod</code>. The ledger keys on video ids and is unaffected; the re-tag is O6.</li>
+    <li><b>Agent SDK bumped to 0.2.200</b> for Opus 5.5. The guide writer shares it; its tests pass.</li>
+    <li><b>Status is weaker than planned.</b> The plan expected his own "played out" restatements to drive status; only 1 thesis got one. O1 is the fix.</li>
+    <li>Nothing is committed yet. The branch has the code, <code>forecasts/milkshakes-pod/</code> data, the s29 plan and this page.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

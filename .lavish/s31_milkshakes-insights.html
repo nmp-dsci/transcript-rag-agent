@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-lavish-annotate="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s31 · Milkshakes Pod — what he called, what came true, what to track</title>
+<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="project.css">
+<style>
+  section{ margin-top:var(--s7); }
+  .grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:var(--s4); }
+  .grid2 > *{ min-width:0; }
+  td.num, th.num{ text-align:right; font-family:var(--mono); white-space:nowrap; }
+  td .q{ color:var(--muted); font-size:var(--t-2); margin-top:var(--s1); }
+  .heat{ display:grid; grid-template-columns:minmax(0,150px) repeat(5,minmax(0,1fr)); gap:3px; font-size:var(--t-2); }
+  .heat > div{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:var(--s1) var(--s2); }
+  .heat .h{ font-family:var(--mono); color:var(--muted); text-align:center; }
+  .heat .c{ position:relative; text-align:center; font-family:var(--mono); border-radius:var(--r-sm); }
+  .heat .c i{ position:absolute; inset:0; background:var(--accent); border-radius:var(--r-sm); }
+  .heat .c span{ position:relative; }
+  .tally{ display:flex; height:22px; border-radius:var(--r-sm); overflow:hidden; margin:var(--s3) 0; }
+  .tally > span{ display:block; height:100%; }
+  .t-hit{ background:var(--green); } .t-miss{ background:var(--red); } .t-pend{ background:var(--blue); }
+  .t-unt{ background:var(--line-3); } .t-none{ background:var(--line-2); }
+  .legend{ display:flex; flex-wrap:wrap; gap:var(--s3); font-size:var(--t-2); color:var(--ink-2); }
+  .legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:var(--s1); vertical-align:middle; }
+  .prog{ display:inline-block; width:90px; height:8px; background:var(--accent-wash); border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:var(--s2); }
+  .prog > b{ display:block; height:100%; background:var(--accent); }
+  .muted{ color:var(--muted); }
+  code{ overflow-wrap:anywhere; }
+  ol.rules li{ margin:var(--s3) 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <span class="eyebrow">s31 · insights · Milkshakes Pod (Brent Johnson) · 98 sampled episodes, Dec 2022 → Dec 2026 · 2026-12-22</span>
+  <h1>His regime calls have been right; his timing calls haven't. Track the big open dollar views.</h1>
+  <p class="lede">I scored his most repeated views against the daily market path since he first said them. <b>The slow macro calls landed:</b> structurally higher long rates (your example), a volatility spike, a slow Fed, and very likely gold through $5,000. <b>The short-term "pullback coming" calls mostly missed</b>: 8 of his 10 failed core views are equity or gold correction timing. <b>Still open:</b> DXY to ~150, USD/JPY to 200, a dollar that keeps winning, and the stress he expects now that DXY is above 105.</p>
+  <div class="verdict">
+    <div class="stat"><div class="l">verified calls · theses</div><div class="n">1,317 · 360</div></div>
+    <div class="stat accent"><div class="l">core views (≥ 4 episodes)</div><div class="n">75</div></div>
+    <div class="stat"><div class="l">core views scored by market</div><div class="n">3 hit · 10 miss · 5 live</div></div>
+    <div class="stat"><div class="l">all theses scored</div><div class="n">13 · 15 · 9</div></div>
+  </div>
+  <p class="sub">This records what one commentator said and what the market did. It is not investment advice. The full ledger, with every quote linked to the second it was said, is <code>forecasts/milkshakes-pod/ledger.html</code>.</p>
+</header>
+
+<section id="topics">
+  <span class="eyebrow">01 · what he talks about</span>
+  <h2>From the Fed, to US exceptionalism, to geopolitics</h2>
+  <p class="sub">Mean share of each sampled episode, by year (darker = more). 2022 is only 2 episodes.</p>
+  <div class="card">
+  <div class="heat" role="table" aria-label="topic share by year">
+    <div></div><div class="h">2022</div><div class="h">2023</div><div class="h">2024</div><div class="h">2025</div><div class="h">2026</div>
+    <div>Fed / central banks</div><div class="c"><i style="opacity:.59"></i><span>20%</span></div><div class="c"><i style="opacity:.5"></i><span>17%</span></div><div class="c"><i style="opacity:.32"></i><span>11%</span></div><div class="c"><i style="opacity:.15"></i><span>5%</span></div><div class="c"><i style="opacity:.06"></i><span>2%</span></div>
+    <div>Equities</div><div class="c"><i style="opacity:.29"></i><span>10%</span></div><div class="c"><i style="opacity:.41"></i><span>14%</span></div><div class="c"><i style="opacity:.41"></i><span>14%</span></div><div class="c"><i style="opacity:.53"></i><span>18%</span></div><div class="c"><i style="opacity:.18"></i><span>6%</span></div>
+    <div>US dollar</div><div class="c"><i style="opacity:.35"></i><span>12%</span></div><div class="c"><i style="opacity:.15"></i><span>5%</span></div><div class="c"><i style="opacity:.44"></i><span>15%</span></div><div class="c"><i style="opacity:.38"></i><span>13%</span></div><div class="c"><i style="opacity:.26"></i><span>9%</span></div>
+    <div>Geopolitics</div><div class="c"><i style="opacity:.06"></i><span>–</span></div><div class="c"><i style="opacity:.1"></i><span>~3%</span></div><div class="c"><i style="opacity:.26"></i><span>9%</span></div><div class="c"><i style="opacity:.44"></i><span>15%</span></div><div class="c"><i style="opacity:1"></i><span>34%</span></div>
+    <div>Gold &amp; silver</div><div class="c"><i style="opacity:.06"></i><span>–</span></div><div class="c"><i style="opacity:.35"></i><span>12%</span></div><div class="c"><i style="opacity:.26"></i><span>9%</span></div><div class="c"><i style="opacity:.21"></i><span>7%</span></div><div class="c"><i style="opacity:.24"></i><span>8%</span></div>
+    <div>FX / EM / Asia</div><div class="c"><i style="opacity:.56"></i><span>19%</span></div><div class="c"><i style="opacity:.1"></i><span>~3%</span></div><div class="c"><i style="opacity:.1"></i><span>~3%</span></div><div class="c"><i style="opacity:.18"></i><span>6%</span></div><div class="c"><i style="opacity:.1"></i><span>~3%</span></div>
+    <div>De-dollarization</div><div class="c"><i style="opacity:.04"></i><span>–</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.26"></i><span>9%</span></div>
+    <div>Energy &amp; commodities</div><div class="c"><i style="opacity:.04"></i><span>–</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.06"></i><span>~2%</span></div><div class="c"><i style="opacity:.26"></i><span>9%</span></div>
+  </div>
+  </div>
+  <p class="sub">Values with "~" are below the top 7 for that year and are approximate. The arc: 2023 was about the Fed and whether hikes break something; 2024–25 about the dollar and US equities as the global magnet; 2026 is dominated by geopolitics, war, energy and de-dollarization, with the dollar framed as a weapon.</p>
+</section>
+
+<section id="scorecard">
+  <span class="eyebrow">02 · the scorecard</span>
+  <h2>How his 75 core views stand against the market</h2>
+  <div class="tally" aria-label="75 core views: 3 hit, 10 missed, 5 pending, 31 no numeric test, 26 no market series">
+    <span class="t-hit" style="width:4%"></span><span class="t-miss" style="width:13.3%"></span><span class="t-pend" style="width:6.7%"></span><span class="t-unt" style="width:41.3%"></span><span class="t-none" style="width:34.7%"></span>
+  </div>
+  <div class="legend"><span><i class="t-hit"></i>hit 3</span><span><i class="t-miss"></i>missed 10</span><span><i class="t-pend"></i>live, not yet 5</span><span><i class="t-unt"></i>series but no numeric test 31</span><span><i class="t-none"></i>no market series 26</span></div>
+  <p class="sub">How the scoring works: Sonnet read each claim (never the later prices) and stated what would settle it, as a level or a % move, with a deadline if the claim had one. It also marked whether he said the move <i>would</i> or <i>would not</i> happen. Code then walked the daily series from first seen. Restating a view renews its deadline. Most core views are structural ("the dollar stays dominant") and can't be settled by one number. That's why 57 of 75 are unscored, and why the structural ones need your judgement.</p>
+
+  <div class="grid2">
+  <div class="card">
+    <h3>Right</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>view</th><th class="num">eps</th><th>what happened</th></tr></thead>
+      <tbody>
+        <tr><td><b>Long yields stay high or rise</b><div class="q">"structurally higher rates": your 2018 example, restated 2023–26</div></td><td class="num">9</td><td>10y 4.67% (Nov 2023) → dipped to 3.63 → <b>above 5% on 15 Sep 2026</b>, peak 5.31. Took a year against him first.</td></tr>
+        <tr><td><b>Low volatility won't last; VIX will spike</b></td><td class="num">18</td><td>VIX 13.6 → <b>20.4 by Oct 2023</b>, peak <b>52.3 on 8 Apr 2025</b></td></tr>
+        <tr><td><b>The Fed keeps cutting into 2025</b></td><td class="num">4</td><td>fed funds 4.58 → 4.33 (Dec 2024)</td></tr>
+        <tr><td><b>Gold to $5,000 and higher</b> <span class="badge warn">inferred</span><div class="q">no spot-gold series in market-getdata; GLD at ~0.092 oz/share puts $5,000 at ≈ GLD 458</div></td><td class="num">15</td><td>GLD above 458 from <b>23 Jan to 17 Mar 2026</b>, peak 495.9 (≈ $5,400). Now 334 (≈ $3,600). First called Feb 2023 near $1,900.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Wrong: almost all short-term timing</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>view</th><th class="num">eps</th><th>closest it got</th></tr></thead>
+      <tbody>
+        <tr><td>Semis (Nvidia) pull back 20%</td><td class="num">7</td><td>−19.7% in Apr 2025 · <b>98.5% of the way</b>; +110% since</td></tr>
+        <tr><td>Dollar rebounds from washed-out lows (+10% by Jul 2025)</td><td class="num">5</td><td>+7.9% · 79%</td></tr>
+        <tr><td>Summer–autumn 2024 sell-off (−10%)</td><td class="num">4</td><td>−7.9% · 79%</td></tr>
+        <tr><td>2025 looks like 2022 (−25%)</td><td class="num">6</td><td>−16.5% (Apr 2025) · 66%</td></tr>
+        <tr><td>Gold pulls back after sharp runs (−10%)</td><td class="num">10</td><td>−5.8% · 58%; gold then tripled</td></tr>
+        <tr><td>Q3 2025 correction, H2 2025 correction, mid-2024 correction</td><td class="num">6·5·7</td><td>8–48% of the way</td></tr>
+        <tr><td>Commercial gold shorts signal a pullback</td><td class="num">4</td><td>25%</td></tr>
+        <tr><td><b>Fed easing won't sink the dollar</b></td><td class="num">5</td><td>DXY fell below 100 on 11 Apr 2025 (low 96.2): a real macro miss</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  </div>
+  <div class="callout"><p><b>The pattern:</b> when he says <i>where</i> the regime is going (rates, volatility, gold, US capital flows), the market has tended to get there, often after a year going the other way. When he says <i>when</i> a pullback comes, it usually doesn't arrive on time. Several misses were close (semis 98.5%, the dollar rebound and the 2024 sell-off at 79%), so the direction was often right but the size or timing wasn't.</p></div>
+</section>
+
+<section id="open">
+  <span class="eyebrow">03 · still open: what to track</span>
+  <h2>His live expectations, and how close they are</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>expectation</th><th class="num">eps</th><th>since</th><th>now</th><th>progress</th><th>what would settle it</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dollar above his 85–105 band brings global funding stress</b><div class="q">the live test right now</div></td><td class="num">3</td><td>2026-11</td><td>DXY 106.4 (high 106.6 on 16 Dec); VIX 17.4</td><td>first half met</td><td>stress (VIX, funding spreads) follows the break above 105. Calm for months = refuted</td></tr>
+      <tr><td><b>USD/JPY to 200+</b><div class="q">his trigger: a clean break above 165</div></td><td class="num">6</td><td>2022-12</td><td>161.8 (high 163.9, Jul 2026)</td><td><span class="prog"><b style="width:46%"></b></span>46%</td><td>break of 165 → 200; failure at 160–165 then a multi-year decline refutes it</td></tr>
+      <tr><td><b>DXY surges to ~150 before any lasting decline</b><div class="q">the milkshake endgame</div></td><td class="num">9</td><td>2023-01</td><td>106.4 (high 110, Jan 2025)</td><td><span class="prog"><b style="width:16%"></b></span>16%</td><td>DXY near 150 by ~2029; a new long-run low first refutes it. His timing has stretched from 4 to "4–7+" years</td></tr>
+      <tr><td><b>The dollar ends materially higher (≥ 110)</b></td><td class="num">7</td><td>2024-08</td><td>106.4 (touched 109.96)</td><td><span class="prog"><b style="width:99%"></b></span>99%</td><td>a sustained close above 110</td></tr>
+      <tr><td><b>Don't bet against the dollar</b> (no 20% fall)</td><td class="num">4</td><td>2023-04</td><td>low 96.2 vs his line at 82</td><td>holding</td><td>a 20% fall from 103 would refute it</td></tr>
+      <tr><td><b>No depression-style US bear market</b></td><td class="num">4</td><td>2023-12</td><td>SPY 727, never 20% below where he said it</td><td>holding</td><td>a 20%+ fall from 483</td></tr>
+      <tr><td><b>Oil eventually $150+</b></td><td class="num">3</td><td>2023-01</td><td>WTI 77.7 (high 114.6)</td><td><span class="prog"><b style="width:52%"></b></span>52%</td><td>WTI ≥ 150</td></tr>
+      <tr><td><b>Fed balance sheet surges back toward $10tn by end-2027</b></td><td class="num">2</td><td>2025-02</td><td>$6.75tn</td><td><span class="prog"><b style="width:1%"></b></span>0%</td><td>he separates this from today's bill buying ("reserve management, not QE")</td></tr>
+      <tr><td><b>Fed hikes by Dec 2026</b></td><td class="num">3</td><td>2026-07</td><td>fed funds 3.63 → 4.14</td><td>effectively met</td><td>the December meeting decides it; worth a mark</td></tr>
+      <tr><td><b>Autumn 2026 equity sell-off, new low after late Nov</b></td><td class="num">2</td><td>2026-07</td><td>SPY high 779 (6 Oct), low 690 (20 Nov), now 727</td><td>no new low yet</td><td>a new low below 690; holding the 100/200-day averages refutes it</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="changed">
+  <span class="eyebrow">04 · where he changed his mind</span>
+  <h2>Softened, recast or reversed</h2>
+  <ul>
+    <li><b>Crash → correction.</b> His early-2023 call for new lows below October 2022 had softened to "a correction, not a depression" by March 2023.</li>
+    <li><b>System collapse → low probability.</b> The debt-based system's eventual collapse is now "low-probability but real" (Nov 2026); the ~2033 end-date for fiat is gone.</li>
+    <li><b>Stablecoins: obstacle → weapon.</b> In 2023 Washington would hamper them; by 2026 it will harness them as a tool of US power.</li>
+    <li><b>Milkshake timing keeps stretching.</b> From 4 years, to 4–7, to "much further away than most believe".</li>
+    <li><b>US hegemony.</b> In 2024 he allowed it could lose top spot within ~10 years; in 2025–26 only a major war could end it.</li>
+  </ul>
+</section>
+
+<section id="use">
+  <span class="eyebrow">05 · distilled for your own outlook</span>
+  <h2>How to use his views</h2>
+  <ol class="rules">
+    <li><b>Weight his regime views; discount his timing.</b> Rates, the dollar's role, volatility and gold have been his strong suit. The track record says to treat his dated equity and gold pullback calls as low-reliability, even though they're often directionally right.</li>
+    <li><b>Expect a year of pain before he's right.</b> The 10-year fell a full point after he said higher-for-longer, then broke 5%. The dollar fell to 96 before rising back above 105. His framework expects stress, so in calm, rising markets he'll sound early.</li>
+    <li><b>Watch the dollar band now.</b> DXY above 105 is his trigger for global funding stress. If stress follows, it supports his bigger DXY-150 and USD/JPY-200 path. If markets stay calm for months above 105, that's evidence against the mechanism, not just the timing.</li>
+    <li><b>Use repetition as a conviction signal.</b> Gold as a core holding (21 episodes), the VIX spike (18) and gold $5k (15) are what he cares most about. One-off remarks are noise.</li>
+    <li><b>Separate what can be scored from what can't.</b> The eventual US debt reckoning and loss of reserve status shape his thinking but can't be scored; don't let them stand in for evidence.</li>
+  </ol>
+</section>
+
+<section id="method">
+  <span class="eyebrow">06 · what changed in the build, and how far to trust this</span>
+  <h2>O1 and O2 are in; four limits to keep in mind</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Built this round</h3>
+      <ul>
+        <li><b>O1 path-aware resolver</b> (<code>src/forecasts/resolve.py</code>, <code>forecasts resolve</code>): LLM-proposed level/move tests applied by code to the daily path; "would / would not happen"; restating renews a deadline. Writes <code>tests.json</code> and <code>resolutions.json</code>. 13 new tests.</li>
+        <li><b>O2 core views</b>: the ledger now opens with the 75 views repeated in ≥ 4 episodes and their market test; the other 285 theses are folded below.</li>
+        <li>Status precedence: your mark → market verdict → his own later statements.</li>
+        <li>All SDK calls are now at medium effort. This round cost about $1 at list prices (2 resolver runs on Sonnet + outlook on Opus).</li>
+        <li>43 forecasts tests pass; ruff and mypy strict are clean.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Limits</h3>
+      <ul>
+        <li><b>Gold is inferred.</b> market-getdata has GLD but no spot gold; adding <code>GC=F</code> there would make it a scored hit.</li>
+        <li><b>Tests are model-chosen.</b> I checked all 37 scored verdicts by hand and fixed two systematic errors: inverted "won't happen" claims, and repeated views judged on their first deadline. Single-episode verdicts are noisier (e.g. 1% intraday moves).</li>
+        <li><b>The sample is 2 per month.</b> Dates are "first seen in the sample", so he may have said things earlier.</li>
+        <li><b>57 of 75 core views can't be scored by one series.</b> Those need your marks (<code>forecasts mark</code>).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">Not committed yet. The branch <code>milkshake-pod</code> holds the code, <code>forecasts/milkshakes-pod/</code> data, and the s29–s31 pages.</p>
+</section>
+
+</main>
+</body>
+</html>
