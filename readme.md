@@ -9,6 +9,12 @@ fusion, cross-encoder reranking, multi-hop and agentic loops, plus a Neo4j
 entity/claim graph), and every claim about retrieval quality is backed by a
 committed, reproducible eval run.
 
+**Result:** on 20 labelled golden questions, hybrid retrieval ranks the evidence best overall
+(NDCG@10 of 0.585 against 0.535 for plain semantic search). The shipped default, semantic
+search with reranking, has the best recall@5 (0.503 against 0.452). The
+[full table](#results-which-retrieval-actually-wins) and the
+[case study](https://nmp-dsci.github.io/projects/transcript-rag/) have the rest.
+
 > **Licence:** MIT (`LICENSE`). **CI:** lint · type-check · tests · a deterministic
 > eval-regression gate — see `.github/workflows/ci.yml`. Copy `.env.example` to
 > `~/.env` to configure keys.
